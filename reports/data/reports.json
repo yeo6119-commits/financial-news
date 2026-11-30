@@ -238,8 +238,8 @@
    ],
    "first_seen": "2026-11-17",
    "tr_tries": 1,
-   "title_ko": "맥킨지 보고서, 은행의 AI 투자가 머지않아 3배 수익을 낼 것이라고 밝혀",
-   "desc_ko": "맥킨지는 은행업의 AI 도입이 투자 회수 기간 10개월, 3년간 3배의 수익을 낼 수 있다고 보고했지만, 이를 실현하려면 은행이 해당 기술을 업무 전반에 완전히 통합해야 한다고 밝혔습니다 ..."
+   "title_ko": "맥킨지 보고서 \"은행권 AI 투자, 머지않아 3배 수익 낼 것",
+   "desc_ko": "맥킨지는 은행업에서 AI를 도입하면 투자금 회수 기간이 10개월에 불과하고 3년간 3배의 수익을 거둘 수 있다고 보고했지만, 은행이 이러한 효과를 실현하려면 이 기술을 업무 전반에 완전히 통합해야 한다고 밝혔다. ..."
   },
   {
    "id": "bfb3f2fc3816e23d",
@@ -2757,6 +2757,86 @@
  ],
  "dropped": [
   {
+   "id": "64c2e39c081fd5a3",
+   "org": "금융위원회",
+   "title": "｢금융권 시장안정 긴급 점검회의｣ 개최 . 금일 등록된 게시글",
+   "url": "https://www.fsc.go.kr/no010101/88266",
+   "date": "2026-11-30",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "421622ce7773c043",
+   "org": "금융위원회",
+   "title": "국민성장펀드가 AI 인프라, 미래항공 모빌리티, 수소 전지 등 분야를 적극 지원합니다. . 금일 등록된 게시글",
+   "url": "https://www.fsc.go.kr/no010101/88265",
+   "date": "2026-11-30",
+   "reason": "정책발표는 싣지 않음(보고서 위주 설정)"
+  },
+  {
+   "id": "8ecb29f2a2df6257",
+   "org": "금융감독원",
+   "title": "보험 광고에 대한 금융소비자보호법 위반 제재 조치 및 유의사항 안내",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250092&menuNo=200218",
+   "date": "2026-11-30",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "d52a68a0caa3de0c",
+   "org": "금융감독원",
+   "title": "우체국 소포상자로 민생금융범죄 피해 예방 알린다",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250091&menuNo=200218",
+   "date": "2026-11-30",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "85bf124d74f635c9",
+   "org": "금융감독원",
+   "title": "26.12월부터 고난도 ELS 낙인근접 알림 등 투자자 정보제공이 대폭 강화됩니다",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250090&menuNo=200218",
+   "date": "2026-11-30",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "1daf9f719ceceba3",
+   "org": "금융감독원",
+   "title": "전세 계약이 조기 종료되었다면 보험료도 환급받으세요",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250089&menuNo=200218",
+   "date": "2026-11-30",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "90da3d2d27955615",
+   "org": "금융감독원",
+   "title": "「금융권 시장안정 긴급 점검회의」 개최",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250086&menuNo=200218",
+   "date": "2026-11-30",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "e54eea246372ca3b",
+   "org": "금융감독원",
+   "title": "26.9월말 국내은행 BIS기준 자본비율 현황(잠정)",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250081&menuNo=200218",
+   "date": "2026-11-30",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "d349a0f491cc25e8",
+   "org": "금융감독원",
+   "title": "2026년도 K-IFRS 제,개정 내용 설명회 개최",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250080&menuNo=200218",
+   "date": "2026-11-30",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "9fa9bafb0269335b",
+   "org": "한국은행",
+   "title": "[보도자료] 2026년 10월중 거주자외화예금 동향",
+   "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId=11067141&menuNo=201265",
+   "date": "2026-11-30",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
    "id": "1daefb08f8b8612d",
    "org": "금융감독원",
    "title": "금융투자상품을 처음 만드는 단계부터 금융소비자가 더욱 충실히 보호되도록 하겠습니다",
@@ -2795,6 +2875,30 @@
    "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188020",
    "date": "2026-11-29",
    "reason": "정책발표는 싣지 않음(보고서 위주 설정)"
+  },
+  {
+   "id": "70f277fec3bf3e02",
+   "org": "삼일PwC",
+   "title": "삼일PwC \"AI·ESG·주주소통, 이사회 핵심 과제로 부상\"",
+   "url": "https://www.etoday.co.kr/news/view/2654437",
+   "date": "2026-11-29",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
+   "id": "e7c2c76641266fa0",
+   "org": "삼일PwC",
+   "title": "삼일PwC \"AI·ESG·주주소통, 이사회가 직접 챙겨야\"",
+   "url": "https://view.asiae.co.kr/article/2026113009242634890",
+   "date": "2026-11-29",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
+   "id": "4ab08175fa3601f0",
+   "org": "삼일PwC",
+   "title": "삼일PwC “AI·ESG·주주소통, 이사회의 핵심 과제로”",
+   "url": "https://news.kicpa.or.kr/news/articleView.html?idxno=4394",
+   "date": "2026-11-29",
+   "reason": "제목에 보고서 단어 없음(보도)"
   },
   {
    "id": "994a6105663fb9d8",
@@ -4177,6 +4281,14 @@
    "org": "베인앤컴퍼니",
    "title": "AI to reshape banking landscape, challenge customer loyalty",
    "url": "https://www.msn.com/en-ph/money/other/ai-to-reshape-banking-landscape-challenge-customer-loyalty/ar-AA2hWbD4",
+   "date": "2026-11-22",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
+   "id": "835693b1305284f5",
+   "org": "베인앤컴퍼니",
+   "title": "AI to reshape banking landscape, challenge customer loyalty",
+   "url": "https://www.msn.com/en-ph/money/general/ai-to-reshape-banking-landscape-challenge-customer-loyalty/ar-AA2hWbD4",
    "date": "2026-11-22",
    "reason": "제목에 보고서 단어 없음(보도)"
   },
@@ -9573,6 +9685,14 @@
    "reason": "제목에 AI·디지털 핵심어 없음"
   },
   {
+   "id": "1769d865db7004e0",
+   "org": "IMF",
+   "title": "IMF names $1.4T AI financing loop as top trigger for global market shock",
+   "url": "https://www.msn.com/en-us/money/economy/imf-names-1-4t-ai-financing-loop-as-top-trigger-for-global-market-shock/ar-AA2edKwp",
+   "date": "2026-10-14",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
    "id": "6f30bcbc8a7c9ad3",
    "org": "금융위원회",
    "title": "부동산 프로젝트 금융(PF) 상황 점검회의 겸 주택공급 촉진을 위한 금융지원 대책 점검회의 개최",
@@ -11219,6 +11339,14 @@
    "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3187824",
    "date": "2026-09-30",
    "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "a5c35d91654d27d2",
+   "org": "삼일PwC",
+   "title": "삼일PwC, 매출 1.6조에도 영업익 25%↓…경영자문이 성장 견인",
+   "url": "https://www.fnnews.com/news/202609301053471102",
+   "date": "2026-09-30",
+   "reason": "제목에 보고서 단어 없음(보도)"
   },
   {
    "id": "6a6209778631ce25",
@@ -20971,377 +21099,329 @@
    "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3187392",
    "date": "2026-06-03",
    "reason": "제목에 AI·디지털 핵심어 없음"
-  },
-  {
-   "id": "5b0f9b25921b6e63",
-   "org": "금융감독원",
-   "title": "26.4월중 기업의 직접금융 조달실적",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218155&menuNo=200218",
-   "date": "2026-06-02",
-   "reason": "제목에 AI·디지털 핵심어 없음"
-  },
-  {
-   "id": "e6beb47537deac62",
-   "org": "한국은행",
-   "title": "[보도참고자료] 2026년 5월 「물가상황점검회의」 개최",
-   "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId=10098283&menuNo=201265",
-   "date": "2026-06-02",
-   "reason": "제목에 AI·디지털 핵심어 없음"
-  },
-  {
-   "id": "58470f9f605fff3b",
-   "org": "한국은행",
-   "title": "「2026년 BOK 국제컨퍼런스」 발표 논문 (2일차) 주요 내용",
-   "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId=10098259&menuNo=201265",
-   "date": "2026-06-02",
-   "reason": "제목에 AI·디지털 핵심어 없음"
-  },
-  {
-   "id": "38f1e103d020b10d",
-   "org": "삼일PwC",
-   "title": "“고객자산 안전 보관”…KODA, 삼일PwC 인증 획득",
-   "url": "https://www.edaily.co.kr/News/Read?newsId=03516166645477784",
-   "date": "2026-06-02",
-   "reason": "제목에 보고서 단어 없음(보도)"
-  },
-  {
-   "id": "94969174e3ff236f",
-   "org": "뉴욕 연준",
-   "title": "Struggling Regional Small Businesses Deeply Pessimistic About 2026 Prospects",
-   "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/struggling-regional-small-businesses-deeply-pessimistic-about-2026-prospects/",
-   "date": "2026-06-02",
-   "reason": "제목에 AI·디지털 핵심어 없음"
-  },
-  {
-   "id": "f7ce547f0391213a",
-   "org": "과학기술정보통신부",
-   "title": "구혁채 제1차관, 주한 베트남 대사와 면담",
-   "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3187391",
-   "date": "2026-06-02",
-   "reason": "제목에 AI·디지털 핵심어 없음"
   }
  ],
  "sources": {
   "fsc": {
    "org": "금융위원회",
    "ok": true,
-   "n": 10,
+   "n": 20,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "fss": {
    "org": "금융감독원",
    "ok": true,
    "n": 20,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "bok": {
    "org": "한국은행",
    "ok": true,
    "n": 760,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "bok_press": {
    "org": "한국은행",
    "ok": true,
    "n": 200,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "fsec": {
    "org": "금융보안원",
    "ok": true,
    "n": 15,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "kcmi": {
    "org": "자본시장연구원",
    "ok": true,
    "n": 12,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "kisa": {
    "org": "한국인터넷진흥원",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "kpmg": {
    "org": "삼정KPMG",
    "ok": true,
    "n": 59,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "ey": {
    "org": "EY한영",
    "ok": true,
    "n": 36,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "pwc": {
    "org": "삼일PwC",
    "ok": true,
-   "n": 36,
+   "n": 38,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "bis_fsi": {
    "org": "BIS",
    "ok": true,
    "n": 20,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "bis_wp": {
    "org": "BIS",
    "ok": true,
    "n": 25,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "fsb": {
    "org": "FSB",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "boe": {
    "org": "영국중앙은행",
    "ok": true,
    "n": 50,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "pipc": {
    "org": "개인정보보호위원회",
    "ok": true,
    "n": 30,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "kbri": {
    "org": "KB경영연구소",
    "ok": true,
    "n": 27,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "nia": {
    "org": "한국지능정보사회진흥원",
    "ok": true,
    "n": 20,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "ecb": {
    "org": "ECB",
    "ok": true,
    "n": 30,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "esma": {
    "org": "ESMA",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "eba": {
    "org": "EBA",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "fed": {
    "org": "미국 연준",
    "ok": true,
    "n": 30,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "nyfed": {
    "org": "뉴욕 연준",
    "ok": true,
    "n": 100,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "msit": {
    "org": "과학기술정보통신부",
    "ok": true,
-   "n": 20,
+   "n": 10,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "spri": {
    "org": "소프트웨어정책연구소",
    "ok": true,
    "n": 12,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "kisdi": {
    "org": "정보통신정책연구원",
-   "ok": false,
-   "n": 0,
-   "error": "ConnectTimeout",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-28 13:18"
+   "ok": true,
+   "n": 80,
+   "error": "",
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "kiri": {
    "org": "보험연구원",
    "ok": true,
    "n": 50,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "wfri": {
    "org": "우리금융경영연구소",
    "ok": true,
    "n": 9,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "hanaif": {
    "org": "하나금융연구소",
    "ok": true,
    "n": 60,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "kif": {
    "org": "한국금융연구원",
    "ok": true,
    "n": 4,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "nhfri": {
    "org": "NH금융연구소",
    "ok": true,
    "n": 1,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "crefia": {
    "org": "여신금융연구소",
    "ok": true,
    "n": 1,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "imf": {
    "org": "IMF",
    "ok": true,
-   "n": 22,
+   "n": 21,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "wef": {
    "org": "세계경제포럼",
    "ok": true,
    "n": 3,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "oecd": {
    "org": "OECD",
    "ok": true,
    "n": 2,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "mck": {
    "org": "맥킨지",
    "ok": true,
    "n": 21,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "bcg": {
    "org": "BCG",
    "ok": true,
-   "n": 2,
+   "n": 1,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "bain": {
    "org": "베인앤컴퍼니",
    "ok": true,
-   "n": 13,
+   "n": 12,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "dtt": {
    "org": "딜로이트",
    "ok": true,
-   "n": 4,
+   "n": 5,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "acn": {
    "org": "액센츄어",
    "ok": true,
-   "n": 13,
+   "n": 14,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   },
   "gartner": {
    "org": "가트너",
    "ok": true,
-   "n": 14,
+   "n": 13,
    "error": "",
-   "at": "2026-11-29 12:19",
-   "last_ok": "2026-11-29 12:19"
+   "at": "2026-11-30 12:45",
+   "last_ok": "2026-11-30 12:45"
   }
  },
- "updated": "2026-11-29 12:19"
+ "updated": "2026-11-30 12:45"
 }
