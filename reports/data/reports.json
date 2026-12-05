@@ -17,8 +17,8 @@
     "AI"
    ],
    "first_seen": "2026-12-04",
-   "tr_tries": 1,
    "title_ko": "AI 기업의 외화 차입",
+   "tr_tries": 1,
    "desc_ko": "인공지능(AI) 기업들이 외화 차입을 빠르게 늘리고 있으며, 규모가 큰 기업일수록 여러 통화로 채권을 발행하는 경우가 늘고 있고, 규모가 작은 기업은 주로 미국 달러화 대출을 통해 차입합니다."
   },
   {
@@ -38,8 +38,8 @@
     "AI"
    ],
    "first_seen": "2026-12-04",
-   "tr_tries": 1,
    "title_ko": "세계경제포럼 보고서, AI 활용 능력을 핵심 직무 역량 1위로 꼽아",
+   "tr_tries": 1,
    "desc_ko": "세계경제포럼의 새 보고서는 AI 활용 능력을 2027년까지 고용주의 최우선 과제로 꼽았습니다. 이제 기업들은 AI 기술에 대한 숙련도와 창의적, 분석적, ... 역량을 균형 있게 갖춘 인재를 찾고 있습니다."
   },
   {
@@ -3005,6 +3005,14 @@
  ],
  "dropped": [
   {
+   "id": "ad4c49090e2f60f2",
+   "org": "EBA",
+   "title": "EBA E-mail alert 4 December, 2026",
+   "url": "https://www.eba.europa.eu/node/20328",
+   "date": "2026-12-05",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
    "id": "a7b8db8f2f2423c6",
    "org": "금융감독원",
    "title": "FSS 어린이 금융스쿨 8기 참가자를 모집합니다",
@@ -3039,7 +3047,7 @@
   {
    "id": "1459d8c224f1c344",
    "org": "금융위원회",
-   "title": "금융위원회 인사보도(사무처장) . 금일 등록된 게시글",
+   "title": "금융위원회 인사보도(사무처장)",
    "url": "https://www.fsc.go.kr/no010101/88313",
    "date": "2026-12-04",
    "reason": "제목에 AI·디지털 핵심어 없음"
@@ -3147,6 +3155,38 @@
    "url": "https://finance.yahoo.com/technology/ai/articles/tencent-cloud-enterprise-releases-practical-070000631.html",
    "date": "2026-12-04",
    "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
+   "id": "e1fed65055b5efee",
+   "org": "BIS",
+   "title": "The term structure of dollar funding",
+   "url": "https://www.bis.org/publications/working-paper-1404-term-structure-dollar-funding",
+   "date": "2026-12-04",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "a2c2f7b7b9ad94dd",
+   "org": "영국중앙은행",
+   "title": "Estimating second-round effects in the UK with the Bernanke-Blanchard model",
+   "url": "https://www.bankofengland.co.uk/macro-technical-paper/2026/estimating-second-round-effects-in-the-uk-with-the-bernanke-blanchard-model",
+   "date": "2026-12-04",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "cf8dbbd7f11b80c6",
+   "org": "영국중앙은행",
+   "title": "Dire straits: maritime oil supply shocks and inflation",
+   "url": "https://www.bankofengland.co.uk/working-paper/2026/dire-straits-maritime-oil-supply-shocks-and-inflation",
+   "date": "2026-12-04",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "4335cb9dba129b28",
+   "org": "영국중앙은행",
+   "title": "Forecasting macroeconomic risks in the UK",
+   "url": "https://www.bankofengland.co.uk/macro-technical-paper/2026/forecasting-macroeconomic-risks-in-the-uk",
+   "date": "2026-12-04",
+   "reason": "제목에 AI·디지털 핵심어 없음"
   },
   {
    "id": "ee7f2d96b93ac9cc",
@@ -3401,6 +3441,14 @@
    "org": "OECD",
    "title": "How will artificial intelligence reshape jobs? OECD economist says human policy, not tech, decides",
    "url": "https://www.edexlive.com/news/how-will-artificial-intelligence-reshape-jobs-oecd-economist-says-human-policy-not-tech-decides",
+   "date": "2026-12-03",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
+   "id": "5de5369f3ba37c66",
+   "org": "OECD",
+   "title": "AI not yet taking away jobs globally, high employment levels persist: OECD Senior Economist",
+   "url": "https://hr.economictimes.indiatimes.com/news/ai-in-hr/ai-not-yet-taking-away-jobs-globally-high-employment-levels-persist-oecd-senior-economist/136415855",
    "date": "2026-12-03",
    "reason": "제목에 보고서 단어 없음(보도)"
   },
@@ -4401,6 +4449,14 @@
    "org": "삼일PwC",
    "title": "글로벌 항공우주 임원 2명 중 1명 \"공급망 병목이 가장 큰 시장 리스크\" [비즈360]",
    "url": "https://www.msn.com/ko-kr/money/other/글로벌-항공우주-임원-2명-중-1명-공급망-병목이-가장-큰-시장-리스크-비즈360/ar-AA2iojoi",
+   "date": "2026-11-27",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
+   "id": "496bf479aa483477",
+   "org": "삼일PwC",
+   "title": "삼일PwC “'성장역설' 항공우주·방위산업, 납품력 갖추고 포트폴리오 재편해야”",
+   "url": "https://www.joseilbo.com/news/htmls/2026/11/20261127580580.html",
    "date": "2026-11-27",
    "reason": "제목에 보고서 단어 없음(보도)"
   },
@@ -5721,6 +5777,14 @@
    "org": "액센츄어",
    "title": "Financial Process Management Market 2026: Size, Share, Trends, and Forecast to 2030 | Capitalize on $13.11B AI and Cloud Growth with Accenture, IBM, TCS, NTT DATA, and Capgemini",
    "url": "https://finance.yahoo.com/technology/articles/financial-process-management-market-2026-145100629.html",
+   "date": "2026-11-20",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
+   "id": "30de1672fa692a57",
+   "org": "베인앤컴퍼니",
+   "title": "Market share no longer guarantees a place in AI shopping answers, the new retail battleground—Bain & Company",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261120ne03071/market-share-no-longer-guarantees-a-place-in-ai-shopping-answers-the-new-retail-battlegroundbain-company",
    "date": "2026-11-20",
    "reason": "제목에 보고서 단어 없음(보도)"
   },
@@ -9465,6 +9529,14 @@
    "org": "맥킨지",
    "title": "Cut bank compliance workloads by 50%? McKinsey says Agentic AI can do it",
    "url": "https://www.msn.com/en-in/technology/artificial-intelligence/cut-bank-compliance-workloads-by-50-mckinsey-says-agentic-ai-can-do-it/ar-AA2geJbS",
+   "date": "2026-10-28",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
+   "id": "e947875f64999657",
+   "org": "맥킨지",
+   "title": "Cut bank compliance workloads by 50%? McKinsey says Agentic AI can do it",
+   "url": "https://www.msn.com/en-in/news/other/cut-bank-compliance-workloads-by-50-mckinsey-says-agentic-ai-can-do-it/ar-AA2geJbS",
    "date": "2026-10-28",
    "reason": "제목에 보고서 단어 없음(보도)"
   },
@@ -14685,6 +14757,14 @@
    "reason": "제목에 보고서 단어 없음(보도)"
   },
   {
+   "id": "9ef05530836e2650",
+   "org": "액센츄어",
+   "title": "Google Cloud, Accenture Launch Unit to Put AI Engineers On-Site With Customers",
+   "url": "https://www.wsj.com/cio-journal/google-cloud-accenture-launch-unit-to-put-ai-engineers-on-site-with-customers-698a8628",
+   "date": "2026-09-08",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
    "id": "ec8b28f242ff9ff0",
    "org": "금융위원회",
    "title": "사망자 명의의 불법 금융거래, 사망신고 ‘다음 날’부터 즉시 막는다.",
@@ -17761,6 +17841,14 @@
    "org": "과학기술정보통신부",
    "title": "자연도시탐사 프로그램 ‘팀 노리, 노리안 1기’ 모집",
    "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3187604",
+   "date": "2026-07-29",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "539c2072567b2e79",
+   "org": "삼일PwC",
+   "title": "삼일PwC \"금융회사 지속가능성 공시, '재무영향분석'이 핵심 과제\"",
+   "url": "https://www.joseilbo.com/news/htmls/2026/07/20260729572820.html",
    "date": "2026-07-29",
    "reason": "제목에 AI·디지털 핵심어 없음"
   },
@@ -22251,215 +22339,207 @@
    "url": "https://www.ddaily.co.kr/page/view/2026060809094934401",
    "date": "2026-06-08",
    "reason": "제목에 보고서 단어 없음(보도)"
-  },
-  {
-   "id": "2e302e33046c9334",
-   "org": "금융감독원",
-   "title": "금융감독원은 서민, 취약계층 대상 약탈적 금융행위를 근절하기 위해 일제 검사를 실시합니다.",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218218&menuNo=200218",
-   "date": "2026-06-07",
-   "reason": "제목에 AI·디지털 핵심어 없음"
   }
  ],
  "sources": {
   "fsc": {
    "org": "금융위원회",
    "ok": true,
-   "n": 20,
+   "n": 10,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "fss": {
    "org": "금융감독원",
    "ok": true,
-   "n": 20,
+   "n": 10,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "bok": {
    "org": "한국은행",
    "ok": true,
    "n": 760,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "bok_press": {
    "org": "한국은행",
    "ok": true,
    "n": 200,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "fsec": {
    "org": "금융보안원",
    "ok": true,
    "n": 15,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "kcmi": {
    "org": "자본시장연구원",
    "ok": true,
    "n": 12,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "kisa": {
    "org": "한국인터넷진흥원",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "kpmg": {
    "org": "삼정KPMG",
    "ok": true,
    "n": 60,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "ey": {
    "org": "EY한영",
    "ok": true,
    "n": 36,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "pwc": {
    "org": "삼일PwC",
    "ok": true,
-   "n": 37,
+   "n": 39,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "bis_fsi": {
    "org": "BIS",
    "ok": true,
    "n": 20,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "bis_wp": {
    "org": "BIS",
    "ok": true,
    "n": 25,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "fsb": {
    "org": "FSB",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "boe": {
    "org": "영국중앙은행",
    "ok": true,
    "n": 50,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "pipc": {
    "org": "개인정보보호위원회",
    "ok": true,
    "n": 30,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "kbri": {
    "org": "KB경영연구소",
    "ok": true,
    "n": 27,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "nia": {
    "org": "한국지능정보사회진흥원",
    "ok": true,
    "n": 20,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "ecb": {
    "org": "ECB",
    "ok": true,
    "n": 30,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "esma": {
    "org": "ESMA",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "eba": {
    "org": "EBA",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "fed": {
    "org": "미국 연준",
    "ok": true,
    "n": 30,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "nyfed": {
    "org": "뉴욕 연준",
    "ok": true,
    "n": 100,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "msit": {
    "org": "과학기술정보통신부",
    "ok": true,
-   "n": 20,
+   "n": 10,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "spri": {
    "org": "소프트웨어정책연구소",
    "ok": true,
    "n": 12,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "kisdi": {
    "org": "정보통신정책연구원",
    "ok": false,
    "n": 0,
    "error": "ConnectTimeout",
-   "at": "2026-12-04 20:18",
+   "at": "2026-12-05 12:52",
    "last_ok": "2026-12-04 06:52"
   },
   "kiri": {
@@ -22467,121 +22547,121 @@
    "ok": true,
    "n": 50,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "wfri": {
    "org": "우리금융경영연구소",
    "ok": true,
    "n": 9,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "hanaif": {
    "org": "하나금융연구소",
    "ok": false,
    "n": 0,
    "error": "ConnectTimeout",
-   "at": "2026-12-04 20:18",
+   "at": "2026-12-05 12:52",
    "last_ok": "2026-11-30 12:45"
   },
   "kif": {
    "org": "한국금융연구원",
    "ok": true,
-   "n": 3,
+   "n": 4,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "nhfri": {
    "org": "NH금융연구소",
    "ok": true,
    "n": 1,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "crefia": {
    "org": "여신금융연구소",
    "ok": true,
    "n": 1,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "imf": {
    "org": "IMF",
    "ok": true,
    "n": 23,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "wef": {
    "org": "세계경제포럼",
    "ok": true,
-   "n": 7,
+   "n": 4,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "oecd": {
    "org": "OECD",
    "ok": true,
-   "n": 9,
+   "n": 7,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "mck": {
    "org": "맥킨지",
    "ok": true,
    "n": 19,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "bcg": {
    "org": "BCG",
    "ok": true,
-   "n": 4,
+   "n": 3,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "bain": {
    "org": "베인앤컴퍼니",
    "ok": true,
-   "n": 11,
+   "n": 12,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "dtt": {
    "org": "딜로이트",
    "ok": true,
    "n": 4,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "acn": {
    "org": "액센츄어",
    "ok": true,
    "n": 12,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   },
   "gartner": {
    "org": "가트너",
    "ok": true,
-   "n": 16,
+   "n": 12,
    "error": "",
-   "at": "2026-12-04 20:18",
-   "last_ok": "2026-12-04 20:18"
+   "at": "2026-12-05 12:52",
+   "last_ok": "2026-12-05 12:52"
   }
  },
- "updated": "2026-12-04 20:18"
+ "updated": "2026-12-05 12:52"
 }
