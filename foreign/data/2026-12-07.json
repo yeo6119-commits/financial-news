@@ -220,7 +220,19 @@
     "vulnerabilities",
     "wall"
    ],
-   "collected_at": "2026-12-07T02:52:25+09:00"
+   "collected_at": "2026-12-07T02:52:25+09:00",
+   "dups": [
+    {
+     "press": "Australian Financial Review",
+     "title": "Jamie Dimon fumes about big tech’s AI attack risk to banks",
+     "url": "https://www.afr.com/world/europe/jamie-dimon-fumes-about-big-tech-s-ai-attack-risk-to-banks-20261207-p61kam"
+    },
+    {
+     "press": "www.tokenpost.com",
+     "title": "JPMorgan CEO Links Frontier AI Cyber Defense to Higher Costs",
+     "url": "https://www.tokenpost.com/news/technology/69657"
+    }
+   ]
   },
   {
    "id": "73523a638b56a35e",
@@ -331,191 +343,125 @@
     "zimmerman"
    ],
    "collected_at": "2026-12-07T02:52:25+09:00"
+  },
+  {
+   "id": "43b1f3f4b517611a",
+   "company": "씨티그룹",
+   "title": "In AI tug of war, US bond investors gain ground",
+   "title_ko": "AI 줄다리기 속에 미국 채권 투자자들이 우위 확보",
+   "press": "The Edge Malaysia",
+   "url": "https://theedgemalaysia.com/node/828617",
+   "pub_date": "2026-12-06T11:31:22+09:00",
+   "summary": "- 하이퍼스케일러(알파벳·메타·마이크로소프트·오라클 등), 2027년 미국 회사채 발행 축소 전망\n- 씨티그룹 내년 달러채 발행 10% 이상 감소, 바클레이즈 통화별 공급 최대 12.3% 감소 전망\n- BofA 대출·기업어음 포함 부채 공급 약 20% 감소 전망, 고등급 지수 내 비중 5.3%로 2년 새 거의 2배 확대\n- 아마존 130억 달러 전환사채 발행, 주식연계채 등 타 시장 조달 확대 전망",
+   "also": [],
+   "fp": [
+    "across",
+    "almost",
+    "analysts",
+    "artificial",
+    "average",
+    "basis",
+    "billion",
+    "bond",
+    "bonds",
+    "bonds.",
+    "borrow",
+    "companies",
+    "convertible",
+    "corp",
+    "corporate",
+    "could",
+    "credit",
+    "currencies",
+    "every",
+    "expect",
+    "fuel",
+    "head",
+    "headlong",
+    "high-grade",
+    "hyperscalers",
+    "including",
+    "intelligence",
+    "investors",
+    "market",
+    "next",
+    "notes",
+    "performance",
+    "points",
+    "race",
+    "rush",
+    "shift",
+    "spread",
+    "supply",
+    "tech",
+    "years"
+   ],
+   "collected_at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "id": "49ed4632191b7d9a",
+   "company": "DBS",
+   "title": "OCBC blocks AI agents like Muse from transacting on users' behalf; other banks discourage use",
+   "title_ko": "OCBC, 무스 등 AI 에이전트의 고객 대리 거래 차단…타 은행도 사용 자제 권고",
+   "press": "The Business Times",
+   "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/ocbc-blocks-ai-agents-muse-transacting-users-behalf-other-banks-discourage-use",
+   "pub_date": "2026-12-06T11:07:00+09:00",
+   "summary": "- OCBC, 메타 'Muse' 등 제3자 AI 에이전트의 뱅킹 플랫폼 접근 차단 (DBS·UOB도 인증정보 공유 경고)\n- 인터넷·모바일뱅킹 내 AI 에이전트의 접근과 자율 활동을 탐지·차단하는 보호장치 적용\n- Muse는 예약·항공권 예매·외출 일정 조율을 사용자 지시에 따라 수행하는 개인 AI 에이전트로 10월 싱가포르 출시\n- 스트레이츠타임스 테스트 시 초기 '접근 거부' 화면 후 반복 시도 끝에 로그인 페이지 도달, 인증정보 입력 요청",
+   "also": [
+    "모건스탠리"
+   ],
+   "fp": [
+    "access",
+    "accessing",
+    "activity",
+    "against",
+    "agent",
+    "agents",
+    "autonomous",
+    "bank",
+    "banking",
+    "banks",
+    "behalf",
+    "blocks",
+    "carrying",
+    "customers",
+    "eventually",
+    "growing",
+    "initially",
+    "insights",
+    "instructed",
+    "like",
+    "list",
+    "login",
+    "moved",
+    "muse",
+    "ocbc",
+    "page",
+    "photo",
+    "place",
+    "preferred",
+    "prevent",
+    "repeated",
+    "safeguards",
+    "singapore",
+    "sources",
+    "sustainability",
+    "technologies",
+    "third-party",
+    "times",
+    "users",
+    "within"
+   ],
+   "collected_at": "2026-12-07T07:02:23+09:00"
   }
  ],
  "dropped": [
-  {
-   "title": "24 million jobs at risk? JPMorgan warns AI could hit freshers hardest as companies rethink hiring",
-   "company": "JP모건",
-   "press": "Newspoint on MSN",
-   "url": "https://www.msn.com/en-in/news/other/24-million-jobs-at-risk-jpmorgan-warns-ai-could-hit-freshers-hardest-as-companies-rethink-hiring/ar-AA2iHp1n",
-   "reason": "오래된 기사(4일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "How the AI trade will evolve in 2027, and 2 ways to invest, according to JPMorgan",
-   "company": "JP모건",
-   "press": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/ai/articles/ai-trade-evolve-2027-2-101001243.html",
-   "reason": "오래된 기사(3일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan’s chief economist says 2026 was likely ‘peak AI'",
-   "company": "JP모건",
-   "press": "Insider on MSN",
-   "url": "https://www.msn.com/en-us/news/other/jpmorgan-s-chief-economist-says-2026-was-likely-peak-ai/ar-AA2hN9hB",
-   "reason": "오래된 기사(17일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan Says $290B AI-Fueled IPO Wave Is A ‘Drop In The Bucket’ For $70 Trillion Stock Market — ‘Eventual Winners In AI May Not Even Exist Yet’",
-   "company": "JP모건",
-   "press": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-says-290b-ai-fueled-083620282.html",
-   "reason": "오래된 기사(14일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan Chase, Nebius and the Changing Economics of Enterprise AI",
-   "company": "JP모건",
-   "press": "Forbes",
-   "url": "https://www.forbes.com/sites/tiriasresearch/2026/11/30/jpmorgan-chase-nebius-and-the-changing-economics-of-enterprise-ai/",
-   "reason": "오래된 기사(6일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "The AI stock crash is mostly over, JPMorgan says — but a worse phase could be coming in 2027",
-   "company": "JP모건",
-   "press": "MarketWatch on MSN",
-   "url": "https://www.msn.com/en-us/money/top-stocks/the-ai-stock-crash-is-mostly-over-jpmorgan-says-but-a-worse-phase-could-be-coming-in-2027/ar-AA2imrYn",
-   "reason": "오래된 기사(9일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "How JPMorgan Chase Is Building The AI-Powered Bank Of The Future",
-   "company": "JP모건",
-   "press": "Forbes",
-   "url": "https://www.forbes.com/sites/bernardmarr/2026/07/01/how-jpmorgan-chase-is-building-the-ai-powered-bank-of-the-future/",
-   "reason": "오래된 기사(158일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Jamie Dimon Just Said 5 Words Blocking Outside AI Agents From JPMorgan Accounts: \"You Don't Want Rogue Agents.\" Here's Why That Security Stance Matters for JPM and Its Tech Rivals.",
-   "company": "JP모건",
-   "press": "The Motley Fool",
-   "url": "https://www.fool.com/investing/2026/11/14/jamie-dimon-just-said-5-words-blocking-outside-ai/",
-   "reason": "오래된 기사(22일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan's AI agents beat 60/40 portfolio, its own rule-based regime in backtests",
-   "company": "JP모건",
-   "press": "Seeking Alpha",
-   "url": "https://seekingalpha.com/news/4612907-jpmorgans-ai-agents-beat-6040-portfolio-its-own-rule-based-regime-in-backtests",
-   "reason": "오래된 기사(149일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "How JPMorgan is trying to keep agentic payments on point",
-   "company": "JP모건",
-   "press": "American Banker",
-   "url": "https://www.americanbanker.com/payments/news/how-jpmorgan-is-trying-to-keep-agentic-payments-on-point",
-   "reason": "오래된 기사(3일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "AI Agents vs. Banks: Who Will Win? I'm Betting on Banks.",
-   "company": "JP모건",
-   "press": "The Motley Fool on MSN",
-   "url": "https://www.msn.com/en-us/money/other/ai-agents-vs-banks-who-will-win-i-m-betting-on-banks/ar-AA2hEWoW",
-   "reason": "오래된 기사(19일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan is working on AI agent transactions that don’t involve humans",
-   "company": "JP모건",
-   "press": "CNBC",
-   "url": "https://www.cnbc.com/2026/11/18/jpmorgan-hyundai-card-ai-agents-payments.html",
-   "reason": "오래된 기사(19일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan's basket of consumer stocks vulnerable to agentic AI",
-   "company": "JP모건",
-   "press": "MSN",
-   "url": "https://www.msn.com/en-us/money/general/jpmorgan-s-basket-of-consumer-stocks-vulnerable-to-agentic-ai/ar-AA2d7CO4",
-   "reason": "오래된 기사(69일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs admits the ‘AI unwind’ has spiraled into something more dangerous — and it’s watching for 3 signs of bottom",
-   "company": "골드만삭스",
-   "press": "Fortune on MSN",
-   "url": "https://www.msn.com/en-us/money/top-stocks/goldman-sachs-admits-the-ai-unwind-has-spiraled-into-something-more-dangerous-and-it-s-watching-for-3-signs-of-bottom/ar-AA2hVGb8",
-   "reason": "오래된 기사(15일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs raises $6.2B growth fund as AI competition heats up",
-   "company": "골드만삭스",
-   "press": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/ai/articles/goldman-sachs-raises-6-2b-214850526.html",
-   "reason": "오래된 기사(4일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs says resumes are less predictive of success as AI reshapes how it evaluates talent",
-   "company": "골드만삭스",
-   "press": "Fox Business",
-   "url": "https://www.foxbusiness.com/economy/goldman-sachs-says-resumes-less-predictive-success-ai-reshapes-how-evaluates-talent",
-   "reason": "오래된 기사(4일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs AI Coding Restrictions Frustrate Its Traders and Bankers",
-   "company": "골드만삭스",
-   "press": "FinanceFeeds",
-   "url": "https://financefeeds.com/goldman-sachs-ai-coding-restrictions-frustrate-its-traders-and-bankers/",
-   "reason": "오래된 기사(32일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "AI Infrastructure Push: Goldman Sachs Brings Morgan Stanley's Mary Kelly On Board",
-   "company": "골드만삭스",
-   "press": "Analytics Insight",
-   "url": "https://www.analyticsinsight.net/news/ai-infrastructure-push-goldman-sachs-brings-morgan-stanleys-mary-kelly-on-board",
-   "reason": "오래된 기사(4일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
   {
    "title": "Micron Rises 3% on Goldman Sachs Upgrade to Buy and $1,100 Price Target; SanDisk Gains 2%, Western Digital Holds Steady",
    "company": "골드만삭스",
    "press": "24/7 Wall St.",
    "url": "https://247wallst.com/investing/2026/12/03/micron-rises-2-on-goldman-sachs-upgrade-to-buy-and-1100-price-target-sandisk-gains-2-western-digital-holds-steady/",
    "reason": "오래된 기사(3일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Cyera Announces $400 Million Investment from Goldman Sachs to Build the Trust Layer for the Agentic Enterprise",
-   "company": "골드만삭스",
-   "press": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/ai/articles/cyera-announces-400-million-investment-111500622.html",
-   "reason": "오래된 기사(75일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Forget B2B: AI Marketing Startups Are Building for B2A",
-   "company": "골드만삭스",
-   "press": "Adweek",
-   "url": "https://www.adweek.com/media/forget-b2b-ai-marketing-startups-are-building-for-b2a/",
-   "reason": "오래된 기사(3일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "AI-Native Asset Manager Poesis Plans to Open Flagship Agentic Equity Strategy to External Investors",
-   "company": "골드만삭스",
-   "press": "Business Wire",
-   "url": "https://www.businesswire.com/news/home/20261109779700/en/AI-Native-Asset-Manager-Poesis-Plans-to-Open-Flagship-Agentic-Equity-Strategy-to-External-Investors",
-   "reason": "오래된 기사(26일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "How Agentic AI is Changing the Way Data Centres Work",
-   "company": "골드만삭스",
-   "press": "Analytics India Magazine",
-   "url": "https://analyticsindiamag.com/ai-features/how-agentic-ai-is-changing-the-way-data-centres-work",
-   "reason": "오래된 기사(6일 전)",
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
@@ -527,90 +473,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Cyera Announces $400 Million Investment from Goldman Sachs to Build the Trust Layer for the Agentic Enterprise",
-   "company": "골드만삭스",
-   "press": "Morningstar%2c Inc.",
-   "url": "https://www.morningstar.com/news/business-wire/20260922497312/cyera-announces-400-million-investment-from-goldman-sachs-to-build-the-trust-layer-for-the-agentic-enterprise",
-   "reason": "오래된 기사(75일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley just picked this AI chip stock over Nvidia as its new Top Pick",
-   "company": "모건스탠리",
-   "press": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/ai/articles/morgan-stanley-just-picked-ai-115826629.html",
-   "reason": "오래된 기사(6일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley bullish on 2027 AI enterprise spending, names these stocks winners",
-   "company": "모건스탠리",
-   "press": "Investor's Business Daily on MSN",
-   "url": "https://www.msn.com/en-us/technology/artificial-intelligence/morgan-stanley-bullish-on-2027-ai-enterprise-spending-names-these-stocks-winners/ar-AA2iNxJP",
-   "reason": "오래된 기사(3일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley says to snatch up these 24 AI-adopter stocks as their profit margins balloon",
-   "company": "모건스탠리",
-   "press": "Insider",
-   "url": "https://www.businessinsider.com/ai-stocks-to-buy-now-companies-adopting-profit-margins-productivity-2026-8",
-   "reason": "오래된 기사(124일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "What SaaSpocalypse? Morgan Stanley says to buy these 5 software stocks using AI to grow and thrive",
-   "company": "모건스탠리",
-   "press": "Insider on MSN",
-   "url": "https://www.msn.com/en-us/news/other/what-saaspocalypse-morgan-stanley-says-to-buy-these-5-software-stocks-using-ai-to-grow-and-thrive/ss-AA2iCre8",
-   "reason": "오래된 기사(5일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley ties constructive growth view to AI and $21T wealth gain",
-   "company": "모건스탠리",
-   "press": "Seeking Alpha",
-   "url": "https://seekingalpha.com/news/4677948-morgan-stanley-ties-constructive-growth-view-to-ai-and-21t-wealth-gain",
-   "reason": "오래된 기사(5일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "A slowing AI trade is healthy, says Morgan Stanley's Lisa Shallet",
-   "company": "모건스탠리",
-   "press": "CNBC on MSN",
-   "url": "https://www.msn.com/en-us/news/other/a-slowing-ai-trade-is-healthy-says-morgan-stanleys-lisa-shallet/vi-AA2iJKVa",
-   "reason": "오래된 기사(4일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Morgan Stanley acts on real estate tech stocks, citing listing fragmentation, AI may reshape sector",
    "company": "모건스탠리",
    "press": "Seeking Alpha on MSN",
    "url": "https://www.msn.com/en-us/money/general/morgan-stanley-acts-on-real-estate-tech-stocks-citing-listing-fragmentation-ai-may-reshape-sector/ar-AA2iDajj",
-   "reason": "오래된 기사(5일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "What SaaSpocalypse? Morgan Stanley says to buy these 5 software stocks using AI to grow and thrive",
-   "company": "모건스탠리",
-   "press": "AOL",
-   "url": "https://www.aol.com/articles/saaspocalypse-morgan-stanley-says-buy-103001000.html",
-   "reason": "오래된 기사(5일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley reinstates this AI chipmaker as its top pick in semiconductors",
-   "company": "모건스탠리",
-   "press": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/ai/articles/morgan-stanley-reinstates-ai-chipmaker-202517793.html",
-   "reason": "오래된 기사(61일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley's Adam Jonas on why 2027 is the year physical AI takes over",
-   "company": "모건스탠리",
-   "press": "24/7 Wall St.",
-   "url": "https://247wallst.com/cards/morgan-stanley-is-telling-clients-the-next-leg-of-the-ai-tra-podcast-episode-01m8t0xb1gkb7vcqs1pp2f75p2",
    "reason": "오래된 기사(5일 전)",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -623,46 +489,6 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Banks expand agentic AI with digital assistants",
-   "company": "모건스탠리",
-   "press": "Finance & Commerce",
-   "url": "https://finance-commerce.com/2026/07/banks-agentic-ai-digital-assistants/",
-   "reason": "오래된 기사(146일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan, BofA and Citi have a warning about AI and your money",
-   "company": "씨티그룹",
-   "press": "TheStreet on MSN",
-   "url": "https://www.msn.com/en-us/money/other/jpmorgan-bofa-and-citi-have-a-warning-about-ai-and-your-money/ar-AA2iD8yA",
-   "reason": "오래된 기사(5일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Big Banks Are Restricting AI Agents: What It Means for Meta's Muse",
-   "company": "씨티그룹",
-   "press": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/ai/articles/big-banks-restricting-ai-agents-153000601.html",
-   "reason": "오래된 기사(13일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan Stops AI Agents From Using Customer Credit Cards",
-   "company": "씨티그룹",
-   "press": "PYMNTS.com",
-   "url": "https://www.pymnts.com/news/2026/jpmorgan-stops-ai-agents-from-using-customer-credit-cards/",
-   "reason": "오래된 기사(23일 전)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan CEO Jamie Dimon Criticizes High Cost of AI Security",
-   "company": "JP모건",
-   "press": "TradingView",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNX3VpeWQtWmdGZjdIRWlocXFxTkZUdW5SaFN4aVNuLWxwNmxVcWppTEJPMzEtRGwzSWtZeUlSS3ltUjhHeGc4dmRNUGNVRGZVN3d0VUR0bzY0cUFCOTg4TXhCZnh4ODlrbWx0LVhzMDNmZVFDb01TWmxkUktEZXFRSWxtcmJPTkVGcHFwck9USlJiOFRodk1xY1FpUDZkaXhlQThJWU93Q0hVbUd6Mm8ySnVER2J2TzVkendYUlVydmw?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "JPMorgan Chase & Co. (JPM) Stock Price, News, Quote & History",
    "company": "JP모건",
    "press": "Yahoo Finance",
@@ -671,26 +497,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "AI, private-company exits could be among biggest sources of deal supply: JPMorgan",
-   "company": "JP모건",
-   "press": "The Business Times",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdmpKeHJYa0s4dktFOVlLOEhUYjdiX01VMVMxbHZrNTRPRjA4S1htU3M2Zmx3c3BHQUhNVW42OVZiNDY0WU15WG4tNHNRaFhMMGVkU2hFSUN6RmhOVkpHUzV1QjJLaURzZE40cUlPU3RYOWNKUGJjVUI1c3R5elFTZmFYNFFuNnRkOEtCWlE1OGFNaENVd3FxcmJ4VDR2VEZiNXY0QURfeE15UFNLb195SHV1YVNsUy1JS1ZkNXo4U0g?oc=5",
-   "reason": "이미 반영된 기사와 같은 사건(제목)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Alternatives Access: Demystifying the Middle Market",
    "company": "JP모건",
    "press": "J.P. Morgan Private Bank",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWHFDMmFHX3VNZDNrSjl4RVRwb2RtSmdhS0JEeEk0c1pVRUtRTnEwRE1YYVpDMmt3NGktanRLalJHbWxtOTNrejJONloyRWZiOGtVWVFuc1dUU3AxQVpiM1ByMUt0bC01em15V1VqWjV2SFI1V21ESV9nTkpzVHZvQ09BV2pxZHNjaTNwR0syc2ppUHVNanlxX1hGeXFIT28zQVVjVHB1Y3A4dE5yd2gyNzk1UTBFT3FUbmlkbjVtMkNYZTNhRFE?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan Chase chairman and CEO Jamie Dimon calls for new ranking for schools and colleges in America; sa",
-   "company": "JP모건",
-   "press": "The Times of India",
-   "url": "https://news.google.com/rss/articles/CBMiggNBVV95cUxPcFFBQktxdjZYbVBZb1hvd2xVZWlOdlJnZHJMb0FYb2pSeTFrREh3RURfb0t5dlZBS1RrRUFfRTBtN1hQbksya3JOY3RMUWNLR0d5bTA2eVpTZ0hMZ2pHY1VKOWlwV2pnSnZZR0FBaUlNZWVfNGNtTTNmRVR3TFR6TW5uZzFUWWlSa2I4LVRxajFqYTNHek9lOEF6R3kwb0N2TjNxMExUYTBzY2RZWWt6WlZDX2cwZGVKdEo4RTcxb1BGcVBQWkZrWlZqWnBLODM0U1RDVzlxc3JxQ2ViTV9XdHpDenU4WEFhVnEzUTZ4c0QzZVBoYU9Xdy03dERwWl8yOUZwR01ycS1wUVZ1MDlZdnk5OGhvNmNqTnlZcEVYUGx3WEhPM2xvMkZ4aUpGYy15cWIwMWpGM2hvMmtBWjJwWHlMUkxLbmkyOVZPSEpISmE3bTkyQ19rQ2VBSmtNZDMwNWNUTlFfZUo0SmkxREVEU1JIZmhqWWRuczBnZUlMZVBPUdIBhwNBVV95cUxOMFg4Yk9aem5WLV80ek1pS21pX3AzUkRyR0pUM044ZHlIN3lCaF94aklXd1dZOHNjekdZS1pWSVA0TGN3SGlKVkZ2ZEhRaWRsUHpGekRqQ0Y0UU5WMWJnbk5kNDJlZ3NnYUY0SWZKQW5IdzIzWVF4MUZxbFNKS2Y4Z0RraHVqTGZlU2NSZG9qd01Bdk8waGFnMm4wRTBLcjF1SGtpeW5DTTg5YnNvOXlyX1AxZUhDZGJlcGh6UE5Dc0xzbEtOOWNrbUFnRUhNeUtkTWtrbGtoTERRclhKem40ckVfbjdNNHNPY3JWZmh2cVhFbzBhSmhTYXR5bGxFWHprSm1JQXlQRDlBTUZkXzJfdjhBRmV4Q2lSdmNYc2pGYkd5b1NzaUhEa3VHbkVmaFhZS19PZ3ZHVmJzdWZlQVBjcHo5bnE4cGw3eVZndFlZd2VqUFhHRXhXN3RaNTV3dFktWGUtcmFtYXVBbmNfMGJfZHY1OHZlRk85cFMzclZBZEZqbkk5YU00?oc=5",
    "reason": "관련 주제어 없음",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -703,27 +513,11 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "JPMorgan Chase (JPM) Names Bregje De Best As Next CFO",
-   "company": "JP모건",
-   "press": "Simply Wall St",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSkpVZG5zNER5cUtVRE92bEtFVW1oZVVHRTZpYnM3b0xMa3RDRlZQRFV0bWptU0hUbXNYVFRmcHRKUkxwQnlORVRGYy0yS1lzN05YWnpvVkJocFZaQVVRalRBNTIwLVVobTdpSkVUTndFVWRORHZ5WDZPVXdGVHIxLTRVWGpmUEFaZk1kNWdrbWF0LWoxWDFpcTdsdnltV2c0MGZNU0NCRTVMZy10N3gzRW9BTmt6MjRyNnfSAb8BQVVfeXFMUGNyOG9hNmI3UXR4NzZ4RlBaeC15aEZVRkpQY3pyOVdUQzFnLUlTWWlqUkl5TWhIaTRUNW5kMWQ0THhjUzdLUjBQb2tybE84MW9EVTBrNFVUdC1BdWVXZzZkSjR5TnlUaWZDZE1aN29OVnBBenNWNzRxLTlEWnBVTlZwX3E0bm1KTEdoTV9OTHNkNl9STkFjdGhLMXJpb0dJTXVGQ3I2MkFQQ09IeWtGOXBFanFzbm9GSmRXRUNBZmM?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "JPMorgan Asset Management (AUS) Ltd (JEPI39.SA) interactive stock chart",
    "company": "JP모건",
    "press": "Yahoo Finance UK",
    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE05R1RoNkoxcFhHVHdhX0VveFBEVEtJWTh4T3dRNVFDWU1seHhKazk5MmZ1dDNSX1FyVUJTOVg4TzRWaWs1VzRQb3ZEYlhQV2VIVmFQOXNpc0VpdlBpSnU3cw?oc=5",
    "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Bank of Korea and global banks differ on growth outlook",
-   "company": "JP모건",
-   "press": "Chosunbiz",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1Xb2pFQ3AwcHJ0NFFvRk5DTUllOHFtNXptZEtYWUVESWw4VWpyUXlORV9zRVVCQ0ZUU3VvU3dJYnBLeEhWSldFSER2RXowY1pTT0hMdHVQSzNCWWpleVk3aC1ZeTZlSVliWV9wMUJHb0FGYmZXc1Y0QmxNNGlTOW_SAZMBQVVfeXFMT3lVZXRlZ2pCTmdkVEVFWUx5cFI0SXVLX2FwTHRpcEtCU0ZrMnNPalZ2cGhQQXNxNDVCc0FyMnRNWmU3ZlJ6YWlqOEh4aXBuRjNyajNmT3laQ3lrSnhudlR0VE43NzF4UEVROTBNUmVhNFpPc25Pb2ZRQ01vWFE0Ykh1NVJzcVIyLW8xN0lsR1h1cFQw?oc=5",
-   "reason": "관련 주제어 없음",
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
@@ -735,82 +529,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Private-company exits, ownership transitions could become one of the biggest sources of deal supply in 2027: JPMorgan",
-   "company": "JP모건",
-   "press": "The Business Times",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPcHZxRmd5SGIxdS1pNXFVZ1l3UkVJcUZxbks1d1Nvanp5QUwwVlQwcTgtZE0ySm4yNjFZN0l3aG5ENEhwLWgzNkdmdFhURFU0X0w3Q2xSWENwSWJoQzFVdjJMR2plU3MzT2c2emUzSk1aZGJwcDQ5WEhjRXB1emM0ZnkyMjV6WGd5eldHVnN1MGNJM2hEQjdJa1BSMG5vdzRENmVTc1ozblAyZ3VyVmZ5YUViSThRVDBVZmNjdnREUnY2WTl1UFZVM3lJZ2xvWnBDa1hYTjFkUQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Weekly Market News: Buffett's Death, AI Funding Risks and Economic Growth Concerns - NVIDIA (NASDAQ:NVDA)",
-   "company": "JP모건",
-   "press": "Benzinga",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUC1yMkZ1MWxaSV9VYmctMVdKQ1FWQ0UxTzctT3NSUDdoRWo1MU5WX0lZN0xzWTZJVEpkS3BoYkdPRUEwTXRIamNLSDNsQVh4dlpUWFE0Zl9VREowZGRoOXM0MnlCdFNUV1FMS2ZkdnV5Y01HYk9oaW14WUoxcmNNR2pZZVllaVRfZFpFWGlUREFvV2Z3bnk0cXI4M3EteVJrRmNPWXkyc3JreDN0UFd3cklEZHloTVZHWjFrZTlTVE8?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "JPMorgan New York Tax Free Bond ETF (JTNY) holdings",
    "company": "JP모건",
    "press": "Yahoo Finance Australia",
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1kZTl4WUlkOHM4WmNvZUFFdUVGVVZpcTYxOTE5a0FNQ1M2UmgtbFd0WjlWQk9saHJqVlNPcmZfanFfT2t4Qkw1MGNpUWg3OFg2TDJHNTFpNkhpR2FIeEE?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Musk Wants to Beat Submarine Cables With Space Lasers",
-   "company": "JP모건",
-   "press": "Sebastian Barros Newsletter",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBING84ZzZEbW05dGNIX2tXclI0UGwwdFFrVDhBRHppaWdDTUlJUWlJR2tIZHczSjdwbEZvY0xlQVNBUEZIUTJ5VG5LekxDajlfYzFkQ1pORlp3dXVXQk5MMllWcmxCbHljVFFWUmhsYWVtVjd3X2c2ZXJwRFVtUFk?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Bank of Korea Sees 4.1% Growth, Nomura Just 2.9%: South Korea's 2026 Outlook Splits Over Whether Chip Boom Will Reach Consumers",
-   "company": "JP모건",
-   "press": "BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBlcmIxR1NzNjRpSUlIU1JGUTBmYlJOdG5KbGt1dVBKdmRpZWVmeW5LeUxlS0x4SnJId2VZWXZ5S3VUR2ZvVGtyTG1uOUVsU0FPcHo4U0U4Tm5EYTVvUzN1MmZneFhKcks5UU9pTzRkVFA4dTE0cUE?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Global banks split on Korea's 2027 growth outlook as doubts linger over spillover from chip boom",
-   "company": "JP모건",
-   "press": "The Korea Times",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUVUteHd5VXJWUFE4WV8yX0U0aHBqcG9lX0lITG14Y242aFA4TThUT3ZGanRiTTdvOW5NVzdSUW8yalFDcDZpMEFTZGlaeVpMcFpjcTRfYXlzVVBnSWJNVUpCZmxfNVZKX3RsV2JrdjhvbDIyay1tTEhVUzBicEoyN244MkZvZ2JfcFowR1ZMdER6Znp2NmE4YWNvcXg0OHVZdnUtUm02ZWJMWFZZaVFDeFI3eTZ3b1lUamxnU3V0WHhQeGdlVEl5TDduakptYTJNdTlKNlI1WEfSAd4BQVVfeXFMTVByenZPNkZ0NUh6eFhJNXozclVQUEJ4TFRXdzhuSE9VbzVKbW1YMlIwYmNscnN2OXRQaHZXYTNPb19JdjN2RE4xV2JiX1JqQzdpdWdfMVdIeDVOTXk3bE1IZHFHekZSVjVKcmU2MmJFSEFsU0lyTW9XRWpvMlVmb2s3WTZaeTlqT2hWRHNLWTZOQl94T3JFTGMzbVgtZzZIV0NkSTAyME5KUzZrbVJkVE5XSkN5ZnhzNDJYd3Z2WVNiUHVKMWo3Mk1qanh4d1l2UVI1OS1reVltNkVYcUtR?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "L3Harris names Dave Zack head of space unit as Lauren Barnes leaves",
-   "company": "JP모건",
-   "press": "MLQ.ai",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUnI3RThZYlphT004dG1nTW10enZrNjlyOEowNG9lMHQtQkR3S2NlcFFmTDR4YmhoM204b2VKeUEzTW5EQTM1UEdXLWRPc2dVZGFEYml1RVlwVjJKQ2VYRkxBdW5qUE5Dc3dKYk0xX1dwQjNFUGo4X2FqQXVVbFhpWkE2ZTNUQ19KSDN0Zy1QQzBQZw?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Bank of America's former India CEO Kaku Nakhate passes away at age of 59",
-   "company": "JP모건",
-   "press": "Business Standard",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNUUREb19sZElJZkRXa2luTWRSNENJS05keUJEcHVuRnpnak5IUmpFMkRVTWpmeWdvU29GamlZYVdIWkRySUpvOEV5eGxFOUZjMmxiYThOZlhKSVVUZDdCTGJEZEFsZzZ1dUVvWWw1ZmVsVTJvZk5OYjl4VzFybGMtaHktOWVFTjB1Z2hXTVl5dkZGbzd6SW1VaFNpQlE2ZzktVHViaXZCZUR3bEw2azlnc09PMzdueVBRS1JpWE5oOHZmTmZvbi1OMmkyaHdiYVJwSzhTVlRPZHjSAdgBQVVfeXFMTVFERG9fbGRJSWZEV2tpbk1kUjRDSUtOZHlCRHB1bkZ6Z2pOSFJqRTJEVU1qZnlnb1NvRmppWWFXSFpEcklKbzhFeXhsRTlGYzJsYmE4TmZYSklVVGQ3QkxiRGRBbGc2dXVFb1lsNWZlbFUyb2ZOTmI5eFcxcmxjLWh5LTllRU4wdWdoV01ZeXZGRm83ekltVWhTaUJRNmc5LVR1Yml2QmVEd2xMNms5Z3NPTzM3bnlQUUtSaVhOaDh2Zk5mb24tTjJpMmh3YmFScEs4U1ZUT2R4?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "8th Pay Commission: Real pay hike falls to 8.9% at 1.83 fitment factor and 68% DA; why estimates can mislead",
-   "company": "JP모건",
-   "press": "Upstox",
-   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOY2cxV21lbDdIWVBkSS1YRUdLZHgxTnAwLW0zMzd0SkhRRUVWTGNrODBOaEdOeTMwSHBibkF1d1cyWEdrUWVaZldZaFZJbTZHSDlGem5STVdmam9tbXJCdmlVUkw0QjRzaTdsVndDVEZPTEFYQ2U0N3JoeEl3TENXN3ZOblhNWS1tNzJMTVEyTTNabkJqZUx5cmJBWTI4Q2hEM3NEU0pxNzFuVzBFbl82MnhyaVRPV0luOGlWQ0loWTFlWlJHaFcydVlBMTJETV83THlkOHFkZmtZVHFqcDFYeDk1MmNLZF9kTE5KQTZQMGhnSHlibGhrRWZhNm5aT0l4SzBZNGJNaw?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "ASML Faces Twin Pressure: Washington's MATCH Act and a Cooling AI Trade",
-   "company": "JP모건",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOMnIyQWRCR2FoR2lrbmVjTWpkbmhyT2ozcHlwVlJxU3BFalhxbi1pU25JNEZIdkJHQXIxUmVhS3g3akhTOUI2Rlo5dE5idlBDSFlmOW1lX2I1Tlh5SFJhaTQ4SUc2X0tUV0ZDNVRsTHdDaEtoWkN2a0pzLWtLWmVabWRqZ1pSRWo4aEJXa3dtWnZtS2JGdzNLNFJjYUhHSFkwT1FnZ3NzcEFEc0djVE9aVEJGVEZ5R3dKNzNUMy1SeDNFVE4tOS16SHRSTmpCaG1FRXNRZk5DaHVadw?oc=5",
    "reason": "차단 출처(주가·시황 사이트)",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -823,22 +545,6 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Stadler Rail stock: JPMorgan raises expectations but keeps Underweight",
-   "company": "JP모건",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNeDB6Y1JkMTlTUUJHR0wxNWQxTF9NaGtkY05xYVhjaFc0eG5FX2MxdDRuTURvOC1hRDZjWk9PaDFRSnYzQUdqMFZSSEJXMFZYaW5mcUd5ZjJVVnRQODUtUlpIck1TdHZ1MFhpb3Y0Q3gtOHVOdWJCT2NrOURWVzczRHkxcWRlUDRMVDNKbS1ramlYUzVJWm1LbXVkYzc1Qnk0bWZ1amdxUnllZWpnZW8wM2ZXMjJNQThYdWVudzFGRVpCS3h5MFM4S0pHVm8?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Dimon Calls for Schools to Be Measured on Graduate Jobs",
-   "company": "JP모건",
-   "press": "Wisevoter",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZHJhTEtmcExZaUN6RF9QLTVHRTdmOWFLUV9PV0VFUk50aHpmLXNUckJaU2RtWk1VMElGYUVIUlUwVWxYSElCODBJaWFHOXF2NzhXWGV5bTlxQXJnUXJrWjFDblhFcW9zXzJHVXNzbDdzNGZRQlVOQXlKQnVlUnc5cXJwdWQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "JPMorgan Picks 270 Park Avenue for New Headquarters",
    "company": "JP모건",
    "press": "Wisevoter",
@@ -847,146 +553,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Dow Jones (DJIA) Snaps Seven-Day Winning Streak, Falls 100 Points to 51,156.87 as Salesforce Slides",
-   "company": "JP모건",
-   "press": "BBN Times",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVGpwSENXSUExaGFTMXdnaXhOQW5fdHRsQlJSeERubG15SzlmTjR6RWFSemFFUFZ3S01DRHZIUkJuT1RPSGsyRUdVbURjSTdFc0xvN3hjb0E2SWU4dlpZaDRTTFBaaTZ3UUMwdmtlSDBVWkFoYy0wWTAzcTlUb1FnRExiRHRDNjRkX1lxZ3p3Tk41SDJXc3ZqbGtma05WNzRRb2RUbDBzMmdmNWpnLWdzZDNrRkxuOEFoWHJZTkNRT214aVZ2ZUZ3TXZQQ3BMNGlBTEE?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "JPMorgan lawsuit takes new turn as accuser's witnesses retract claims against Lorna Hajdini, lawyers quit: ‘It's just a bluff’ | Hindustan Times",
    "company": "JP모건",
    "press": "Hindustan Times",
    "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxOUWduMW5uOVlTVEgxTTUtaGs1ME9BTnY4aWRZYWpraGFjV2lvTFdGTlM5Z096ZXQweHphWGdpTDBvcFhJbGYwaVhHcnhRN0FuX2N6QkR3MTBRY01EMFQ2TDllZm9lZ2ZuOWIwZkxORldmcHJVU0tRR3BlMXlIcDRhbllTRi16NG5MWEt2RFVqREY3dVhpb20tN2JyUjZpR2dWdHFWSHZDWG11V0lzVXRjSF9jckJBcXl3TmtNVFMtc1NCekxRak45aURqcllmUzlDYjlBV3Y0T0tpSGc0SGEta0taNDhDcVhrYkNMdlpadmxQczdiYm1Gc0lkcjhFSkJwQzUyajYzMzF6b1JVeFdYWmhmeFZYdVltb0VN0gGgAkFVX3lxTFB1ZkFGT3dHTVBJanliX04zV01LSmd0ZzNVYkRUZERKd3p5R1k3TzJSWjFJaVdZWEx2a2pWWDUydFg4ZlBIUDgwQ3pZdjRKLTFiM3BKU0pkV0gxdmNoblVzLURlNEt1Q0FJdXFPa19IRFVzSGtSMTd2SmtkVEwzZ0pKdHQtYjdhU2FWYVQ1bmJqVzJLeEk2LUs0VlZLa3J2dmNFc2FYd25zZnNkN2VYZ0NTX3NhbkthaHd0MkI5aDk0eURhSlc3U2l2TU1kRlRIbll2V3V2SWdYQkVFVEpNcjdaMmFWbk9DNEgwX0NWWjhHN3J5MTgxVl9menB2c0pHTkhiZEkzSlR2aUJBaWpYcjlibjZ5MlV0YnJaeE5wR3dfZQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Bitcoin Ranks No. 20 Among Global Assets With $871.14 Billion Market Cap",
-   "company": "JP모건",
-   "press": "www.tokenpost.com",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OU2ZaX0dYQjZoYXAxckVBSS1yelVlM095MVo2ZjlxWUpQVFA5SS0wUGc2UGEyMk9ob0ZzOGtBdGlBdWxxY2NsamJJNEFkUDZHTUliNEtoMW5FQQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Bayer's Tariff Exemption Hinges on a Price Deal, Not Just an Ohio Factory",
-   "company": "JP모건",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQaUpfVmd6amZoQWJ6SzVWWTliVmFzSjlaU01sMDlzdTlmMHV1bU1YVlM0MlJwczVCTXlCanZ3Tjd0Nnh5cW1ZNEhOaDdLM0t6ZjdEWTVLR0RjdFVrV3NUYk1Id3Z1LWZhR3B6dFZ0ZGd5ZW5xWGE1Vlk5bTZsRF9zWVFvOFFzdkc4eVl4UXpoUExDTHNWVWtpNkRzS1N5NENXSm1Jcng5ak5FNTVqYjBZeHYzMTMtMUZxa24yOUpPRU9nV3loUE9sTmFMbGNkb3ZfWXNqbDVkSklOZ0c2?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Authentic Brands Lines Up Banks for New York IPO",
-   "company": "JP모건",
-   "press": "Wisevoter",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ubkNSenNoUGc2djFPU3ZqT0ZtZzhxNkpoQ3ZiYmItMUFEbjZ0Q3FNNWplT0RndlBGN3Zxd2xZMGNsUUtic29OX09ZRGhqRmpXbW5HYll5ai1VQnRNQVpaeHpCck5xNEM2bGdnNGxFamF3ajc4Qi1kMWxsNjFIWUE?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs sees S&P 500 earnings growth slowing to 11% in 2028 as AI risks mount",
-   "company": "골드만삭스",
-   "press": "Seeking Alpha",
-   "url": "https://seekingalpha.com/news/4679784-goldman-sachs-sees-s-and-p-500-earnings-growth-slowing-to-11-percent-in-2028-as-ai-risks",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs sees early signs of AI taking American jobs",
-   "company": "골드만삭스",
-   "press": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/ai/articles/goldman-sachs-sees-early-signs-174700098.html",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Employment Data Now Showing Signs of AI Taking Human Jobs, Goldman Sachs Says",
-   "company": "골드만삭스",
-   "press": "Futurism on MSN",
-   "url": "https://www.msn.com/en-us/news/other/employment-data-now-showing-signs-of-ai-taking-human-jobs-goldman-sachs-says/ar-AA2iUkVx",
-   "reason": "이미 반영된 기사와 같은 사건(제목)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs sees S&P 500 earnings falling 8% below consensus by 2028",
-   "company": "골드만삭스",
-   "press": "Crypto Briefing",
-   "url": "https://cryptobriefing.com/goldman-sachs-sp-500-earnings-2028-warning/",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Says Micron’s Pullback ‘Creates a Tactical Entry Point.’ Today the Stock Is Down 6% as OpenAI’s Revenue Report Hits Memory Stocks",
-   "company": "골드만삭스",
-   "press": "24/7 Wall St.",
-   "url": "https://247wallst.com/investing/2026/12/04/goldman-sachs-says-microns-pullback-creates-a-tactical-entry-point-today-the-stock-is-down-6-as-openais-revenue-report-hits-memory-stocks/",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman says buy these 6 AI stocks with the data-center boom nowhere close to peaking",
-   "company": "골드만삭스",
-   "press": "Insider on MSN",
-   "url": "https://www.msn.com/en-us/news/other/goldman-says-buy-these-6-ai-stocks-with-the-data-center-boom-nowhere-close-to-peaking/ar-AA2iSpTs",
-   "reason": "이미 반영된 기사와 같은 사건(제목)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs sees S&P 500 earnings growth slowing to 11% in 2028 as AI risks mount",
-   "company": "골드만삭스",
-   "press": "Seeking Alpha",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUzEyVzNER21CLU5aZjNhNDZnVXU1XzNUZDlXenpiRUJmY01pX2Zsc1Via2t3YlBuVXIteVhFakxWUnc3aGlTU2ZwaUNzdmZQYkZZbFZWSmtXQXBCc3c1Smh5TDl4YWluUmUwN2QyUDV6cGd2V1JJZ0dISmVMV2lhTUdpZ0hMOGw4U2VPVlU3N0tkUnVpZ3F3LTFqb1kxS1VJLW9YQ1EzcVJkYTYxdVo2Q2pMS2pJWF9EMnVRZFMyMFM2ZnhE?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs sees S&P 500 earnings falling 8% below consensus by 2028",
-   "company": "골드만삭스",
-   "press": "Crypto Briefing",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBEcFdHejR4VjRQaGJIQWQxWnVVX1p3Q05xMzVGQnBVSkphYjJwOERBTWZsaEtoaUxDSHJyd2ZIYXpRbWRfNTRMOHhpUnhNZk5EMnVOb0tkczBsUUdPSUQyTkxQV2xrcnZnVlhVYUtWcno1NGZySWN6a3l3?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "What Is Goldman Sachs (GS) Signaling With Private Liquidity And Electronic MBS Trading?",
-   "company": "골드만삭스",
-   "press": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVklNQTNmS2s2ZWdIX2wySnVhSGpJRUhUVkVJdV9YVElXOWg5N2loUnJBb0o1OVVodnhkaC1NOFdEWlJPOFJWZXY3VjVLRm8wX3NwMnA5TkhfOUppWlk1bEFxNlpyc29iZG5SRU5aeFdFOUtVeF9kSml5cHFFVUtrajVhRnl2UzBYSHBCSm82Z0RwSmptem8zcWN0TXZxODhz?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Upgrades Micron as 2028 Supply Risks Emerge",
-   "company": "골드만삭스",
-   "press": "cwibc.co.id",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5sNlVPM29xaVNnWFFtQi1GU041NVhORlJBb2ZENnN1aTE4bzlFQWdRVFppc3R2MzF2SHhyaHhLLVV5dlFqdngwbFZ2TC1qdGdoZU4yMEhhTzltLW5BX25nRmFLRGxjdEw0SC1xOHFhWU44UQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs: Global Markets Have Been \"Hijacked by the AI Trade,\" With Treasuries and the Fed Path Reduced to Derivatives",
-   "company": "골드만삭스",
-   "press": "BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DbWVtXzNhMVJmamV0OS1xZ21yVHJsY25TbE5FWHRlaGtmdnJHQXBfenA1MXhiNlJrRlEwbXR2LTgwaVBQRmxJZGpObTRpcEJaWUVlNjE2YzN2S3Ewank5OEZZS09YOUlya0hRZzNJd3BvMTJIaHc?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Authentic Brands lines up Goldman, JPMorgan for $25B-$30B New York IPO",
-   "company": "골드만삭스",
-   "press": "MLQ.ai",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQUW45ZVQ0Q180NDNmbnotTzI0NUd1ajJhOTNiN0M5YVdsRmIyNFpRek42bnNZOFpWTXZ6NzdGOXQ4czZzdTVady1rOUxDejFkYWtXd2lXMS03SzYxWEZndmhpZU5NcW9WcjBjc1llMXAtUkR5OHliNUJxR0h0M0oxUmJTNjlDclhHTlhSTUtQME9mZw?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Upgrades Micron Despite 2028 Supply Risks",
-   "company": "골드만삭스",
-   "press": "Demokratis.co.id",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZeFVKQ0dWdm9iZ3lyNDBqelVValVVUmhxOGY2Tno3aThtMGg1VGw2UnIxSllvS2d3LUtiNXNvSFlNTXVYWUFtQ3NTNEhBZFFvZU91TkVOMmI5UW45NUd0c1M5ZVRyWko5TFlkcw?oc=5",
    "reason": "관련 주제어 없음",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -999,42 +569,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Goldman Sachs: Moore's Law Hits a Wall, Semiconductor Battleground Shifts to Packaging and Power Delivery After 2028",
-   "company": "골드만삭스",
-   "press": "BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5VN3pKSmRDYXN2cHp1NEdQTkFUa05QOV9aNXpYcVZQSFc2X3VfbElNWVBxSTQwcGQzWDh0bXF3bC1TTFdVNEpnNU14a2lPTFc1Ulc1YTBZNmNXU0Rtc0FIYTkxanFPRXVZVk1vN2F5eEFwZmZvVVE?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Goldman Sachs breaks from Micron’s CEO with a blunt 2028 verdict",
    "company": "골드만삭스",
    "press": "Yahoo Finance",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS2h3cDNWcXFIWm5mb1RuZEt5ZGdPdzAwWm9wNzg4bE04THhTT2pabWhybjBFaEg1M3I3SW53c1JmYkNVRWl0eHlDZmV1UFRKaUVsSEl5RnJiWkdUTm0xM3BQOU1aaUhpWVhnYlJ1NXUwR3d1STRiQi0wNmpqd3p1WUF5ai1XUFR6ZGVXV1RvM0stRlhmaWczaTUzTWI?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Clean-Tech Bets Backfire as Investors Navigate AI ‘Recalibration’",
-   "company": "골드만삭스",
-   "press": "Yahoo Finance UK",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOYlBfZzM5VFdybVdIRkF5MkhVUUhSS3lfN3BZY1RfeF9sRTVEZjlVVFRLX2k0dXZmVEF4eUxuVE4ydE9jaV9hbHEtM28xU05KWVc4NVhGeDhoMjkxU0xkQmswMDRYUkhMLXIzVURNQXhaTmlQaFVyVkNzaV9MVFR4Vkp5ZlZpcHdmRW8w?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "The Sellers Have Become Buyers: Wall Street's Year-End Squeeze Is Taking Shape",
-   "company": "골드만삭스",
-   "press": "The Dark Side Of The Boom",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVTdzOUNpZ3htSE1VYldrSi1lc1otc3FnZndzRG1qY051ZFhGVG9rZ3RoSGpsTndCalJXWVZMYjNkV0UzNUtrNVNXT25yMmN1UFZVS21HZUpkTlRNMUdZdGY0QjQzTFZSYThZZnA4Rm9nLU1kaFVvVW5VZG1LcUZRNzBWVWp0UQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Buffett's $5 Billion Goldman Sachs Bet During 2008 Crisis Was Agreed on the Way to an Ice Cream Shop",
-   "company": "골드만삭스",
-   "press": "BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBnSVM0Wm9EOVBsaXhxYVFsamhjenFEMnNxV09iWVFjODg2VHNlbDdPcnVET2NXeldFbHllazc4S0g1ZzI3WUY3LXhLNkd3RzA4YXhsdTQ2T19oSjJaTVowUkIxd1RoQmRTWXEwMWpoWlV6Z2xEdHc?oc=5",
    "reason": "차단 출처(주가·시황 사이트)",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -1055,66 +593,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "South Korea's Samsung Electronics, SK Hynix Reignite 'AI Bubble' Debate as Brokerages Say \"Correction Is a Buying Opportunity\"",
-   "company": "골드만삭스",
-   "press": "BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAxOVJxVDVvVFJrMUg2d09NZ0EtY0lGSjd1NVh4TGdwMEM3bDhqNVRJSnVROEo1a09oalNSTmdJMHpsZHNacThfcU9jM0ZLMlZRZERkMEt6S3pQbVNSUGZrR21feEYxMXhfRXREalN6eDBRR1B0Y1E?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Upgrades Micron as 2028 Supply Risks Loom",
-   "company": "골드만삭스",
-   "press": "bsinews.id",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBncnNEM012QzBwWnF6bGtJMHYzTlpBMFg0bUdsdHdoOXlaMHBrZFYtODRzVnUtTG1XQ2JGZFB0WnJ6Mktmc3BzUjlERlNqVW9QRExqTDZsVHc5aTFzQ3NWaVljR2o?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs sends a strong signal to Nvidia stock investors",
-   "company": "골드만삭스",
-   "press": "TheStreet",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObWlLeEx1cjJLS0o1YkxNbXlqQ2dtT1FVWno3eUZxLXZHeGZ3RXhNSGVjVDN6M1hHZ193VEFzRGpDQnlxRkRiaThEZzUwRmIzVnBTYUNHQzhkSEhQVWN0Zk94dWlBSTEwd2s3Q0hFcHdvS00xYm9Hc3hNQWlEUlBTcXp4eG5GdEVyWTFXT25KTGtPZWpTZjFoWmNSZjRBUG04Smc3Vk1iVQ?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Goldman Sachs is facing a question investors want answered",
    "company": "골드만삭스",
    "press": "TheStreet",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZGtMWVZRMWhOd0Z2dF8tbUxFWWxwbnpfLVFReWJxT25KSWNrQTd3dWszMlljZ25HS3FCV2VkV3VIc01vVWtvb0JyOS1WR211SEdUX1FaT1oyUklLUEFqdmRDYTdYTmVscFloMjZqd0NIWk85T2RoVmNVeFo0a09mb0VjZmJZbFpPYjBVdjJVTi1kcDI4bE1IQWtsREhRMUFtUUlR?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Upgrades Micron Despite 2028 Supply Risks",
-   "company": "골드만삭스",
-   "press": "Peradaban.id",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA3YUdVWUw0WjFUN0VuWGU0dThNRDl5dGpqWnZUY0pPSXZrWTNja3FfRTZlOHBxNmhoY0p6TWlobFdXNm9HMXU4YTN3eGZuZFpkWUZJQ1Y0XzVnWExpOEFaRFdrWDFyY3c?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "SoFi Technologies stock: Goldman Sachs keeps Hold, targets USD 16",
-   "company": "골드만삭스",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNTDFYVUxEbm1rRlIxa3BHd2g1djZJV1dLb2tNbVR5bE5mRUlZYXhwMGt6Nk1wOXo5bTlMWlI2U2RDV2g5bXFBa3dvRHlJZGt3b3NvOHV4Q2VVcGlaYTRKVWwyNlBUek5zbnFGZjBSeEZhdmZURU5Ra0drNjJNSkVCTGlLY1FRcUZLdFlSdHdKNWF6eWhCSFJRalNMSy1pZF9jaHdoXzFYLVQwMUFOWWpPQUstZGVTaVY0RXZ6TFBkZElyQ2NK?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Upgrades Micron to Buy Despite Potential 2028 Memory Oversupply",
-   "company": "골드만삭스",
-   "press": "gadget.qoo10.co.id",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcUFyNGRTSjJNQlh5TmJvZHhpSmhBQ2xQTjNlcFljTUVTTXBXWmo1U0RFYUQxd1lLWF9XLW1Vd1NCdEQwWjBvcDg0ZURERFRXX3Q0RFZfSkJlS2hlN0R6cXZhTFcxSjJsbE5KZDY5ZDU3N2FkWTVCbVdEczYydk1YcmhRbElVU3BzWC00TzJTUFczM1pCRnpkV3dn?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Upgrades Micron as 2028 Supply Risks Grow",
-   "company": "골드만삭스",
-   "press": "SuaraGarut.ID",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5VSlVxTFphZ2hjenl6QTJ2QUM3VS14dDhGRkN0S2dtdm5fTzNOc2hOaGcxRUVzSUJiX29DQndMRUdsQktsckxfa0ZlU2ZCaG12N3pNVWhyeDBEZHB2ZndEeVRxNWpGS29P?oc=5",
    "reason": "관련 주제어 없음",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -1135,67 +617,11 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "U.S. Bancorp stock: Goldman Sachs conference set for December 9",
-   "company": "골드만삭스",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYWN1YXJYMlR5SjRScjBmWXNob3Z2UWo3Sk12WmpudXVUMHBPaVk5Wm9FYkVoZkdpaUw0SEJKTzFlQ294SllDTk5MU016czdLZXlUZW55VzVkNVN1a000Tk84bmFFYjJQYV81dGRDOElkSDZiQ0pFajRQY0Y2S1F0b0pSX3NNd1VLeUlXUlVVZzctVTJVamk0eTRpRS1DakthQVgxaGQ0Ym1JTTZmZmdhVWhLSTk4VXRyQlotMlhuZ1Azdw?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "UNFI Gets A Goldman Sachs Upgrade, New Price Target Implies Over 15% Upside – What’s Driving The Upgrade?",
    "company": "골드만삭스",
    "press": "Stocktwits",
    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOUjZVY1RyaFhJUldEajcxcjBzM2x1UnpubUFLZWRnN1huNEtoSnZicEpJZ052Z2tNVjEwVDV6TDJaMUdtUzZNY3FOUVJ5Qkk3WWdqRWZZWGJOemRpM0U5Ukp0S0JmYjAzWl9rSFFzYXZQdjhZNmR2bk9qSHlQTGhGdk94aHhxQXhjRFJjdlF5MVMxZmpoUkVEX3BOS3JWTlhPc1kxdk5jU3hIUXlFbUE5ZVBHUk9lOW41MkREaUk0OHc2VEFLZmxBRnFCYUF5YVYwcHU1R0JqcXFWaXVSZTJfUUp6dG5ZNGFLNGlvbmxQX0lZcFNheEZZ?oc=5",
    "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Micron Samples AI-PC Memory Modules While Goldman Trims Target in Buy Upgrade",
-   "company": "골드만삭스",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPeDdPNmpRRGY0dG1ZTEVJNkN2Y3R6aE92bUl3SUloWExEYnFCYldtSzRGcmZVWWwwS3p0eVdSTUtJaklpR2NwRjdBZWdJZEJXblJtOWtVbXh0OTZWdmNfTHNyU2lGYlVTMndvOTF6ck15U2FwNXZlVTBTWmIzNGJCV1h1WkhRUDlFLVh6MVJzVEVWOFA2Vk13QXBwbm40bHZ2WDF4eElIYVowdmN0VWRISFNuZVhSbU5XX01neHlyalB5dmF5R1pWdHlKeGU5ZFRYaTM2Q3BZaHRSSzh1Qld3dFB3cw?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Nvidia Shares Fall 7.6% as AI Competition and Risks Grow",
-   "company": "골드만삭스",
-   "press": "Peradaban.id",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBWTllnVzFTakdTLTl0ZGVXVk9MbnpGckl1UmhmdmhzLWswTzAzRHA2cGdEVU9WNVBoTl8ycGwxeFhDb0h2eElmQVliRFFkZnFOWlJzNFhuSERfaDRET1dWbGJVZVoxeFVRbGc?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Micron's 2031 Contract Cover Can't Shield It From a Fresh AI Spending Scare",
-   "company": "골드만삭스",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOa29WeTU5V2FqQWZwM24tdERBenM2dVd1cDZLYk5kRjJZTlNhb3hOZExnRFVZX2c2Z1V1MjF3UnF1cEFYcmtoMWZ0cDJOREM1dy10ajM4bXFFSzN1clFRakZOSll5WEVwRnNIZ1h2RXNRRzRUb0NWSi1FZi1OWlBYc2NwemhYbHo4MkdRU3JoSlVlYWlOMlBPb0p1VXZhSmUzbUF4a0J0ZkwtLUFQTVRIM0YtcV9oOTBjM244SjRBZXdnOUcxWmZZdHJYOWtRQ2MwX0cwZ1k0cWxOeXZhRkdQZg?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Data Centre Stock held by Goldman Sachs with ₹10,100 Crore Order Book and ₹4,000 Crore FY27 Revenue Guidance",
-   "company": "골드만삭스",
-   "press": "Trade Brains",
-   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNT2hobHJSTENFd2hIdy1BZEYxNzN3YVJtcE9fZDlMUDFHTGJYVDF3VmpRSTlXemk3Z293X2xsM0EtdDgxRndKOEJVRDRhTklIYWFLVHJyaDhydGRhU1Z6ZU13Zjl1QmhlWUM0UzdMLTdIZlZpN1hCdkVsQTNsZEJNQVVIN05ROUJCTlVmcUxQOXBXOFBkOTM5ZEcxQ0pkM1RCd2wwVEMxS2JueDZPQkd5SmNtQ01vdV9rbDIwWVNQVGl1dExBYktkZFpVNHNndjhSXzl4T0JTSmpiMUFTb1VnSnlIb0ZJdw?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Micron Looks Past a Friday Chip Selloff Toward December Print and Restarted Buybacks",
-   "company": "골드만삭스",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPaUlvWjJKd1h3SlQyMENORDUtSkxOeGQ1OEN1Z1FxT2RFZ1FYbTI0cFRBT0NPYnRFbUdHVkZ3cEhDcDZuVXZiNjZkQXZqZFV6X0FRcHZTMEQydHJJdWhDVU1GZFpld2Q3WDllYmYxVGpjZ0Y0cThtSUpjOGhETjQ2M2JVQ0JHOEUxUnU4RU1kQjl5UEI2dHdUTmZqbk5ERDdXdUlOOHhvNUtrbTN2UHg4V0o5UW1qSVN1WnpfZXZrZ1hPTEhweGdubDVfMjA5ZGRSdGVBLXBWb1gzV1B0MGo4dHRrQ2d0OVRDZUxNVA?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Nvidia Stock Rating: Huang Returns as CEO on Nov. 23",
-   "company": "골드만삭스",
-   "press": "El-Balad.com",
-   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBFb2o4MW9Cb0NQUWdzdzhsbGJDcTZSZ3VyN2dpRVZuSFluc3ZnWGpQUTUxYndFOU1XLW5YNDJINC1pX0FUOHpDeQ?oc=5",
-   "reason": "시황·종목 분석성 제목",
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
@@ -1207,35 +633,11 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Morgan Stanley Just Added This Stock to Its Fresh Money Buy List",
-   "company": "모건스탠리",
-   "press": "The Motley Fool on MSN",
-   "url": "https://www.msn.com/en-us/money/top-stocks/morgan-stanley-just-added-this-stock-to-its-fresh-money-buy-list/ar-AA2iSFCf",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Michael Wilson Added Broadcom to Morgan Stanley’s Buy List Monday. Today It’s Down 5% as OpenAI’s Revenue Report Hits AI Chips",
-   "company": "모건스탠리",
-   "press": "24/7 Wall St.",
-   "url": "https://247wallst.com/investing/2026/12/04/michael-wilson-added-broadcom-to-morgan-stanleys-buy-list-monday-today-its-down-5-as-openais-revenue-report-hits-ai-chips/",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Morgan Stanley Dropped 12% in a Month. Its Strategist Says “The Next Leg of the Bull Market Is Beginning”",
    "company": "모건스탠리",
    "press": "Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-dropped-12-month-155118883.html",
    "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Top Morgan Stanley Strategist Says: Buy U.S. Stocks Now. Should You Be Bullish?",
-   "company": "모건스탠리",
-   "press": "Nasdaq",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbWtBVTJaNVVndEhlVnNYOGFLZnZYdE1fTjduQmhLa2NXZUlZMk5DblVsRWxBVnROMjR6U0hPVUNLdTlsSVhLTEotWG5NMDFBY2J1a3I3VzNCdGFLRnpvMHhBdUZtZThST3R1VllHRWdCUk1uRGFkUjJvNms5SmZuSXhaaW5LNVNNUnJoY2psY0ZPSDB2Tkt4OVFpMDZhc00tSXZ5bTZteVlvQQ?oc=5",
-   "reason": "관련 주제어 없음",
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
@@ -1247,22 +649,6 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Morgan Stanley Hands Bitcoin Trust Custody to BNY and Coinbase",
-   "company": "모건스탠리",
-   "press": "CoinMarketCap",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQWRia24wR3YyeWVlMmtSWTNiczRSQTVYcUl6UGJUMHJsRi1VVkRGc1VmWEFhNC1aa2dJLXctQ0JCZGNaYUdpTEp5aXdZbXRtWFBZNXdFbS1nSnlCWVBkVHA3NVN6TXdjNDFYNFAwdFV6X0VZYUpWd1lRbVF4bk5MNmdqM2owTmhwc2tBVXM0RVRTNUNTM1dLbnBmX0JDYWdfb0U4b1k3TQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Post citing Morgan Stanley: CXMT starts HBM3E mass production at roughly 40% yields",
-   "company": "모건스탠리",
-   "press": "Digg",
-   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1VckVrSm0ydVhGdTBZaHhkOUVRUXhqc1Jrc0Y1bGFLMzhNY0tMcG9DTDhGNUgzWldhbXV2clRmdC1Vdw?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Why One Wall Street Analyst Sees 60% Upside in Broadcom",
    "company": "모건스탠리",
    "press": "Yahoo Finance",
@@ -1271,58 +657,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Morgan Stanley names Broadcom its top semicondu...",
-   "company": "모건스탠리",
-   "press": "Pluang",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbjUwbkk3QnE4bHlvMnRJZ1JGTUx1Sy1BYzNvY0lxS09zN05PeHhGTktiaXE5WnNnOGI5cFg5aGMtOFlMUURxN1ZKNEUxZzdad0NxQWFnTUNiVEVxNXpIU0tDVnJNSUxvQW8tUndwZGJxUFk5Ty1Wakh5VTVsMWVGWjhQY2Z1UzdEUVFNLVF2bEd4QQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley's Korea IB 'Co-Head Era' Kicks Into Gear... Kim Seok-bong Leads Push for Conglomerate Mega-Deals [fn Market Watch]",
-   "company": "모건스탠리",
-   "press": "파이낸셜뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1aQ3NHRWRoNnlxLUg2dEwyMjlrQTIyYUE5RU5Gb3F5ZzJqbm02eF9KTkRuczBtQzludzJOLU9YYlRldlk5NDZLVHhLZlJvMk9RVHM2SFV3R1A?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Rogo's Gabe Stengel: why the frontier labs won't own Wall Street",
-   "company": "모건스탠리",
-   "press": "Dealroom",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNLTJGUUU0OUFtWUo5ZlFkTThKbXZ3UjFtc1dpNGdpU1ZhTnBqNFA4S2RqSXRYVjliZE9DWU1IeDdHMUhUVWU5cmg3TWM4M1I3bzZNaG1mS05PWGxEWFg3TFJ1QkxaOGlaaXNLWklxeXpHdFFJc2R1TGxneGxmWVdpby15d3k1aU9GN0hxclkwU3JEOWIxaFBsU1hfOEx4QQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley Lowers Oil Price Forecasts After US-Iran Peace Deal",
-   "company": "모건스탠리",
-   "press": "EnergyNow.com",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSVctRUFVM1l4Z3VNRnhLZVN0dV9KMENjZW1wWWo4eXJycklOLTdJSkJNSm9qbTB4WDB5OUFsaktnUDc0V2JheDl0eUZoZk43bVpCMjhSTEFJeXNpeWhlc1FhZnhvOXN3Q3B4R0ppbkM3ZmJreFpEbUd3Y3A3WmxTY2Jla1RzSXUwekdNV1l4bnlZOEw3bG85TUt2S08wRm9FNkNlajRR?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley Mortgage Rates Forecast for 2027",
-   "company": "모건스탠리",
-   "press": "Norada Real Estate Investments",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNckxIbnBrZU16QzVndk1XaXJ3dHl4d0lKVE5FcVkwSU9RVVB2bHNHdGhJOWs1UkFTYmtZWnR5ekVzczVQSnkxbGJGeDVvUFpaSHZ4QlFWV0drZ2VGSGU3eU8wY21IcVF6LW50ZUpjYllodTFjdEItZ0swZXRuY2J3aEZ5VXZZV0E2T2c?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Morgan Stanley Stock And Wealth Management Peers For Investors Seeking Stability",
    "company": "모건스탠리",
    "press": "Simply Wall St",
    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQM3prYklIUHhYYjNjSHlhUGlEUWMzeXhUWlNvT2pDUzljV1NaaVZYYzJYVW5sQ294MWY5WWFCcG00T2ZpY0pvcWtwQUJGcnYyc2JEY0VMRU9NZ0E0dFFpdnJDMFYxSVd3VGh0RWJ5aDdUWjJ6U1NTRDBxN3VjSGE0Y05lc0pLZm5NTWlYTjdrQjlMa1F6RWxJUV9rSHBOMHNURF9yTVZ3d2VMdWxOQm1VaTFKRVBmMjRXckcycU1CX0ZQLXRDWDBWYzhiVE5vazBFUGNzS1VwTlZsREnSAeABQVVfeXFMT0dOSHViQjg5X0dQMkxaUUtqdUJ0ZlJCcTlNMzBQVldsSVNCeDg5WW10M0Fxc3pJUlZMZ0xmZkN6N3h3VjBUeGVReWF0MThzcHpmMjJIc01aNENiZ1AyeVJ2azU5MDc4Q0VjYTdUenlZR3FBbkxMZzZPb2V1WkNtQmxtQjJJUzBHckFnUXhzc2VTcnB5M0NMejZ0YTg3X25XQ2hsM2NyOVE0T0phUmp0UkItMGJieVVGaEdrcEM1YnJFSTF4WTZTZGtmQXQtWDB1NXhfVHVnanFnczVYUEpVQXY?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Personalis (PSNL) Stock Looks Rich Against Its Current Sales Base",
-   "company": "모건스탠리",
-   "press": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeUdQb1NKTFVlUmdvc052X1dGbGxmQXI1TVdWaU1DNVllUE5XZ1hTZGlLZEs2elFsQ3dpRDVKSE50Q09hV0tobUpQZWFCaFN6ZUF6VTNMeHl5cGlZdmo4T25WT2RZOG96WUhjZm42NDZhcVR5b3NMVXdYOFVhSDVtajQ3Z08tSXJOc21sUkJpTFNQUTdkV3lZdURKWllmQQ?oc=5",
    "reason": "차단 출처(주가·시황 사이트)",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -1335,106 +673,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Global IB forecasts for Korea's 2027 growth range from 2.9% to 4.2%",
-   "company": "모건스탠리",
-   "press": "The Korea Times",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSDRPTDBUVGxneHNqaGZaSGxwdTZzRGNkM3VoNEVOdXNxWkpUMVFMeTFFc04wT1VCbkd4ZGhEdmtnbXZWc0VHT3ExZ1NudUZESWdQeEZ2R2tsM21fZlBaRVNvaGd1REY4NWZ6dUM1Ylc5U012U3RRT0IzWVZ3SHZIZ1RVYWpsQ0xaLVp0cTFMRk5MeWo5cXFHdWlxeng4Y0NtYVg2QjZzYnl5NUhCYU1Ec0JmRdIBswFBVV95cUxOSDRPTDBUVGxneHNqaGZaSGxwdTZzRGNkM3VoNEVOdXNxWkpUMVFMeTFFc04wT1VCbkd4ZGhEdmtnbXZWc0VHT3ExZ1NudUZESWdQeEZ2R2tsM21fZlBaRVNvaGd1REY4NWZ6dUM1Ylc5U012U3RRT0IzWVZ3SHZIZ1RVYWpsQ0xaLVp0cTFMRk5MeWo5cXFHdWlxeng4Y0NtYVg2QjZzYnl5NUhCYU1Ec0JmRQ?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley Sees 60% Upside Potential for Broadcom Stock",
-   "company": "모건스탠리",
-   "press": "Intellectia AI",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQVJRc0RsWG5LTWhCWk9YVXRLdjNtYXdXS2c0TEN4RDZpa25Qd1drdzBPQS02d1ZCUG5uMlFDeThWNm5GOGt3ZmlpbFBCVHhWTzZweFpfY09OMlRMRk9xY1Y4Q2hMMjh2c3hNd3lHcTJrT3V3Nmc3SXhMSE8zX0xDR1ZNZWY3N0p2U2VQeXhyVlNkYUl6MEgw?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Why Did Google Stock Jump 7%? Alphabet's SpaceX Computing Deal and the Return of the AI Trade",
-   "company": "모건스탠리",
-   "press": "BBN Times",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPb0pNSnptOXFEX1ZqMS1WMW1MR3hhd1Y0dl9YZl80YmhIMzBhYXN4QWp2S2FYeDZSTGttRHh1bk1GNHJXS1JQTV9DMW9jMkV3Y3dZOHNVd2FmeC1sMDFhUGFwTnN0OUZPeG81YXM3LTNLZW1MOUxuajlSa19Pal82VlJ6bw?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Wayfair stock targets growth through technology and stores",
-   "company": "모건스탠리",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPd0NJQVdyUENqZGhVY3dvcUdTSHN2LUM3ZU53LTdjb3ZXa0dzdVRRVFo3T0sxdEtXMmxPdmVUVGtXQ05zd0JHd3NEZ3E0YlFTMnRqSDEyOTduWjFNc0VRLV9lX3J3NGRKU0Z3ZHRrQ2V1VXZ1QzRpNVpsXzkzWVJOY01od2hUZlVDYWNObGxLdFlUblNkUmdhRXNJT2w4NlNYanQ3M1RJenV0R1E2eVFCbjA3OVdLX1FubTBaTEZR?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Kingspan stock named Morgan Stanley top pick with EUR120 target",
-   "company": "모건스탠리",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPQXlRRjZFZ09yanRUMm11YW5lUk01c1A3SGdMMGR5QlRpYS1ZYWdxTE9HRFp5TEQtU3JWV053YUlBVGFwckdDaXhSMV91Qm9sRW5DYklxVXQ0cTVWZTZLcm95dGhtcXp5M1RYQnhqclM2bVcxVFA3MDJjcTlMYWdSLTl2VEppNzhCdGpvUFlvX3YyUUt3NlRUQmNlSU9wcFdBWHlwaDBJbVBjaEIxZ3dBb1ZYQ090S19RSUVTUDQyTHJPX1dn?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "CATL's Deal Streak Meets Wall Street Caution as Morgan Stanley Trims Targets",
-   "company": "모건스탠리",
-   "press": "AD HOC NEWS",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNZmJKdEVOYTZKWE9xTm8tbWN0MEgydlJnZ014bEVBNGUwOWQyN05tdGFWS3J4Nm5vVlpURkJ2S0lkTldNWlVSc2stbEpqTnlLVmFwRl9MZGlnMktOOVlFX1J2WWc3TFB0VVNnWU9uV2drMEdPMnN4T3dyZlFxV1duMTJBZEpJMDdkS3FfN0FkTDlVekYxYnRta0tPQUFJeW5CNG1HR1RZa0x6SDVhZTQ2OFJOZ24tcnB3MVoxREVlNTEtX3lranNyMzVqdHhpdWtmeU9LeVNqXzdtTHowX3hLbVVR?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Upgrades Micron to Buy While Warning of 2028 Supply Risks",
-   "company": "모건스탠리",
-   "press": "gadget.qoo10.co.id",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNEg3Y3ZBRDkyam5pUmRLRXpTbFpuRHJpOGtSUmRLenByam0yVmF5V1RERWNtQXN1YlJUN3RuQ1hYNHFGeDhlVGg4Q25CUC0tZmFWWlpVSlBuQnhwTTdvR05IT1BQZnM5X3ZqcTVmZU1CYjBpOG1QWnhEYllVWE52eGwyZ2VweEJrLW8yMzlGR2o?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Upgrades Micron as 2028 Supply Risks Persist",
-   "company": "모건스탠리",
-   "press": "Limapagi",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE91ZkRfazM5c1dKSXA4aHVjc3JoQmlxQ1Fxc3hXU1FIekRwSmhCU0VPb28zQ05EMl9rWG5MZmFPZzJWRWhrMkRteHBOTmpyMTgwWmh4MFdzaERNRXVwQkwtTnhtQTBYbjQ5RkJVQmNR?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Reliance Industries Seen Delivering 18% Earnings CAGR Through FY29: Report",
-   "company": "모건스탠리",
-   "press": "BW Businessworld",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPd1g1cnNaSmtDbWJibC1RLVppUzlEUW5zaFYwLVNsUFRRWXBtRnhfa0t5QVdGNnpXdnhWblM4NDNkWlFBWmtMY202eWh1RGd5eUdXYmFKTDlOdmNrWkZrbFhfSUgtbFQyN2Z1V0U5bWF0RTl1S05oT0NkOV9ZTGVtMEpIXzFVTXZPbm5MaUNSUkhIZGp0Mml4d2ZSb2lYMW04ZlBJVzJpdEw4SzhSMm00R0xhTVQ4ZHM?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs Backs Nvidia's Business but Warns Its Stock May Lag AI Peers",
-   "company": "BoA",
-   "press": "BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5pejVHXzRDT2ZnRzBWMWhvY0kzY2xmT0h4WUQzbFJYY2lZamU3M3NRaHRmd0RXWTdrUkloUWVMZVpGaDlBSGFsN1RHRmRteFV0UTV6NEZGOWZyNFZLSll2OGk3ckxtRjRPYVFpT3hBMHNMX3IwbXc?oc=5",
-   "reason": "차단 출처(주가·시황 사이트)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Bank of America delivers a clear 2027 message on Amazon stock",
-   "company": "BoA",
-   "press": "AOL.com",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRjhzZGVJMjVUbE04enAzMXY3THRqbl94M0hqcWFYRTdwYTlnZDlsQWNuaXlremFOVDlRdktPOUpaUlIzV3pZMlk1WjUtTWMtcW0zSWZqV3hSeHBETEcyMU1mdlRvVU1hVXBXS1Q0bnVOWHJCRlFGeUYyeVZHN2pRMnVR?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Intel Stock Forecast: $20 Billion Offering, AI Growth and Foundry Risks",
    "company": "BoA",
    "press": "TradingKey",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUmhMdmthODlUYVdDY0FsamxBS2N6MlVxR3MyZjIxX0Z1QWxLUnY3dFU3OEVuT1FZV3l6ZUlCdlllUVUwaHRmQ19laUFIeUhISnJ2d1VkWEZLenQzYlBlWWY4aVd0R19sbG5xWUhvVlJ3bTF6WFZZVGQzQUIyZ1FtNVN1ZnctNTZwa1ktM0tfZThaVWhpcERva19SMUFUUjZ1WGYtLVVWbHo?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Morgan Stanley Cut Its Citigroup Target to $154 From $164. Can the Stock Still Climb 32%?",
-   "company": "씨티그룹",
-   "press": "TIKR.com",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZzZNWVJObnRBOF96bFBVdDAyeU5SRUlwUkxEekJPRHMySUpmdkVkSGZMaFdORHJIZDhsZ3JFSW9SN1dhTHZ1cTVKS01wV21HOFFqMXlQNzRjMW1VVU5yN2FQdDRIbEhiTzh3Wnh2T3ctT2hEUGl4aG1LTHhHcVdkS3pQam5MT0VjQ21BZVNIbWc4UGVDNy1DUE5aR3dXNTF6MXZReWRMMF8yZVFGRzRF?oc=5",
    "reason": "시황·종목 분석성 제목",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -1463,59 +705,11 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Brokerage consensus stock picks: 6 stocks with 7% to 35% upside",
-   "company": "HSBC",
-   "press": "www.financialexpress.com",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA5a3UyWU5Cb2NzMEJWRW5zN2hWVDVpS0ZwYk5wN0xVM29DVWlfVjRzanJqNHV2bFY2SVhjLUdHZFNaSGU5TXJYRVRUb294c25CRjNxZXpwY3U2MXFqT09jbjRpeF8zZzVaOVVRRHpNYXdVaGZkdV9tZ2ln?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Standard Chartered suffers widespread digital banking outage",
-   "company": "스탠다드차타드",
-   "press": "Free Malaysia Today",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxObmJNdHZrSnBUbXFuUXJTQ1VlS0I2eUVpWTFRdkt4THBVWEdrOXpDTXBKNXVWTHVuNU54aDJXNzlYUHRYV0syVGo4Sm84TkRxNDNyYTR1c05KZUc0UWR3R3BzWDNIblRYMnJYWThjTnFQUjdIWWV2QTBydDFVWnRJVXlfQmVYVkg1amFHZVNLWEJkUjh1MnNuQk1yQjJTSnNtN0EzZzJhUUFoVFA3TW9LRXN5cUZra0h0Mnp1UzdPc1A?oc=5",
-   "reason": "관련 주제어 없음",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Wall St. Bonuses Head for a New Record. Bank Earnings Will Hint at How Much. -- Barrons.com",
    "company": "웰스파고",
    "press": "Moomoo",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQXzMyUTlpc1RXMWFfNmotOFNBb3dYVDc1b0o0TFFjUjlwaFJySzNnOFlqaWE3aVNhdjZjTlBPNGUxU3dGTHUtbVZyVTEtRHlxaXMyZGF2WjdvaldySGE1NmlyQkVvaDYxOWl0UEo4amdSblF1YW1pbWk2Z2loZWNQSnRXWl9qRThWUUtsRUdxaXYzbnlBYWpxMmlYWDY4QzA?oc=5",
    "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Robert Kiyosaki Sells All Crypto Holdings Over AI Hacking Fears",
-   "company": "웰스파고",
-   "press": "Hokanews",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9KZFhkRTZHUjZtMGJ4QzRJQjVyY19IZVlLVFFwU042WGMyR182dzZZTDhWbV90c1dEZ0RlSV95U1psR0hKZWlpMVZJU29tYlNwM01vdGZ6NTVQd2JKeklqcUE4M2ZpU2lsSERLMjRqQUxuSGJPR2FDRXN3?oc=5",
-   "reason": "시황·종목 분석성 제목",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Meta launches Muse in UK as banks push AI fraud liability",
-   "company": "웰스파고",
-   "press": "AI Weekly",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNG9ESmpPVnE3V05mcDRHc2NYbkdYS0pZZVY4Ung0cW90dndrMzM4RGRtajRGakI2cGVPSkdOaTFJLVlQOUdpNjZvTDFHMDNiVGliTk9FSl9LMUVmdmJnamtTSTZ4WXNWdUJfbjgtMVlETThMam9INlFtNmJYd2lQZ0JYdElBWGtMR2RwdQ?oc=5",
-   "reason": "비슷한 제목(대표: Meta launches Muse in UK as banks push A)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "OCBC blocks AI agents like Muse from transacting on users' behalf; other banks discourage use",
-   "company": "모건스탠리",
-   "press": "The Business Times",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQdHdtdGtNWjdKMHlKSktXYzlIcVZJZ1ZwMzFjUGMxaDZtdEx3SFpDUk92aEJPWElXSUFCVVVQRE9KdFB5QUJzRjFpOW43Q2dDQWNFOVR6WDJlcy1vVkNUOFY1SXhOUVFZVDZPTjItNlFkQjh0WG11dUlNcC14cmxYMUp6T0s4TTNEREYxdllJQWZhMk9CWHJobm5nTVFVOE1DeDJoQ2RZQUxMNEh3NzVMZUpWTzNmM2RQNU9iRWt0a1l1ME56LWRDV1VQLVVuTUMxSGt4LS14c2ZjRmZBT0E?oc=5",
-   "reason": "비슷한 제목(대표: OCBC blocks AI agents like Muse from tra)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Bitcoin prices plunge below $42,000 for first time in 3 yrs on AI-driven threats; Standard Chartered cuts forecast",
-   "company": "스탠다드차타드",
-   "press": "Livemint",
-   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxONnU4X1NNOHJpczJoVjNsZEdLUFRUVjdsV2tmblFYTUthcEt1eDhVSk1sbnlqMC1YTTZrT0FDZmo1WF8tSTB5QkFvaVFwNlVxVnRHNXFWaUMtNkFfTTVveGluTGMwenBIRUs2UUthdEdRV01XSUlJZWpOWmNnZ09ETHNBX2JHMUR6NTNIRHA4SW1rTGJHa0xJVF83YUVnUGljV1Z5bG9RR3FsV3ZGYThRWHdJajctSTgtc3gtYkJMOS1WVWRaNWNnWlBzSVRXYUhBODNqeTRkYmhVdGdiRFp0eEs0MzBqcFhSb0J2eVFfNjJfNVVuVXNYV3JNLTVRd9IBgwJBVV95cUxOaldCZEI4R1JhOGRWYUkzTzAtQ1NyXzJENnNwMkl5YkxOdmZ1SG0wQmhOOXJrMkFUVUpKY25oTllGRW9XRWUxdl9NWjNJcVg3ZVkxRGJZSmZaWm9UVTUxRWVPd0o2LTVGeVhrcnhaZ3FQRzd0QW1GQjk5c2dOVGhsVGFWYXhZX3VGTW5TYWZFckdway1HZm85SlNycXVGVEdvSEFTdHp2MXJFQzRHMmU4bzdDODdVUHA0bExPU0RiTmRaWWlpWnFGNGFna002Z2hMOTFkWnV6RzdoSEpOLXNFbkpfbnlwdE1ZZHBSb2ktWTJQMUVqNEprVWExZ2I4TE5DUUNj?oc=5",
-   "reason": "비슷한 제목(대표: Bitcoin prices plunge below $42,000 for )",
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
@@ -1559,14 +753,6 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Revisiting the Film Her: Why Do We Still Fall in Love With AI When We Know It Isn't Human?",
-   "company": "BoA",
-   "press": "深潮TechFlow",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVXNlZnZub1RYQ29iVVFabHRwV1FCVWoyek9MSVVRam02VDJsRmlfaDI2anpLWTdrUDJDWkJwMzRnRW9QSktueUdPLXo5QzB2VEkwVW1ET3hxNjFQQnZralZFejA0SEVrQ3RvNHJGQ1oyajRTbnpyRGhkdGg1Vl9WQklXTnZMN282?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Anthropic, OpenAI Say AI-Found Encryption Flaws Pose No Immediate Threat",
    "company": "BoA",
    "press": "CryptoRank",
@@ -1579,22 +765,6 @@
    "company": "BoA",
    "press": "CryptoRank",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWERKWTUxakdpcERDdjlOSnIzTk1kNjRtNjQ4VnFLVzg3RnR5UXJjZ3U4bnl3NkthU2ZySHBiX2RkVGVCV0FxSmFKV2dnX0U2QS1RS193WUp0aGdTRWQ5TmhJRzM4YlM5YmtvMV9KOVBfdURJb3loejlTS1BaVHYtQTBsWlVkaWxl?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Nebius Group Outlines Funding Plan for $45 Billion AI Build-Out Amid Capacity Delays",
-   "company": "BoA",
-   "press": "NewsBreak: Local News & Alerts",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPOWJjOVNJT21INGIwMG1OMjR4b3RlbGdUNENQZWV6bUpxd2tncTB2SHRtb3NKcW1IOUtWNmpoUmo1cW9zZUthTi1uUng3bUlKOHNQQTdpeU9qZEtOSlcxUU4xcy1NMVNRYnlpRTJENWk5bGZrWnFfRERjbUhWb3N6ZEl4U2NWazhBOTlTVlhwS3lKUnhKYzlqQ2NyUFRXWlFoMFdKZXJVZ3dWNEY5WVNXeFdRVWhVZXp5UjNPdHkwUzdpSmJRTWM2STdQclc0eGZXUDVPTXlXS19Ma0R2?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Italy urges firms to map encryption systems as AI, quantum threats grow",
-   "company": "BoA",
-   "press": "The Economic Times",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQdS1HV0xkRHVFTDk4Um9KdnlpM2ZxS1phUjNRNjR5MndyR1A0bVRib2dPS1NUanphbXQ1UGFtSE0yd3NDdERlcUVDcm8zUnI3LVRhSFJrZWszclRyM2JJeFFLTGVpQ0RXQ3NORlZya2YtdE1iOWJHallsejZ6eFV5R0Y4dnJxZ2xhbTI3Q3JCUERRRFA2UnQtRFBIVGpyV2xyT2FpaGp3a2hpYUoxS1Q1cEZGeFZIQUhTU2pjUGE3dFBrMVhYVnZQQXpSRVA3cjhzWkNuS25fdm80bVhmSDQydG9lX0JEZDlL0gHcAUFVX3lxTE9tRGdha3pobzlkQ0l0SlNkUjd3djRaU0N3cDhvcjlVUnQ1Tk1GbjJndE1Ic0dySzBuUENXZkdsT2YxMHRXTkJjeU0ybWxqV0NnQ0RKU0dwSXR3TmJQX1lvNTAtR19aMkZnSVkxT0h3WXV6UVM5QlRJNU0zT09BNU5zYTNuTEkzNURXZHFVeWYxQTRGR1BDZExFY3dlSkZsXzdnNmgzOFFCdndMOXhzZmVLdTVjSHZUbjJJbnJlTzNjYTNZZUJkMjRQX0JHeU9yUHBCV0R4aWxIT2t0Q28?oc=5",
    "reason": "후보 상한(회사별 6건)",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -1615,82 +785,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Banks face rising AI cyber defence costs as Big Tech risks grow",
-   "company": "JP모건",
-   "press": "Traders Union",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcFFoa29xejRJNTdrNkRmbld3OVZmYlNjanR0TFFLaDBjWHJ0c3R2R25OTHU0b01wc3FjTkJDYVB6OG5Fem10SFBTVW9hMW4zVVUyTmVIS242MlVwUGc3bldSdHBwLTRfdm0wVkVwYlQ5Z3ludF9oZ3RWUHEzMUc1ckxuR2pyTW9ucjdaTDdR?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "JPMorgan CEO Links Frontier AI Cyber Defense to Higher Costs",
    "company": "JP모건",
    "press": "www.tokenpost.com",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1iTWF0S2lSa2J5M0ZJWUU5WXI3QWJrUloxUjBmNkFLNThxVTYwM1VRazBMWG95dWlhTVZxNVBJOHBXYjFNQTJhQ0JrMmhuVDlONnF2bVkyNTlDYUk?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan Forecasts AI, Private Exits Drive 2027 Deals",
-   "company": "JP모건",
-   "press": "Wisevoter",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQSGVieE9DMFlTM2dRS0tZb09uX0RZYklqSVhRWnZJaUpmVkFfMUE3a0FlZVdaU0Y4STY4cnczc1NwTW01cURQdHZDdjZDRUJZRGcwSG5yQkE0bE1xTWVBbGlsMmVfLUc5bGt4ZV93d09vTFJvX1lmX3ZkZGFES2lURTRzNFhfbzA?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "OCBC Blocks Meta's AI Agent From Banking Platform, But Muse Still Reaches Its Login Page",
-   "company": "JP모건",
-   "press": "International Business Times, Singapore Edition",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcFJPMFZ0bEZIUmloU2tyNTIwS2pqa2hOV1FyVjhvdEhWTU5JcVQyajhPaTlqY3ZoNUxmWXlobko4aElfUXhQRGJuazdGRHpuY3d2WFNNY2lRLWs1R1NveC1MWkJ0bEZKV05hQTNTUnFEWnhuY3dZMEFyVXczOFpPTnVJRDhlLTRmVlJnQ0M2ZW1UV3ZjSVNORzNIU1VYdXdZMVVBU1NwNlhadw?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "We need to turn AI from a job eliminator into a job creator: Narayana Murthy",
-   "company": "JP모건",
-   "press": "IBTimes India",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQkEtWVd3MzZQYUt6RmlFMm93YWl4RC1nMFgwQnVHalNtLU9naVJRZFFiRExHTndjM1NfMXZGSFYyTkM5bWpONHNxVjVFSWZBZ21tTmExQzNnTzExamRfQ2tKRG9wTkVjaDFhNXM1M0x5a0JKZjdvX0VBMUF4TUh5eFdFc28zZFUzbGw4V0ZoWVVhUzBkOEhCZnV5YWc?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Oracle Q2FY26 Results: Cloud revenue up 68%, RPO hits $664 billion",
-   "company": "JP모건",
-   "press": "scanx.trade",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbmswT3YtQjdvbmVjUER1cVVGbVJCZ1Z6MlFyeVh0VjZsUWJ0bFZmdDNuZUhCSWZCZWU0RHc2MkhqQ1pYTzNRbU5kejBUTldHSUprT1NzeVhJZWpjOXMwQjZHVl8tOWlMR09FdVBUUnktQmNVZ0IxZ0VpX2w4U3NfZktQLThCVzljdkQxRGgxRkF3QnFZMXRjb3BUQU9vODhhXzNORUpub3VFd0tENDhITk11dVl0Q1Bock9j?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "'It is not cyber-related': Chase blamed a software bug for its Nov. 16 outage. Customers hit with fees still have to ask for their money back",
-   "company": "JP모건",
-   "press": "Fortune",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1nNTg1VldpWXQyYUVqMTFMcDJkVWNHTXhMZUltU01MLWlmZExSTmVWUXl1QjViLUxUOGZjN21QWmY4YzdBd1JMcW9ybDJTZmlOSThvNFlobDAtWERNa19paV9nS0RoeU8xR0VTamtKQ05LckF4MndV?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorgan’s Ethereum Expansion Challenges XRP’s Payment Role",
-   "company": "JP모건",
-   "press": "CoinTrust",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTDF6SW9NZGV2VmNRczNjSEdNdjJxTHFhU09vMjlUdzhLekZyZ0ZMS2IxeEg3WTB5U05VLVVrUHltOEVzZnBibFgzU18tSFNEV3FPeHhkSGI4REVqalVOWFZTZnluYUIzWkwyT1hUa1ZIQmxCbVJ5SzhhY0FSMzd1R3pJVEtlaEFOQWdSVlZxUmxncVlGanBpY0tFZ9IBoAFBVV95cUxOMXlFT1dwZXRrQ1RhcWZMS3BuNHk5bG5ibko5d0RvNUhvYVdUeWxwbXp2Tmg3MFVvbHRObXVWS0JxcnNOX1RpeC02TmRCZHpYRjl6c0tWanBBdEtEaGRwZ01PNUZKMDk5NHBvcDZ2UUM2SU90a2VEMFNTeXdlbnJEeVZJUkRwamNBUVZyZkpCRUVhMFNHeEUyS0FKSTNJSlZu?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "AI in it together",
-   "company": "골드만삭스",
-   "press": "POLITICO.eu",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5MTU1LUGhfdVVHdlp3Yjd1b09EanI1eTJrVnpJUEN5MzdQRlUxMWlad1JQcHpGQ01zSjlMeDY0cWFMTjJfaklnbC1VVk5HNjNlcTd6bXBLRVBXamEtV3hpb09HTTBUelFueHdHX2FkX3Fzc3dRbHc?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Open-source AI, local innovation key to reducing technology dependence: Experts",
-   "company": "골드만삭스",
-   "press": "The Peninsula Qatar",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaXh6Qm8zQkJpYWE3NFlEQlRYdHNyZDdmX19yM3ppLU1FNEhwaVZJc19MYThiZkRkUWxZWEFFdVNXWkpseDNwSTJfaVdkeHhVQTRNWjZGcTlwMmdZRWNkdVA4dTBPcHJlTXBzQ25DN29rR1pSdGI5M2RMNVdBa2RjN1BFalNtZkdrakpMMXd0UnhrNS1Ba0txRmQ3NDg0ZFV5dmN6YVJEWnhjRGozdVNaNEc4QmhkS3JZY0RubUZJYVVralpo?oc=5",
    "reason": "후보 상한(회사별 6건)",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -1703,34 +801,10 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "AI Linked to 208,000 Corporate Layoffs, Goldman Says",
-   "company": "골드만삭스",
-   "press": "Wisevoter",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYVVoSm1zeVZyWDFCNVp2VGtzV196WFp2R2hrWk55TFVrcFR1cU50QkFQT0dLSEtQenVZa0RLMTZlSHhjdmR1U0l2a2RSYlFjX2ZQUzJGVWZJejU3WlJIT2tTRUNhTHVhblJQSFEwbEdHMm5XVkpBMmxJYlZYcHZSdG42OA?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "AI reshapes IIT placements, cuts traditional software jobs",
    "company": "골드만삭스",
    "press": "The Economic Times",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcHlWS2pXV0dFTU1SSDFDZ2g0cENJQjNoX1NrZndhck9HUzBjVkEzWHZMMEpmMVg5dTFIcHhNTENrYzhFVWV2X1Y0WFhwN2gxQmtDdmxCOFNLTnlGRzVnTjhIaGRpWmQ1SFhvSThVOUpBUmlLejlFRWs4VXZsNWRURW9Ra3duQWQwdDZBWnpLMV9Zb1ZsRFRDa1BRMnoxaG9SQ01MVnpKVFBmUi1VOXVtTnZVX2ZVMWxWczJSUThqSV9PUVJDTDJCQ25nZW1qSmpu0gHWAUFVX3lxTFAzSG9UclI2bmhxMGRRZHY3Y09ZU3U2b29JaTZpUDkzX0RPdWVjOFBuaDNpeGhpUzR4VVdtOU5FdFB2OWdzMVBtYnBfVkw4Y3FTNVRQVENyRUZld1ZUSlJwbWgtckt1UXdvWVRDN2hFVE1wa2lKN19RMUI5VmZhQllJSmZpZmJwNGx2Z056Q0hLdFk0azdtd1l6aldVZnhJVW8yWS1DLUlBUGdwZTNsRjlJQVd5TFBUMExfMnZySEFqeGhMNHdyMzFqSW5xMEFvUFpJd0U1R3c?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "AI Tied to More Than 200,000 Layoffs Since 2023, New Report Finds",
-   "company": "골드만삭스",
-   "press": "The New York Sun",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNUVvOUhDZ0tpa1JYTDVKSlptY29BdlJaOFJHQnphWUdwMDJWUGJzaXZaVU16d254a2lmdzVnNzg5cnBZbXlSbjliYm01am5tTlBfUHZqczdERXl5WFVyY1pWNUNNNVh3alFZTWk0RjhWeGpnS3VISktoeHgtUlYwYmJ3ZWthUlhSWUxGZlhuVF92UTZnRG43dA?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Power equipment, data centres and semiconductor firms among India’s top AI beneficiaries: Top expert",
-   "company": "골드만삭스",
-   "press": "Social News XYZ",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNSTctTFo0VHRsVlNHanZJb0l2ckRPUDJZbTZOSi01TEVXcUMzOG5UM2RmWUlrNlhxN1luVkxENkxUVm9iY3NqMXhYeWdZTTh6UFlpNHFnY1dSdnM1Mjg0Z1pqM2lIMjU3VGJwd2pKWFZ3RzNGYXg5aUFabDFDb3p5b2R1RkdwNDg4MVVCODUyWlZFMmIzT1lIeFJmVDVJaDFndjRHekhsem9ydVFtcXdXa3J2ZTFYT3M5R2xrUHdyZXRsdEEtUGcwZ1N4XzlxRFZ2bkHSAdIBQVVfeXFMTUk3LUxaNFR0bFZTR2p2SW9JdnJET1AyWW02TkotNUxFV3FDMzhuVDNkZllJazZYcTdZblZMRDZMVFZvYmNzajF4WHlnWU04elBZaTRxZ2NXUnZzNTI4NGdaajNpSDI1N1RicHdqSlhWd0czRmF4OWlBWmwxQ296eW9kdUZHcDQ4ODFVQjg1MlpWRTJiM09ZSHhSZlQ1SWgxZ3Y0R3pIbHpvcnVRbXF3V2tydmUxWE9zOUdsa1B3cmV0bHRBLVBnMGdTeF85cURWdm5B?oc=5",
    "reason": "후보 상한(회사별 6건)",
    "at": "2026-12-07T02:52:25+09:00"
   },
@@ -1743,67 +817,11 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "The urgency of \"post-quantum cryptography\" is rising sharply; how significant are the opportunities for the cybersecurity industry?",
-   "company": "골드만삭스",
-   "press": "富途牛牛",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbEhrZTNjNFFMd2dNNlM5V0lWSi1tZDdIdTRlTjlDMnNWOFNaVnQ2U3B6Q1pjMm9qVWhJS2NWNGdkbTd3SzhjeW5wWDVacHFzYnJnTzVTSjFnaVVJNEJPQlJYa2JYZEdhZ3RkRmhjbC10d0RvVS1BQ2ljeDhLSDJzNENRbGpOc0Vtc0plUXlkSW9DNThaeDNwSHRBa0YxLS1haGJ1OUEtRlg?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Standard Chartered app and online banking down for a second day across Asia and Africa",
-   "company": "스탠다드차타드",
-   "press": "3News",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMng0TlJSdlFMSlZjUFhMYVBpOTE2Uk5zZnk1eXJrQnM0N0R4NGtaZnpacnhjck1VdnllR2ctUE9ibGV4S19NY3RrcWhGb01yREhjUnFhTmZNdTBQNlBPOXdKVmExVE1HQW5IcUU1a0JwUFpSaHZfT2FHVkxIN0VxaGNETkR5aUN6MmtoS3ZHZ0w0Zw?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Bitcoin Plunges to $40,810 as Quantum Fears Expose Decentralization Weakness",
    "company": "스탠다드차타드",
    "press": "조선일보",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPbTlRVS1BN2hJYnN6SGN0TjlwOUhHdmNzNHJnRVd3UkwxR0YxNHJzdUlGcUNXM3VrLVBWeFZEaThtbFNSSHpCZndXbGF6LXk0ek5yQk4wR2FjcVdqbjE4cEFiWTk1VTJreG9CVTN1a3BPZ2hQeHA5NTZGdDlSam0tZFVhalJLWkNjd0gzeWRn?oc=5",
    "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Standard Chartered Restores ATM and Card Payments in Pakistan",
-   "company": "스탠다드차타드",
-   "press": "UrduPoint",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNWpJTm9XSzlKRFduQ2NqTmNMS253T0tNV0VZRkNlOEpxLS1DNzlMRGoxNnRQVkZzcHZILVRLY3VWS3dMa1dKSVdhenBzVXJRQzZxR0IzNUFXdzZIc2w3cUpxWjJqSWZ6MFhHY3VFeWIzV2Z5UDY3M0VLZTdQQnZlWXpid3pfX3JEeEFtYUxvRVV5dnpZZk9tRjMwOEZ4a2RtbGdxMDBWNnhPRXVMZm1FVWZRTzZKMHl5OXRKUlVHeFVjbnVJZXpQZnRodFg?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Standard Chartered Kenya Restores App, Website Banking Still Offline",
-   "company": "스탠다드차타드",
-   "press": "https://streamlinefeed.co.ke/",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOaDVsT25sMjctWmRqUG1vb2xtSFY5NTJmbXF6UTM1TlkwUUxDVWNpb3lvNUdqU0pUWjgyWkNvMDgyZEhTNVNoSWhvdnltZFdxMk1NQjFSV2xFMjdWdlF5bVRpQ2RXTHFOMTdGRXA1eUtCSTJyMFFJd3U2VWtINVFrb00wMmhFS19FUmMwYzlxSE40dnpoSHlVRVlHNlBPWDFaYVhv?oc=5",
-   "reason": "후보 상한(회사별 6건)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Meet the Agentic AI Tools that Want to Bank with You: A Two-Part Primer",
-   "company": "BoA",
-   "press": "The Financial Brand",
-   "url": "https://thefinancialbrand.com/news/artificial-intelligence-banking/meet-the-agentic-ai-tools-that-want-to-bank-with-you-a-two-part-primer-201046",
-   "reason": "대상 회사가 주제가 아님",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "End of boom & AI euphoria: Bank of America says money managers cut tech bets by the most since 2006. Is your 401(k) ready for what comes next?",
-   "company": "BoA",
-   "press": "Moneywise on MSN",
-   "url": "https://www.msn.com/en-us/news/other/end-of-boom-ai-euphoria-bank-of-america-says-money-managers-cut-tech-bets-by-the-most-since-2006-is-your-401k-ready-for-what-comes-next/ar-AA2iXkij",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Ease and AI knowledge predict AI adoption intention in Pakistani Islamic banks",
-   "company": "BoA",
-   "press": "Bioengineer.org",
-   "url": "https://bioengineer.org/ease-and-ai-knowledge-predict-ai-adoption-intention-in-pakistani-islamic-banks/",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
@@ -1815,99 +833,11 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "AI is making it easier to scam holiday shoppers. 5 things to look out for.",
-   "company": "BoA",
-   "press": "KWQC",
-   "url": "https://www.kwqc.com/2026/12/06/ai-is-making-it-easier-scam-holiday-shoppers-5-things-look-out/",
-   "reason": "대상 회사가 주제가 아님",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Fortune 500 companies aren’t driving the AI boom, JPMorgan warns. Who’s actually buying is a red flag.",
-   "company": "JP모건",
-   "press": "MarketWatch on MSN",
-   "url": "https://www.msn.com/en-us/news/other/fortune-500-companies-aren-t-driving-the-ai-boom-jpmorgan-warns-who-s-actually-buying-is-a-red-flag/ar-AA2iQJWe",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "JPMorganChase Institute finds regular AI use tied to $47,000 revenue bump for small businesses",
-   "company": "JP모건",
-   "press": "Crypto Briefing",
-   "url": "https://cryptobriefing.com/jpmorgan-institute-ai-small-business-revenue/",
-   "reason": "대상 회사가 주제가 아님",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "AI: Feeding the Geese Again, Anthropic Joins the Nasdaq-100 Early too. AI-RTZ #1292",
-   "company": "JP모건",
-   "press": "AI: Reset to Zero",
-   "url": "https://michaelparekh.substack.com/p/ai-feeding-the-geese-again-anthropic",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Sachs AI layoffs versus data center jobs",
-   "company": "골드만삭스",
-   "press": "Startup Fortune",
-   "url": "https://startupfortune.com/tag/goldman-sachs-ai-layoffs-versus-data-center-jobs/",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 386자)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "\"Everything hinges on AI trading\"! Goldman Sachs: Equities, bonds, exchange rates, and the Federal Reserve are all \"derivatives\"",
-   "company": "골드만삭스",
-   "press": "富途牛牛",
-   "url": "https://news.futunn.com/en/post/1006600777/everything-hinges-on-ai-trading-goldman-sachs-equities-bonds-exchange",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "From AI Euphoria to Investor Fatigue: The Great Rotation Is Underway",
-   "company": "골드만삭스",
-   "press": "The Dark Side Of The Boom",
-   "url": "https://thedarksideoftheboom.substack.com/p/from-ai-euphoria-to-investor-fatigue",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "It's All One Big AI Feedback Loop: The Fed, the Nasdaq and the Bond Market Are Trading the Same Story",
-   "company": "골드만삭스",
-   "press": "The Dark Side Of The Boom",
-   "url": "https://thedarksideoftheboom.substack.com/p/its-all-one-big-ai-feedback-loop",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Goldman Says These 6 AI Hardware Stocks Are Buys as the Data-center Buildout Has Room to Run",
-   "company": "골드만삭스",
-   "press": "Briefs Finance",
-   "url": "https://www.briefs.co/news/goldman-says-these-6-ai-hardware-stocks-are-buys-as-the-data/",
-   "reason": "같은 사건(본문 유사): Goldman: AI Data Center Buildout Extends",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Standard Chartered revises Bitcoin price targets on AI threats",
-   "company": "스탠다드차타드",
-   "press": "TheStreet",
-   "url": "https://www.thestreet.com/crypto/markets/standard-chartered-revises-bitcoin-price-targets-on-ai-threats",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "Bitcoin prices plunge below $42,000 for first time in 3 yrs on AI-driven threats; Standard Chartered cuts forecast",
    "company": "스탠다드차타드",
    "press": "Mint",
    "url": "https://www.livemint.com/market/cryptocurrency/bitcoin-prices-plunge-below-42-000-for-first-time-in-3-years-standard-chartered-cuts-forecast-for-2027-11796538439922.html",
    "reason": "요약 실패(환각(원문 근거 0%, 기준 55%))",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
-   "title": "Standard Chartered Halves Long-Term Bitcoin Forecasts Over AI, Quantum Risks",
-   "company": "스탠다드차타드",
-   "press": "Decrypt",
-   "url": "https://decrypt.co/384551/standard-chartered-halves-long-term-bitcoin-forecasts-over-ai-quantum-risks",
-   "reason": "본문 접근 불가(유료벽·차단·짧음 339자)",
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
@@ -1943,14 +873,6 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
-   "title": "Standard Chartered suspends online banking for security upgrades after app outage",
-   "company": "스탠다드차타드",
-   "press": "China Labour Bulletin",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQenB2dFQxZXppZk95S2tyXzhqMlBxZHk5SVdiaExxLUEzREl0ekZHckdqQU01MllIZFVBSVN2VDN2NkxESW9NQk9WZlVfaTd3a1Boc0s5Q2RzSk5XRnBYRjFYTDFZRmhfeXRIeWZRakpRV1R5MkExQ1pYSkFPNm84aUUwZEJHTHJQd1l5bWo2R0xFb3lHRnFLN2R4RTNoeDdJ?oc=5",
-   "reason": "구글 링크 해독 제한(차단 방지)",
-   "at": "2026-12-07T02:52:25+09:00"
-  },
-  {
    "title": "OpenAI and Anthropic uncover flaws, accelerate post-quantum migration",
    "company": "웰스파고",
    "press": "Beinsure",
@@ -1967,12 +889,1404 @@
    "at": "2026-12-07T02:52:25+09:00"
   },
   {
+   "title": "24 million jobs at risk? JPMorgan warns AI could hit freshers hardest as companies rethink hiring",
+   "company": "JP모건",
+   "press": "Newspoint on MSN",
+   "url": "https://www.msn.com/en-in/news/other/24-million-jobs-at-risk-jpmorgan-warns-ai-could-hit-freshers-hardest-as-companies-rethink-hiring/ar-AA2iHp1n",
+   "reason": "오래된 기사(4일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "How the AI trade will evolve in 2027, and 2 ways to invest, according to JPMorgan",
+   "company": "JP모건",
+   "press": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-trade-evolve-2027-2-101001243.html",
+   "reason": "오래된 기사(3일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan’s chief economist says 2026 was likely ‘peak AI'",
+   "company": "JP모건",
+   "press": "Insider on MSN",
+   "url": "https://www.msn.com/en-us/news/other/jpmorgan-s-chief-economist-says-2026-was-likely-peak-ai/ar-AA2hN9hB",
+   "reason": "오래된 기사(17일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan Says $290B AI-Fueled IPO Wave Is A ‘Drop In The Bucket’ For $70 Trillion Stock Market — ‘Eventual Winners In AI May Not Even Exist Yet’",
+   "company": "JP모건",
+   "press": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-says-290b-ai-fueled-083620282.html",
+   "reason": "오래된 기사(14일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "The AI stock crash is mostly over, JPMorgan says — but a worse phase could be coming in 2027",
+   "company": "JP모건",
+   "press": "MarketWatch on MSN",
+   "url": "https://www.msn.com/en-us/money/top-stocks/the-ai-stock-crash-is-mostly-over-jpmorgan-says-but-a-worse-phase-could-be-coming-in-2027/ar-AA2imrYn",
+   "reason": "오래된 기사(9일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan Chase, Nebius and the Changing Economics of Enterprise AI",
+   "company": "JP모건",
+   "press": "Forbes",
+   "url": "https://www.forbes.com/sites/tiriasresearch/2026/11/30/jpmorgan-chase-nebius-and-the-changing-economics-of-enterprise-ai/",
+   "reason": "오래된 기사(7일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "How JPMorgan Chase Is Building The AI-Powered Bank Of The Future",
+   "company": "JP모건",
+   "press": "Forbes",
+   "url": "https://www.forbes.com/sites/bernardmarr/2026/07/01/how-jpmorgan-chase-is-building-the-ai-powered-bank-of-the-future/",
+   "reason": "오래된 기사(159일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Jamie Dimon Just Said 5 Words Blocking Outside AI Agents From JPMorgan Accounts: \"You Don't Want Rogue Agents.\" Here's Why That Security Stance Matters for JPM and Its Tech Rivals.",
+   "company": "JP모건",
+   "press": "The Motley Fool",
+   "url": "https://www.fool.com/investing/2026/11/14/jamie-dimon-just-said-5-words-blocking-outside-ai/",
+   "reason": "오래된 기사(22일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan's AI agents beat 60/40 portfolio, its own rule-based regime in backtests",
+   "company": "JP모건",
+   "press": "Seeking Alpha",
+   "url": "https://seekingalpha.com/news/4612907-jpmorgans-ai-agents-beat-6040-portfolio-its-own-rule-based-regime-in-backtests",
+   "reason": "오래된 기사(149일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "How JPMorgan is trying to keep agentic payments on point",
+   "company": "JP모건",
+   "press": "American Banker",
+   "url": "https://www.americanbanker.com/payments/news/how-jpmorgan-is-trying-to-keep-agentic-payments-on-point",
+   "reason": "오래된 기사(3일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI Agents vs. Banks: Who Will Win? I'm Betting on Banks.",
+   "company": "JP모건",
+   "press": "The Motley Fool on MSN",
+   "url": "https://www.msn.com/en-us/money/other/ai-agents-vs-banks-who-will-win-i-m-betting-on-banks/ar-AA2hEWoW",
+   "reason": "오래된 기사(19일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan is working on AI agent transactions that don’t involve humans",
+   "company": "JP모건",
+   "press": "CNBC",
+   "url": "https://www.cnbc.com/2026/11/18/jpmorgan-hyundai-card-ai-agents-payments.html",
+   "reason": "오래된 기사(19일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan's basket of consumer stocks vulnerable to agentic AI",
+   "company": "JP모건",
+   "press": "MSN",
+   "url": "https://www.msn.com/en-us/money/general/jpmorgan-s-basket-of-consumer-stocks-vulnerable-to-agentic-ai/ar-AA2d7CO4",
+   "reason": "오래된 기사(69일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs admits the ‘AI unwind’ has spiraled into something more dangerous — and it’s watching for 3 signs of bottom",
+   "company": "골드만삭스",
+   "press": "Fortune on MSN",
+   "url": "https://www.msn.com/en-us/money/top-stocks/goldman-sachs-admits-the-ai-unwind-has-spiraled-into-something-more-dangerous-and-it-s-watching-for-3-signs-of-bottom/ar-AA2hVGb8",
+   "reason": "오래된 기사(15일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs raises $6.2B growth fund as AI competition heats up",
+   "company": "골드만삭스",
+   "press": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/goldman-sachs-raises-6-2b-214850526.html",
+   "reason": "오래된 기사(4일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs says resumes are less predictive of success as AI reshapes how it evaluates talent",
+   "company": "골드만삭스",
+   "press": "Fox Business",
+   "url": "https://www.foxbusiness.com/economy/goldman-sachs-says-resumes-less-predictive-success-ai-reshapes-how-evaluates-talent",
+   "reason": "오래된 기사(4일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs AI Coding Restrictions Frustrate Its Traders and Bankers",
+   "company": "골드만삭스",
+   "press": "FinanceFeeds",
+   "url": "https://financefeeds.com/goldman-sachs-ai-coding-restrictions-frustrate-its-traders-and-bankers/",
+   "reason": "오래된 기사(32일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI Infrastructure Push: Goldman Sachs Brings Morgan Stanley's Mary Kelly On Board",
+   "company": "골드만삭스",
+   "press": "Analytics Insight",
+   "url": "https://www.analyticsinsight.net/news/ai-infrastructure-push-goldman-sachs-brings-morgan-stanleys-mary-kelly-on-board",
+   "reason": "오래된 기사(4일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Cyera Announces $400 Million Investment from Goldman Sachs to Build the Trust Layer for the Agentic Enterprise",
+   "company": "골드만삭스",
+   "press": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/cyera-announces-400-million-investment-111500622.html",
+   "reason": "오래된 기사(75일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Forget B2B: AI Marketing Startups Are Building for B2A",
+   "company": "골드만삭스",
+   "press": "Adweek",
+   "url": "https://www.adweek.com/media/forget-b2b-ai-marketing-startups-are-building-for-b2a/",
+   "reason": "오래된 기사(3일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI-Native Asset Manager Poesis Plans to Open Flagship Agentic Equity Strategy to External Investors",
+   "company": "골드만삭스",
+   "press": "Business Wire",
+   "url": "https://www.businesswire.com/news/home/20261109779700/en/AI-Native-Asset-Manager-Poesis-Plans-to-Open-Flagship-Agentic-Equity-Strategy-to-External-Investors",
+   "reason": "오래된 기사(26일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "How Agentic AI is Changing the Way Data Centres Work",
+   "company": "골드만삭스",
+   "press": "Analytics India Magazine",
+   "url": "https://analyticsindiamag.com/ai-features/how-agentic-ai-is-changing-the-way-data-centres-work",
+   "reason": "오래된 기사(6일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Cyera Announces $400 Million Investment from Goldman Sachs to Build the Trust Layer for the Agentic Enterprise",
+   "company": "골드만삭스",
+   "press": "Morningstar%2c Inc.",
+   "url": "https://www.morningstar.com/news/business-wire/20260922497312/cyera-announces-400-million-investment-from-goldman-sachs-to-build-the-trust-layer-for-the-agentic-enterprise",
+   "reason": "오래된 기사(76일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley just picked this AI chip stock over Nvidia as its new Top Pick",
+   "company": "모건스탠리",
+   "press": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/morgan-stanley-just-picked-ai-115826629.html",
+   "reason": "오래된 기사(6일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley bullish on 2027 AI enterprise spending, names these stocks winners",
+   "company": "모건스탠리",
+   "press": "Investor's Business Daily on MSN",
+   "url": "https://www.msn.com/en-us/technology/artificial-intelligence/morgan-stanley-bullish-on-2027-ai-enterprise-spending-names-these-stocks-winners/ar-AA2iNxJP",
+   "reason": "오래된 기사(3일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley says to snatch up these 24 AI-adopter stocks as their profit margins balloon",
+   "company": "모건스탠리",
+   "press": "Insider",
+   "url": "https://www.businessinsider.com/ai-stocks-to-buy-now-companies-adopting-profit-margins-productivity-2026-8",
+   "reason": "오래된 기사(124일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "What SaaSpocalypse? Morgan Stanley says to buy these 5 software stocks using AI to grow and thrive",
+   "company": "모건스탠리",
+   "press": "Insider on MSN",
+   "url": "https://www.msn.com/en-us/news/other/what-saaspocalypse-morgan-stanley-says-to-buy-these-5-software-stocks-using-ai-to-grow-and-thrive/ss-AA2iCre8",
+   "reason": "오래된 기사(5일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "A slowing AI trade is healthy, says Morgan Stanley's Lisa Shallet",
+   "company": "모건스탠리",
+   "press": "CNBC on MSN",
+   "url": "https://www.msn.com/en-us/news/other/a-slowing-ai-trade-is-healthy-says-morgan-stanleys-lisa-shallet/vi-AA2iJKVa",
+   "reason": "오래된 기사(4일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley ties constructive growth view to AI and $21T wealth gain",
+   "company": "모건스탠리",
+   "press": "Seeking Alpha",
+   "url": "https://seekingalpha.com/news/4677948-morgan-stanley-ties-constructive-growth-view-to-ai-and-21t-wealth-gain",
+   "reason": "오래된 기사(5일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "What SaaSpocalypse? Morgan Stanley says to buy these 5 software stocks using AI to grow and thrive",
+   "company": "모건스탠리",
+   "press": "AOL",
+   "url": "https://www.aol.com/articles/saaspocalypse-morgan-stanley-says-buy-103001000.html",
+   "reason": "오래된 기사(5일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley reinstates this AI chipmaker as its top pick in semiconductors",
+   "company": "모건스탠리",
+   "press": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/morgan-stanley-reinstates-ai-chipmaker-202517793.html",
+   "reason": "오래된 기사(61일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley's Adam Jonas on why 2027 is the year physical AI takes over",
+   "company": "모건스탠리",
+   "press": "24/7 Wall St.",
+   "url": "https://247wallst.com/cards/morgan-stanley-is-telling-clients-the-next-leg-of-the-ai-tra-podcast-episode-01m8t0xb1gkb7vcqs1pp2f75p2",
+   "reason": "오래된 기사(5일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Banks expand agentic AI with digital assistants",
+   "company": "모건스탠리",
+   "press": "Finance & Commerce",
+   "url": "https://finance-commerce.com/2026/07/banks-agentic-ai-digital-assistants/",
+   "reason": "오래된 기사(146일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan, BofA and Citi have a warning about AI and your money",
+   "company": "씨티그룹",
+   "press": "TheStreet on MSN",
+   "url": "https://www.msn.com/en-us/money/other/jpmorgan-bofa-and-citi-have-a-warning-about-ai-and-your-money/ar-AA2iD8yA",
+   "reason": "오래된 기사(5일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Big Banks Are Restricting AI Agents: What It Means for Meta's Muse",
+   "company": "씨티그룹",
+   "press": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/big-banks-restricting-ai-agents-153000601.html",
+   "reason": "오래된 기사(13일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan Stops AI Agents From Using Customer Credit Cards",
+   "company": "씨티그룹",
+   "press": "PYMNTS.com",
+   "url": "https://www.pymnts.com/news/2026/jpmorgan-stops-ai-agents-from-using-customer-credit-cards/",
+   "reason": "오래된 기사(23일 전)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan CEO Jamie Dimon Criticizes High Cost of AI Security",
+   "company": "JP모건",
+   "press": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNX3VpeWQtWmdGZjdIRWlocXFxTkZUdW5SaFN4aVNuLWxwNmxVcWppTEJPMzEtRGwzSWtZeUlSS3ltUjhHeGc4dmRNUGNVRGZVN3d0VUR0bzY0cUFCOTg4TXhCZnh4ODlrbWx0LVhzMDNmZVFDb01TWmxkUktEZXFRSWxtcmJPTkVGcHFwck9USlJiOFRodk1xY1FpUDZkaXhlQThJWU93Q0hVbUd6Mm8ySnVER2J2TzVkendYUlVydmw?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI, private-company exits could be among biggest sources of deal supply: JPMorgan",
+   "company": "JP모건",
+   "press": "The Business Times",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdmpKeHJYa0s4dktFOVlLOEhUYjdiX01VMVMxbHZrNTRPRjA4S1htU3M2Zmx3c3BHQUhNVW42OVZiNDY0WU15WG4tNHNRaFhMMGVkU2hFSUN6RmhOVkpHUzV1QjJLaURzZE40cUlPU3RYOWNKUGJjVUI1c3R5elFTZmFYNFFuNnRkOEtCWlE1OGFNaENVd3FxcmJ4VDR2VEZiNXY0QURfeE15UFNLb195SHV1YVNsUy1JS1ZkNXo4U0g?oc=5",
+   "reason": "이미 반영된 기사와 같은 사건(제목)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan Chase chairman and CEO Jamie Dimon calls for new ranking for schools and colleges in America; sa",
+   "company": "JP모건",
+   "press": "The Times of India",
+   "url": "https://news.google.com/rss/articles/CBMiggNBVV95cUxPcFFBQktxdjZYbVBZb1hvd2xVZWlOdlJnZHJMb0FYb2pSeTFrREh3RURfb0t5dlZBS1RrRUFfRTBtN1hQbksya3JOY3RMUWNLR0d5bTA2eVpTZ0hMZ2pHY1VKOWlwV2pnSnZZR0FBaUlNZWVfNGNtTTNmRVR3TFR6TW5uZzFUWWlSa2I4LVRxajFqYTNHek9lOEF6R3kwb0N2TjNxMExUYTBzY2RZWWt6WlZDX2cwZGVKdEo4RTcxb1BGcVBQWkZrWlZqWnBLODM0U1RDVzlxc3JxQ2ViTV9XdHpDenU4WEFhVnEzUTZ4c0QzZVBoYU9Xdy03dERwWl8yOUZwR01ycS1wUVZ1MDlZdnk5OGhvNmNqTnlZcEVYUGx3WEhPM2xvMkZ4aUpGYy15cWIwMWpGM2hvMmtBWjJwWHlMUkxLbmkyOVZPSEpISmE3bTkyQ19rQ2VBSmtNZDMwNWNUTlFfZUo0SmkxREVEU1JIZmhqWWRuczBnZUlMZVBPUdIBhwNBVV95cUxOMFg4Yk9aem5WLV80ek1pS21pX3AzUkRyR0pUM044ZHlIN3lCaF94aklXd1dZOHNjekdZS1pWSVA0TGN3SGlKVkZ2ZEhRaWRsUHpGekRqQ0Y0UU5WMWJnbk5kNDJlZ3NnYUY0SWZKQW5IdzIzWVF4MUZxbFNKS2Y4Z0RraHVqTGZlU2NSZG9qd01Bdk8waGFnMm4wRTBLcjF1SGtpeW5DTTg5YnNvOXlyX1AxZUhDZGJlcGh6UE5Dc0xzbEtOOWNrbUFnRUhNeUtkTWtrbGtoTERRclhKem40ckVfbjdNNHNPY3JWZmh2cVhFbzBhSmhTYXR5bGxFWHprSm1JQXlQRDlBTUZkXzJfdjhBRmV4Q2lSdmNYc2pGYkd5b1NzaUhEa3VHbkVmaFhZS19PZ3ZHVmJzdWZlQVBjcHo5bnE4cGw3eVZndFlZd2VqUFhHRXhXN3RaNTV3dFktWGUtcmFtYXVBbmNfMGJfZHY1OHZlRk85cFMzclZBZEZqbkk5YU00?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Weekly Market News: Buffett's Death, AI Funding Risks and Economic Growth Concerns - NVIDIA (NASDAQ:NVDA)",
+   "company": "JP모건",
+   "press": "Benzinga",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUC1yMkZ1MWxaSV9VYmctMVdKQ1FWQ0UxTzctT3NSUDdoRWo1MU5WX0lZN0xzWTZJVEpkS3BoYkdPRUEwTXRIamNLSDNsQVh4dlpUWFE0Zl9VREowZGRoOXM0MnlCdFNUV1FMS2ZkdnV5Y01HYk9oaW14WUoxcmNNR2pZZVllaVRfZFpFWGlUREFvV2Z3bnk0cXI4M3EteVJrRmNPWXkyc3JreDN0UFd3cklEZHloTVZHWjFrZTlTVE8?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan Chase (JPM) Names Bregje De Best As Next CFO",
+   "company": "JP모건",
+   "press": "Simply Wall St",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSkpVZG5zNER5cUtVRE92bEtFVW1oZVVHRTZpYnM3b0xMa3RDRlZQRFV0bWptU0hUbXNYVFRmcHRKUkxwQnlORVRGYy0yS1lzN05YWnpvVkJocFZaQVVRalRBNTIwLVVobTdpSkVUTndFVWRORHZ5WDZPVXdGVHIxLTRVWGpmUEFaZk1kNWdrbWF0LWoxWDFpcTdsdnltV2c0MGZNU0NCRTVMZy10N3gzRW9BTmt6MjRyNnfSAb8BQVVfeXFMUGNyOG9hNmI3UXR4NzZ4RlBaeC15aEZVRkpQY3pyOVdUQzFnLUlTWWlqUkl5TWhIaTRUNW5kMWQ0THhjUzdLUjBQb2tybE84MW9EVTBrNFVUdC1BdWVXZzZkSjR5TnlUaWZDZE1aN29OVnBBenNWNzRxLTlEWnBVTlZwX3E0bm1KTEdoTV9OTHNkNl9STkFjdGhLMXJpb0dJTXVGQ3I2MkFQQ09IeWtGOXBFanFzbm9GSmRXRUNBZmM?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Bank of Korea and global banks differ on growth outlook",
+   "company": "JP모건",
+   "press": "Chosunbiz",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1Xb2pFQ3AwcHJ0NFFvRk5DTUllOHFtNXptZEtYWUVESWw4VWpyUXlORV9zRVVCQ0ZUU3VvU3dJYnBLeEhWSldFSER2RXowY1pTT0hMdHVQSzNCWWpleVk3aC1ZeTZlSVliWV9wMUJHb0FGYmZXc1Y0QmxNNGlTOW_SAZMBQVVfeXFMT3lVZXRlZ2pCTmdkVEVFWUx5cFI0SXVLX2FwTHRpcEtCU0ZrMnNPalZ2cGhQQXNxNDVCc0FyMnRNWmU3ZlJ6YWlqOEh4aXBuRjNyajNmT3laQ3lrSnhudlR0VE43NzF4UEVROTBNUmVhNFpPc25Pb2ZRQ01vWFE0Ykh1NVJzcVIyLW8xN0lsR1h1cFQw?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "8th Pay Commission: Real pay hike falls to 8.9% at 1.83 fitment factor and 68% DA; why estimates can mislead",
+   "company": "JP모건",
+   "press": "Upstox",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOY2cxV21lbDdIWVBkSS1YRUdLZHgxTnAwLW0zMzd0SkhRRUVWTGNrODBOaEdOeTMwSHBibkF1d1cyWEdrUWVaZldZaFZJbTZHSDlGem5STVdmam9tbXJCdmlVUkw0QjRzaTdsVndDVEZPTEFYQ2U0N3JoeEl3TENXN3ZOblhNWS1tNzJMTVEyTTNabkJqZUx5cmJBWTI4Q2hEM3NEU0pxNzFuVzBFbl82MnhyaVRPV0luOGlWQ0loWTFlWlJHaFcydVlBMTJETV83THlkOHFkZmtZVHFqcDFYeDk1MmNLZF9kTE5KQTZQMGhnSHlibGhrRWZhNm5aT0l4SzBZNGJNaw?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Private-company exits, ownership transitions could become one of the biggest sources of deal supply in 2027: JPMorgan",
+   "company": "JP모건",
+   "press": "The Business Times",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPcHZxRmd5SGIxdS1pNXFVZ1l3UkVJcUZxbks1d1Nvanp5QUwwVlQwcTgtZE0ySm4yNjFZN0l3aG5ENEhwLWgzNkdmdFhURFU0X0w3Q2xSWENwSWJoQzFVdjJMR2plU3MzT2c2emUzSk1aZGJwcDQ5WEhjRXB1emM0ZnkyMjV6WGd5eldHVnN1MGNJM2hEQjdJa1BSMG5vdzRENmVTc1ozblAyZ3VyVmZ5YUViSThRVDBVZmNjdnREUnY2WTl1UFZVM3lJZ2xvWnBDa1hYTjFkUQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Musk Wants to Beat Submarine Cables With Space Lasers",
+   "company": "JP모건",
+   "press": "Sebastian Barros Newsletter",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBING84ZzZEbW05dGNIX2tXclI0UGwwdFFrVDhBRHppaWdDTUlJUWlJR2tIZHczSjdwbEZvY0xlQVNBUEZIUTJ5VG5LekxDajlfYzFkQ1pORlp3dXVXQk5MMllWcmxCbHljVFFWUmhsYWVtVjd3X2c2ZXJwRFVtUFk?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Bank of Korea Sees 4.1% Growth, Nomura Just 2.9%: South Korea's 2026 Outlook Splits Over Whether Chip Boom Will Reach Consumers",
+   "company": "JP모건",
+   "press": "BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBlcmIxR1NzNjRpSUlIU1JGUTBmYlJOdG5KbGt1dVBKdmRpZWVmeW5LeUxlS0x4SnJId2VZWXZ5S3VUR2ZvVGtyTG1uOUVsU0FPcHo4U0U4Tm5EYTVvUzN1MmZneFhKcks5UU9pTzRkVFA4dTE0cUE?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Why Wall Street Is Furious Over Big Tech Ai Security Costs",
+   "company": "JP모건",
+   "press": "ИФЗ РАН",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8tbUg0cjJVaUVpQVlRV0VfN1BuM3pWLWtleGtjYUJMUVhtYXljS1dXYm5ZSnF3a3dwMV9HS2xSU2VLX1VUSlRuWnlYZHpPQTREd000QkhRVERVdnJVWXN1OEc4OGVrN0drZzVFQ3pQSTNlNUlRTzRETm04NA?oc=5",
+   "reason": "이미 반영된 기사와 같은 사건(제목)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "L3Harris names Dave Zack head of space unit as Lauren Barnes leaves",
+   "company": "JP모건",
+   "press": "MLQ.ai",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUnI3RThZYlphT004dG1nTW10enZrNjlyOEowNG9lMHQtQkR3S2NlcFFmTDR4YmhoM204b2VKeUEzTW5EQTM1UEdXLWRPc2dVZGFEYml1RVlwVjJKQ2VYRkxBdW5qUE5Dc3dKYk0xX1dwQjNFUGo4X2FqQXVVbFhpWkE2ZTNUQ19KSDN0Zy1QQzBQZw?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Global IB forecasts for Korea's 2027 growth range from 2.9% to 4.2%",
+   "company": "JP모건",
+   "press": "The Korea Times",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSDRPTDBUVGxneHNqaGZaSGxwdTZzRGNkM3VoNEVOdXNxWkpUMVFMeTFFc04wT1VCbkd4ZGhEdmtnbXZWc0VHT3ExZ1NudUZESWdQeEZ2R2tsM21fZlBaRVNvaGd1REY4NWZ6dUM1Ylc5U012U3RRT0IzWVZ3SHZIZ1RVYWpsQ0xaLVp0cTFMRk5MeWo5cXFHdWlxeng4Y0NtYVg2QjZzYnl5NUhCYU1Ec0JmRdIBswFBVV95cUxOSDRPTDBUVGxneHNqaGZaSGxwdTZzRGNkM3VoNEVOdXNxWkpUMVFMeTFFc04wT1VCbkd4ZGhEdmtnbXZWc0VHT3ExZ1NudUZESWdQeEZ2R2tsM21fZlBaRVNvaGd1REY4NWZ6dUM1Ylc5U012U3RRT0IzWVZ3SHZIZ1RVYWpsQ0xaLVp0cTFMRk5MeWo5cXFHdWlxeng4Y0NtYVg2QjZzYnl5NUhCYU1Ec0JmRQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Bank of America's former India CEO Kaku Nakhate passes away at age of 59",
+   "company": "JP모건",
+   "press": "Business Standard",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNUUREb19sZElJZkRXa2luTWRSNENJS05keUJEcHVuRnpnak5IUmpFMkRVTWpmeWdvU29GamlZYVdIWkRySUpvOEV5eGxFOUZjMmxiYThOZlhKSVVUZDdCTGJEZEFsZzZ1dUVvWWw1ZmVsVTJvZk5OYjl4VzFybGMtaHktOWVFTjB1Z2hXTVl5dkZGbzd6SW1VaFNpQlE2ZzktVHViaXZCZUR3bEw2azlnc09PMzdueVBRS1JpWE5oOHZmTmZvbi1OMmkyaHdiYVJwSzhTVlRPZHjSAdgBQVVfeXFMTVFERG9fbGRJSWZEV2tpbk1kUjRDSUtOZHlCRHB1bkZ6Z2pOSFJqRTJEVU1qZnlnb1NvRmppWWFXSFpEcklKbzhFeXhsRTlGYzJsYmE4TmZYSklVVGQ3QkxiRGRBbGc2dXVFb1lsNWZlbFUyb2ZOTmI5eFcxcmxjLWh5LTllRU4wdWdoV01ZeXZGRm83ekltVWhTaUJRNmc5LVR1Yml2QmVEd2xMNms5Z3NPTzM3bnlQUUtSaVhOaDh2Zk5mb24tTjJpMmh3YmFScEs4U1ZUT2R4?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Stadler Rail stock: JPMorgan raises expectations but keeps Underweight",
+   "company": "JP모건",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNeDB6Y1JkMTlTUUJHR0wxNWQxTF9NaGtkY05xYVhjaFc0eG5FX2MxdDRuTURvOC1hRDZjWk9PaDFRSnYzQUdqMFZSSEJXMFZYaW5mcUd5ZjJVVnRQODUtUlpIck1TdHZ1MFhpb3Y0Q3gtOHVOdWJCT2NrOURWVzczRHkxcWRlUDRMVDNKbS1ramlYUzVJWm1LbXVkYzc1Qnk0bWZ1amdxUnllZWpnZW8wM2ZXMjJNQThYdWVudzFGRVpCS3h5MFM4S0pHVm8?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "ASML Faces Twin Pressure: Washington's MATCH Act and a Cooling AI Trade",
+   "company": "JP모건",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOMnIyQWRCR2FoR2lrbmVjTWpkbmhyT2ozcHlwVlJxU3BFalhxbi1pU25JNEZIdkJHQXIxUmVhS3g3akhTOUI2Rlo5dE5idlBDSFlmOW1lX2I1Tlh5SFJhaTQ4SUc2X0tUV0ZDNVRsTHdDaEtoWkN2a0pzLWtLWmVabWRqZ1pSRWo4aEJXa3dtWnZtS2JGdzNLNFJjYUhHSFkwT1FnZ3NzcEFEc0djVE9aVEJGVEZ5R3dKNzNUMy1SeDNFVE4tOS16SHRSTmpCaG1FRXNRZk5DaHVadw?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Dimon Calls for Schools to Be Measured on Graduate Jobs",
+   "company": "JP모건",
+   "press": "Wisevoter",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZHJhTEtmcExZaUN6RF9QLTVHRTdmOWFLUV9PV0VFUk50aHpmLXNUckJaU2RtWk1VMElGYUVIUlUwVWxYSElCODBJaWFHOXF2NzhXWGV5bTlxQXJnUXJrWjFDblhFcW9zXzJHVXNzbDdzNGZRQlVOQXlKQnVlUnc5cXJwdWQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Dow Jones (DJIA) Snaps Seven-Day Winning Streak, Falls 100 Points to 51,156.87 as Salesforce Slides",
+   "company": "JP모건",
+   "press": "BBN Times",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVGpwSENXSUExaGFTMXdnaXhOQW5fdHRsQlJSeERubG15SzlmTjR6RWFSemFFUFZ3S01DRHZIUkJuT1RPSGsyRUdVbURjSTdFc0xvN3hjb0E2SWU4dlpZaDRTTFBaaTZ3UUMwdmtlSDBVWkFoYy0wWTAzcTlUb1FnRExiRHRDNjRkX1lxZ3p3Tk41SDJXc3ZqbGtma05WNzRRb2RUbDBzMmdmNWpnLWdzZDNrRkxuOEFoWHJZTkNRT214aVZ2ZUZ3TXZQQ3BMNGlBTEE?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Bitcoin Ranks No. 20 Among Global Assets With $871.14 Billion Market Cap",
+   "company": "JP모건",
+   "press": "www.tokenpost.com",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OU2ZaX0dYQjZoYXAxckVBSS1yelVlM095MVo2ZjlxWUpQVFA5SS0wUGc2UGEyMk9ob0ZzOGtBdGlBdWxxY2NsamJJNEFkUDZHTUliNEtoMW5FQQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Bayer's Tariff Exemption Hinges on a Price Deal, Not Just an Ohio Factory",
+   "company": "JP모건",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQaUpfVmd6amZoQWJ6SzVWWTliVmFzSjlaU01sMDlzdTlmMHV1bU1YVlM0MlJwczVCTXlCanZ3Tjd0Nnh5cW1ZNEhOaDdLM0t6ZjdEWTVLR0RjdFVrV3NUYk1Id3Z1LWZhR3B6dFZ0ZGd5ZW5xWGE1Vlk5bTZsRF9zWVFvOFFzdkc4eVl4UXpoUExDTHNWVWtpNkRzS1N5NENXSm1Jcng5ak5FNTVqYjBZeHYzMTMtMUZxa24yOUpPRU9nV3loUE9sTmFMbGNkb3ZfWXNqbDVkSklOZ0c2?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Authentic Brands Lines Up Banks for New York IPO",
+   "company": "JP모건",
+   "press": "Wisevoter",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ubkNSenNoUGc2djFPU3ZqT0ZtZzhxNkpoQ3ZiYmItMUFEbjZ0Q3FNNWplT0RndlBGN3Zxd2xZMGNsUUtic29OX09ZRGhqRmpXbW5HYll5ai1VQnRNQVpaeHpCck5xNEM2bGdnNGxFamF3ajc4Qi1kMWxsNjFIWUE?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs sees S&P 500 earnings growth slowing to 11% in 2028 as AI risks mount",
+   "company": "골드만삭스",
+   "press": "Seeking Alpha",
+   "url": "https://seekingalpha.com/news/4679784-goldman-sachs-sees-s-and-p-500-earnings-growth-slowing-to-11-percent-in-2028-as-ai-risks",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman says buy these 6 AI stocks with the data-center boom nowhere close to peaking",
+   "company": "골드만삭스",
+   "press": "Insider on MSN",
+   "url": "https://www.msn.com/en-us/news/other/goldman-says-buy-these-6-ai-stocks-with-the-data-center-boom-nowhere-close-to-peaking/ar-AA2iSpTs",
+   "reason": "이미 반영된 기사와 같은 사건(제목)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Employment Data Now Showing Signs of AI Taking Human Jobs, Goldman Sachs Says",
+   "company": "골드만삭스",
+   "press": "Futurism on MSN",
+   "url": "https://www.msn.com/en-us/news/other/employment-data-now-showing-signs-of-ai-taking-human-jobs-goldman-sachs-says/ar-AA2iUkVx",
+   "reason": "이미 반영된 기사와 같은 사건(제목)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs sees early signs of AI taking American jobs",
+   "company": "골드만삭스",
+   "press": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/ai/articles/goldman-sachs-sees-early-signs-174700098.html",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs sees S&P 500 earnings falling 8% below consensus by 2028",
+   "company": "골드만삭스",
+   "press": "Crypto Briefing",
+   "url": "https://cryptobriefing.com/goldman-sachs-sp-500-earnings-2028-warning/",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Says Micron’s Pullback ‘Creates a Tactical Entry Point.’ Today the Stock Is Down 6% as OpenAI’s Revenue Report Hits Memory Stocks",
+   "company": "골드만삭스",
+   "press": "24/7 Wall St.",
+   "url": "https://247wallst.com/investing/2026/12/04/goldman-sachs-says-microns-pullback-creates-a-tactical-entry-point-today-the-stock-is-down-6-as-openais-revenue-report-hits-memory-stocks/",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs sees S&P 500 earnings growth slowing to 11% in 2028 as AI risks mount",
+   "company": "골드만삭스",
+   "press": "Seeking Alpha",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUzEyVzNER21CLU5aZjNhNDZnVXU1XzNUZDlXenpiRUJmY01pX2Zsc1Via2t3YlBuVXIteVhFakxWUnc3aGlTU2ZwaUNzdmZQYkZZbFZWSmtXQXBCc3c1Smh5TDl4YWluUmUwN2QyUDV6cGd2V1JJZ0dISmVMV2lhTUdpZ0hMOGw4U2VPVlU3N0tkUnVpZ3F3LTFqb1kxS1VJLW9YQ1EzcVJkYTYxdVo2Q2pMS2pJWF9EMnVRZFMyMFM2ZnhE?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs sees S&P 500 earnings falling 8% below consensus by 2028",
+   "company": "골드만삭스",
+   "press": "Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBEcFdHejR4VjRQaGJIQWQxWnVVX1p3Q05xMzVGQnBVSkphYjJwOERBTWZsaEtoaUxDSHJyd2ZIYXpRbWRfNTRMOHhpUnhNZk5EMnVOb0tkczBsUUdPSUQyTkxQV2xrcnZnVlhVYUtWcno1NGZySWN6a3l3?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "What Is Goldman Sachs (GS) Signaling With Private Liquidity And Electronic MBS Trading?",
+   "company": "골드만삭스",
+   "press": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVklNQTNmS2s2ZWdIX2wySnVhSGpJRUhUVkVJdV9YVElXOWg5N2loUnJBb0o1OVVodnhkaC1NOFdEWlJPOFJWZXY3VjVLRm8wX3NwMnA5TkhfOUppWlk1bEFxNlpyc29iZG5SRU5aeFdFOUtVeF9kSml5cHFFVUtrajVhRnl2UzBYSHBCSm82Z0RwSmptem8zcWN0TXZxODhz?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman: AI Data Center Buildout Extends Beyond 2027",
+   "company": "골드만삭스",
+   "press": "Briefs Finance",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxONmdoeDBpNU1udnpMX0J5cHhpT1hyT2FfV241YkZ4NjhjdUtBNW5ZZ2x0Nl9LSndSLXdBS0dvbndYMVMwTkM2R3pybG9MSHAwdVpHMFEycnVGRTcyd2NhMXF0dFQ4Nk9pdzlZQVNXeWhleVNaampRb09naDFZaXc2Q2VNc3JFYXhRX1lKUlJ3?oc=5",
+   "reason": "이미 반영된 기사와 같은 사건(제목)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Upgrades Micron as 2028 Supply Risks Emerge",
+   "company": "골드만삭스",
+   "press": "cwibc.co.id",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5sNlVPM29xaVNnWFFtQi1GU041NVhORlJBb2ZENnN1aTE4bzlFQWdRVFppc3R2MzF2SHhyaHhLLVV5dlFqdngwbFZ2TC1qdGdoZU4yMEhhTzltLW5BX25nRmFLRGxjdEw0SC1xOHFhWU44UQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Authentic Brands lines up Goldman, JPMorgan for $25B-$30B New York IPO",
+   "company": "골드만삭스",
+   "press": "MLQ.ai",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQUW45ZVQ0Q180NDNmbnotTzI0NUd1ajJhOTNiN0M5YVdsRmIyNFpRek42bnNZOFpWTXZ6NzdGOXQ4czZzdTVady1rOUxDejFkYWtXd2lXMS03SzYxWEZndmhpZU5NcW9WcjBjc1llMXAtUkR5OHliNUJxR0h0M0oxUmJTNjlDclhHTlhSTUtQME9mZw?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs: Global Markets Have Been \"Hijacked by the AI Trade,\" With Treasuries and the Fed Path Reduced to Derivatives",
+   "company": "골드만삭스",
+   "press": "BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DbWVtXzNhMVJmamV0OS1xZ21yVHJsY25TbE5FWHRlaGtmdnJHQXBfenA1MXhiNlJrRlEwbXR2LTgwaVBQRmxJZGpObTRpcEJaWUVlNjE2YzN2S3Ewank5OEZZS09YOUlya0hRZzNJd3BvMTJIaHc?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Upgrades Micron Despite 2028 Supply Risks",
+   "company": "골드만삭스",
+   "press": "Demokratis.co.id",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZeFVKQ0dWdm9iZ3lyNDBqelVValVVUmhxOGY2Tno3aThtMGg1VGw2UnIxSllvS2d3LUtiNXNvSFlNTXVYWUFtQ3NTNEhBZFFvZU91TkVOMmI5UW45NUd0c1M5ZVRyWko5TFlkcw?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Upgrades Micron as 2028 Supply Risks Loom",
+   "company": "골드만삭스",
+   "press": "bsinews.id",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBncnNEM012QzBwWnF6bGtJMHYzTlpBMFg0bUdsdHdoOXlaMHBrZFYtODRzVnUtTG1XQ2JGZFB0WnJ6Mktmc3BzUjlERlNqVW9QRExqTDZsVHc5aTFzQ3NWaVljR2o?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs: Moore's Law Hits a Wall, Semiconductor Battleground Shifts to Packaging and Power Delivery After 2028",
+   "company": "골드만삭스",
+   "press": "BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5VN3pKSmRDYXN2cHp1NEdQTkFUa05QOV9aNXpYcVZQSFc2X3VfbElNWVBxSTQwcGQzWDh0bXF3bC1TTFdVNEpnNU14a2lPTFc1Ulc1YTBZNmNXU0Rtc0FIYTkxanFPRXVZVk1vN2F5eEFwZmZvVVE?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Clean-Tech Bets Backfire as Investors Navigate AI ‘Recalibration’",
+   "company": "골드만삭스",
+   "press": "Yahoo Finance UK",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOYlBfZzM5VFdybVdIRkF5MkhVUUhSS3lfN3BZY1RfeF9sRTVEZjlVVFRLX2k0dXZmVEF4eUxuVE4ydE9jaV9hbHEtM28xU05KWVc4NVhGeDhoMjkxU0xkQmswMDRYUkhMLXIzVURNQXhaTmlQaFVyVkNzaV9MVFR4Vkp5ZlZpcHdmRW8w?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Buffett's $5 Billion Goldman Sachs Bet During 2008 Crisis Was Agreed on the Way to an Ice Cream Shop",
+   "company": "골드만삭스",
+   "press": "BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBnSVM0Wm9EOVBsaXhxYVFsamhjenFEMnNxV09iWVFjODg2VHNlbDdPcnVET2NXeldFbHllazc4S0g1ZzI3WUY3LXhLNkd3RzA4YXhsdTQ2T19oSjJaTVowUkIxd1RoQmRTWXEwMWpoWlV6Z2xEdHc?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "The Sellers Have Become Buyers: Wall Street's Year-End Squeeze Is Taking Shape",
+   "company": "골드만삭스",
+   "press": "The Dark Side Of The Boom",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVTdzOUNpZ3htSE1VYldrSi1lc1otc3FnZndzRG1qY051ZFhGVG9rZ3RoSGpsTndCalJXWVZMYjNkV0UzNUtrNVNXT25yMmN1UFZVS21HZUpkTlRNMUdZdGY0QjQzTFZSYThZZnA4Rm9nLU1kaFVvVW5VZG1LcUZRNzBWVWp0UQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "VALUE: After Hours: Ted Wagenknecht's Top Value Stock Picks",
+   "company": "골드만삭스",
+   "press": "The Acquirer's Multiple",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUlRSXzNyTE56NzEyVzlKZFVqQlJxd2hlTG5JQmJiQmdWWUVoMUVIREdORWpWWjUyZnRmM2ZET2hhTFFTaktOQklWbXJFYzY5dGJpeGdUb3hvOXh3eW5mc0t1aUVaRFlhTFNaYUsxTG96Mm95QzhNSHVUeE9ZSVlfRm8tNGtOUnVsbWVyN0lSSTVGVmo0TmVOcGN4b0NVb0dsZmRoaFdTOUQwWGk1bzA1Tm1sdjc?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Micron (NASDAQ:MU) Stock in Focus as $35 Billion Buyback Window Opens After AI Sell-Off",
+   "company": "골드만삭스",
+   "press": "Stocks Down Under",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5JSU5TcEVSbzk3RUFKNXd1VE1BWklacVpScGw1RzAxektWdk9sTkFuN0RLc1hwS3JNeEMxdEM1MzBLc1g3MjFnNjBZa2gxTzFxdDZFWFdvdmxpdHpXcGNNNHRxNmtIV0hlUWlTZFRWcFhGZ0FVb1pjMw?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Samsung Electronics, SK Hynix Face 'AI Bubble' Debate — Brokerages Say the Pullback Is a Buying Opportunity",
+   "company": "골드만삭스",
+   "press": "BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAxOVJxVDVvVFJrMUg2d09NZ0EtY0lGSjd1NVh4TGdwMEM3bDhqNVRJSnVROEo1a09oalNSTmdJMHpsZHNacThfcU9jM0ZLMlZRZERkMEt6S3pQbVNSUGZrR21feEYxMXhfRXREalN6eDBRR1B0Y1E?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs sends a strong signal to Nvidia stock investors",
+   "company": "골드만삭스",
+   "press": "TheStreet",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObWlLeEx1cjJLS0o1YkxNbXlqQ2dtT1FVWno3eUZxLXZHeGZ3RXhNSGVjVDN6M1hHZ193VEFzRGpDQnlxRkRiaThEZzUwRmIzVnBTYUNHQzhkSEhQVWN0Zk94dWlBSTEwd2s3Q0hFcHdvS00xYm9Hc3hNQWlEUlBTcXp4eG5GdEVyWTFXT25KTGtPZWpTZjFoWmNSZjRBUG04Smc3Vk1iVQ?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Upgrades Micron Despite 2028 Supply Risks",
+   "company": "골드만삭스",
+   "press": "Peradaban.id",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA3YUdVWUw0WjFUN0VuWGU0dThNRDl5dGpqWnZUY0pPSXZrWTNja3FfRTZlOHBxNmhoY0p6TWlobFdXNm9HMXU4YTN3eGZuZFpkWUZJQ1Y0XzVnWExpOEFaRFdrWDFyY3c?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "SoFi Technologies stock: Goldman Sachs keeps Hold, targets USD 16",
+   "company": "골드만삭스",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNTDFYVUxEbm1rRlIxa3BHd2g1djZJV1dLb2tNbVR5bE5mRUlZYXhwMGt6Nk1wOXo5bTlMWlI2U2RDV2g5bXFBa3dvRHlJZGt3b3NvOHV4Q2VVcGlaYTRKVWwyNlBUek5zbnFGZjBSeEZhdmZURU5Ra0drNjJNSkVCTGlLY1FRcUZLdFlSdHdKNWF6eWhCSFJRalNMSy1pZF9jaHdoXzFYLVQwMUFOWWpPQUstZGVTaVY0RXZ6TFBkZElyQ2NK?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Upgrades Micron to Buy Despite Potential 2028 Memory Oversupply",
+   "company": "골드만삭스",
+   "press": "gadget.qoo10.co.id",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcUFyNGRTSjJNQlh5TmJvZHhpSmhBQ2xQTjNlcFljTUVTTXBXWmo1U0RFYUQxd1lLWF9XLW1Vd1NCdEQwWjBvcDg0ZURERFRXX3Q0RFZfSkJlS2hlN0R6cXZhTFcxSjJsbE5KZDY5ZDU3N2FkWTVCbVdEczYydk1YcmhRbElVU3BzWC00TzJTUFczM1pCRnpkV3dn?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Upgrades Micron as 2028 Supply Risks Grow",
+   "company": "골드만삭스",
+   "press": "SuaraGarut.ID",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5VSlVxTFphZ2hjenl6QTJ2QUM3VS14dDhGRkN0S2dtdm5fTzNOc2hOaGcxRUVzSUJiX29DQndMRUdsQktsckxfa0ZlU2ZCaG12N3pNVWhyeDBEZHB2ZndEeVRxNWpGS29P?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "U.S. Bancorp stock: Goldman Sachs conference set for December 9",
+   "company": "골드만삭스",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYWN1YXJYMlR5SjRScjBmWXNob3Z2UWo3Sk12WmpudXVUMHBPaVk5Wm9FYkVoZkdpaUw0SEJKTzFlQ294SllDTk5MU016czdLZXlUZW55VzVkNVN1a000Tk84bmFFYjJQYV81dGRDOElkSDZiQ0pFajRQY0Y2S1F0b0pSX3NNd1VLeUlXUlVVZzctVTJVamk0eTRpRS1DakthQVgxaGQ0Ym1JTTZmZmdhVWhLSTk4VXRyQlotMlhuZ1Azdw?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Micron Samples AI-PC Memory Modules While Goldman Trims Target in Buy Upgrade",
+   "company": "골드만삭스",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPeDdPNmpRRGY0dG1ZTEVJNkN2Y3R6aE92bUl3SUloWExEYnFCYldtSzRGcmZVWWwwS3p0eVdSTUtJaklpR2NwRjdBZWdJZEJXblJtOWtVbXh0OTZWdmNfTHNyU2lGYlVTMndvOTF6ck15U2FwNXZlVTBTWmIzNGJCV1h1WkhRUDlFLVh6MVJzVEVWOFA2Vk13QXBwbm40bHZ2WDF4eElIYVowdmN0VWRISFNuZVhSbU5XX01neHlyalB5dmF5R1pWdHlKeGU5ZFRYaTM2Q3BZaHRSSzh1Qld3dFB3cw?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Nvidia Shares Fall 7.6% as AI Competition and Risks Grow",
+   "company": "골드만삭스",
+   "press": "Peradaban.id",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBWTllnVzFTakdTLTl0ZGVXVk9MbnpGckl1UmhmdmhzLWswTzAzRHA2cGdEVU9WNVBoTl8ycGwxeFhDb0h2eElmQVliRFFkZnFOWlJzNFhuSERfaDRET1dWbGJVZVoxeFVRbGc?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Micron's 2031 Contract Cover Can't Shield It From a Fresh AI Spending Scare",
+   "company": "골드만삭스",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOa29WeTU5V2FqQWZwM24tdERBenM2dVd1cDZLYk5kRjJZTlNhb3hOZExnRFVZX2c2Z1V1MjF3UnF1cEFYcmtoMWZ0cDJOREM1dy10ajM4bXFFSzN1clFRakZOSll5WEVwRnNIZ1h2RXNRRzRUb0NWSi1FZi1OWlBYc2NwemhYbHo4MkdRU3JoSlVlYWlOMlBPb0p1VXZhSmUzbUF4a0J0ZkwtLUFQTVRIM0YtcV9oOTBjM244SjRBZXdnOUcxWmZZdHJYOWtRQ2MwX0cwZ1k0cWxOeXZhRkdQZg?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Data Centre Stock held by Goldman Sachs with ₹10,100 Crore Order Book and ₹4,000 Crore FY27 Revenue Guidance",
+   "company": "골드만삭스",
+   "press": "Trade Brains",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNT2hobHJSTENFd2hIdy1BZEYxNzN3YVJtcE9fZDlMUDFHTGJYVDF3VmpRSTlXemk3Z293X2xsM0EtdDgxRndKOEJVRDRhTklIYWFLVHJyaDhydGRhU1Z6ZU13Zjl1QmhlWUM0UzdMLTdIZlZpN1hCdkVsQTNsZEJNQVVIN05ROUJCTlVmcUxQOXBXOFBkOTM5ZEcxQ0pkM1RCd2wwVEMxS2JueDZPQkd5SmNtQ01vdV9rbDIwWVNQVGl1dExBYktkZFpVNHNndjhSXzl4T0JTSmpiMUFTb1VnSnlIb0ZJdw?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Micron Looks Past a Friday Chip Selloff Toward December Print and Restarted Buybacks",
+   "company": "골드만삭스",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPaUlvWjJKd1h3SlQyMENORDUtSkxOeGQ1OEN1Z1FxT2RFZ1FYbTI0cFRBT0NPYnRFbUdHVkZ3cEhDcDZuVXZiNjZkQXZqZFV6X0FRcHZTMEQydHJJdWhDVU1GZFpld2Q3WDllYmYxVGpjZ0Y0cThtSUpjOGhETjQ2M2JVQ0JHOEUxUnU4RU1kQjl5UEI2dHdUTmZqbk5ERDdXdUlOOHhvNUtrbTN2UHg4V0o5UW1qSVN1WnpfZXZrZ1hPTEhweGdubDVfMjA5ZGRSdGVBLXBWb1gzV1B0MGo4dHRrQ2d0OVRDZUxNVA?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Nvidia Stock Rating: Huang Returns as CEO on Nov. 23",
+   "company": "골드만삭스",
+   "press": "El-Balad.com",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBFb2o4MW9Cb0NQUWdzdzhsbGJDcTZSZ3VyN2dpRVZuSFluc3ZnWGpQUTUxYndFOU1XLW5YNDJINC1pX0FUOHpDeQ?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley Just Added This Stock to Its Fresh Money Buy List",
+   "company": "모건스탠리",
+   "press": "The Motley Fool on MSN",
+   "url": "https://www.msn.com/en-us/money/top-stocks/morgan-stanley-just-added-this-stock-to-its-fresh-money-buy-list/ar-AA2iSFCf",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Michael Wilson Added Broadcom to Morgan Stanley’s Buy List Monday. Today It’s Down 5% as OpenAI’s Revenue Report Hits AI Chips",
+   "company": "모건스탠리",
+   "press": "24/7 Wall St.",
+   "url": "https://247wallst.com/investing/2026/12/04/michael-wilson-added-broadcom-to-morgan-stanleys-buy-list-monday-today-its-down-5-as-openais-revenue-report-hits-ai-chips/",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Top Morgan Stanley Strategist Says: Buy U.S. Stocks Now. Should You Be Bullish?",
+   "company": "모건스탠리",
+   "press": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbWtBVTJaNVVndEhlVnNYOGFLZnZYdE1fTjduQmhLa2NXZUlZMk5DblVsRWxBVnROMjR6U0hPVUNLdTlsSVhLTEotWG5NMDFBY2J1a3I3VzNCdGFLRnpvMHhBdUZtZThST3R1VllHRWdCUk1uRGFkUjJvNms5SmZuSXhaaW5LNVNNUnJoY2psY0ZPSDB2Tkt4OVFpMDZhc00tSXZ5bTZteVlvQQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley Hands Bitcoin Trust Custody to BNY and Coinbase",
+   "company": "모건스탠리",
+   "press": "CoinMarketCap",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQWRia24wR3YyeWVlMmtSWTNiczRSQTVYcUl6UGJUMHJsRi1VVkRGc1VmWEFhNC1aa2dJLXctQ0JCZGNaYUdpTEp5aXdZbXRtWFBZNXdFbS1nSnlCWVBkVHA3NVN6TXdjNDFYNFAwdFV6X0VZYUpWd1lRbVF4bk5MNmdqM2owTmhwc2tBVXM0RVRTNUNTM1dLbnBmX0JDYWdfb0U4b1k3TQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Post citing Morgan Stanley: CXMT starts HBM3E mass production at roughly 40% yields",
+   "company": "모건스탠리",
+   "press": "Digg",
+   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1VckVrSm0ydVhGdTBZaHhkOUVRUXhqc1Jrc0Y1bGFLMzhNY0tMcG9DTDhGNUgzWldhbXV2clRmdC1Vdw?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Why One Wall Street Analyst Sees 60% Upside in Broadcom",
+   "company": "모건스탠리",
+   "press": "The Globe and Mail",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQM1p6enBmTVVfa011OUxTbW1VRm4tNUlIc09BM0JXQk1KeU53dnNmMXcyWkNVR2lLWVZ6ODlpQkJtZFY3WFd6eXFJaXdtb2hXT3ZZRUp3RUhRTHFIaWhPZXE1dTI4TnhMUnJGWjdwZW52R0xJNXlObTlVdGtqWS1HRzZQWXFiZktwMVpqY1pJNTFuUUFNRG1IRC1WdkdFWDFDSGpGRVkySjV2ck9UNmpmZjUyckZSUm1NdC1sYTF1OTBRaFV3bjJsX0lhNmNrNTMyb3V4Y2dR?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley names Broadcom its top semicondu...",
+   "company": "모건스탠리",
+   "press": "Pluang",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbjUwbkk3QnE4bHlvMnRJZ1JGTUx1Sy1BYzNvY0lxS09zN05PeHhGTktiaXE5WnNnOGI5cFg5aGMtOFlMUURxN1ZKNEUxZzdad0NxQWFnTUNiVEVxNXpIU0tDVnJNSUxvQW8tUndwZGJxUFk5Ty1Wakh5VTVsMWVGWjhQY2Z1UzdEUVFNLVF2bEd4QQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley's Korea IB 'Co-Head Era' Kicks Into Gear... Kim Seok-bong Leads Push for Conglomerate Mega-Deals [fn Market Watch]",
+   "company": "모건스탠리",
+   "press": "파이낸셜뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1aQ3NHRWRoNnlxLUg2dEwyMjlrQTIyYUE5RU5Gb3F5ZzJqbm02eF9KTkRuczBtQzludzJOLU9YYlRldlk5NDZLVHhLZlJvMk9RVHM2SFV3R1A?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "SpaceX Stock Price Forecast: AI Business to Become Core of Revenue Growth, Stock Expected to Rise to $172",
+   "company": "모건스탠리",
+   "press": "TradingKey",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObElQSDhtaHVBSDhCYVpPaGtrREFJeWZKZFpOZUVfaHJUeDFTbUtVSE44N1BaWjFZN1FHX05kSy1CZERvQUt0ZlRYa2pPU3NXSDdsRkdzbGFVRWxUc2M2TmxPRUI0QnQwNDVJQUtsVjV6NE5MSWljT3Uwc2RYOVB4a2JxZzBhSklMTkg5Z1RIbDluMmNxdUd5RmxVNGMxLWtRaDBtYnBWWTROSE50SjVoQllKYms?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Rogo's Gabe Stengel: why the frontier labs won't own Wall Street",
+   "company": "모건스탠리",
+   "press": "Dealroom",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNLTJGUUU0OUFtWUo5ZlFkTThKbXZ3UjFtc1dpNGdpU1ZhTnBqNFA4S2RqSXRYVjliZE9DWU1IeDdHMUhUVWU5cmg3TWM4M1I3bzZNaG1mS05PWGxEWFg3TFJ1QkxaOGlaaXNLWklxeXpHdFFJc2R1TGxneGxmWVdpby15d3k1aU9GN0hxclkwU3JEOWIxaFBsU1hfOEx4QQ?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley Lowers Oil Price Forecasts After US-Iran Peace Deal",
+   "company": "모건스탠리",
+   "press": "EnergyNow.com",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSVctRUFVM1l4Z3VNRnhLZVN0dV9KMENjZW1wWWo4eXJycklOLTdJSkJNSm9qbTB4WDB5OUFsaktnUDc0V2JheDl0eUZoZk43bVpCMjhSTEFJeXNpeWhlc1FhZnhvOXN3Q3B4R0ppbkM3ZmJreFpEbUd3Y3A3WmxTY2Jla1RzSXUwekdNV1l4bnlZOEw3bG85TUt2S08wRm9FNkNlajRR?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley Mortgage Rates Forecast for 2027",
+   "company": "모건스탠리",
+   "press": "Norada Real Estate Investments",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNckxIbnBrZU16QzVndk1XaXJ3dHl4d0lKVE5FcVkwSU9RVVB2bHNHdGhJOWs1UkFTYmtZWnR5ekVzczVQSnkxbGJGeDVvUFpaSHZ4QlFWV0drZ2VGSGU3eU8wY21IcVF6LW50ZUpjYllodTFjdEItZ0swZXRuY2J3aEZ5VXZZV0E2T2c?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Personalis (PSNL) Stock Looks Rich Against Its Current Sales Base",
+   "company": "모건스탠리",
+   "press": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeUdQb1NKTFVlUmdvc052X1dGbGxmQXI1TVdWaU1DNVllUE5XZ1hTZGlLZEs2elFsQ3dpRDVKSE50Q09hV0tobUpQZWFCaFN6ZUF6VTNMeHl5cGlZdmo4T25WT2RZOG96WUhjZm42NDZhcVR5b3NMVXdYOFVhSDVtajQ3Z08tSXJOc21sUkJpTFNQUTdkV3lZdURKWllmQQ?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Global banks split on Korea's 2027 growth outlook as doubts linger over spillover from chip boom",
+   "company": "모건스탠리",
+   "press": "The Korea Times",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQUVUteHd5VXJWUFE4WV8yX0U0aHBqcG9lX0lITG14Y242aFA4TThUT3ZGanRiTTdvOW5NVzdSUW8yalFDcDZpMEFTZGlaeVpMcFpjcTRfYXlzVVBnSWJNVUpCZmxfNVZKX3RsV2JrdjhvbDIyay1tTEhVUzBicEoyN244MkZvZ2JfcFowR1ZMdER6Znp2NmE4YWNvcXg0OHVZdnUtUm02ZWJMWFZZaVFDeFI3eTZ3b1lUamxnU3V0WHhQeGdlVEl5TDduakptYTJNdTlKNlI1WEfSAd4BQVVfeXFMTVByenZPNkZ0NUh6eFhJNXozclVQUEJ4TFRXdzhuSE9VbzVKbW1YMlIwYmNscnN2OXRQaHZXYTNPb19JdjN2RE4xV2JiX1JqQzdpdWdfMVdIeDVOTXk3bE1IZHFHekZSVjVKcmU2MmJFSEFsU0lyTW9XRWpvMlVmb2s3WTZaeTlqT2hWRHNLWTZOQl94T3JFTGMzbVgtZzZIV0NkSTAyME5KUzZrbVJkVE5XSkN5ZnhzNDJYd3Z2WVNiUHVKMWo3Mk1qanh4d1l2UVI1OS1reVltNkVYcUtR?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley Sees 60% Upside Potential for Broadcom Stock",
+   "company": "모건스탠리",
+   "press": "Intellectia AI",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQVJRc0RsWG5LTWhCWk9YVXRLdjNtYXdXS2c0TEN4RDZpa25Qd1drdzBPQS02d1ZCUG5uMlFDeThWNm5GOGt3ZmlpbFBCVHhWTzZweFpfY09OMlRMRk9xY1Y4Q2hMMjh2c3hNd3lHcTJrT3V3Nmc3SXhMSE8zX0xDR1ZNZWY3N0p2U2VQeXhyVlNkYUl6MEgw?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Why Did Google Stock Jump 7%? Alphabet's SpaceX Computing Deal and the Return of the AI Trade",
+   "company": "모건스탠리",
+   "press": "BBN Times",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPb0pNSnptOXFEX1ZqMS1WMW1MR3hhd1Y0dl9YZl80YmhIMzBhYXN4QWp2S2FYeDZSTGttRHh1bk1GNHJXS1JQTV9DMW9jMkV3Y3dZOHNVd2FmeC1sMDFhUGFwTnN0OUZPeG81YXM3LTNLZW1MOUxuajlSa19Pal82VlJ6bw?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Wayfair stock targets growth through technology and stores",
+   "company": "모건스탠리",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPd0NJQVdyUENqZGhVY3dvcUdTSHN2LUM3ZU53LTdjb3ZXa0dzdVRRVFo3T0sxdEtXMmxPdmVUVGtXQ05zd0JHd3NEZ3E0YlFTMnRqSDEyOTduWjFNc0VRLV9lX3J3NGRKU0Z3ZHRrQ2V1VXZ1QzRpNVpsXzkzWVJOY01od2hUZlVDYWNObGxLdFlUblNkUmdhRXNJT2w4NlNYanQ3M1RJenV0R1E2eVFCbjA3OVdLX1FubTBaTEZR?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Kingspan stock named Morgan Stanley top pick with EUR120 target",
+   "company": "모건스탠리",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPQXlRRjZFZ09yanRUMm11YW5lUk01c1A3SGdMMGR5QlRpYS1ZYWdxTE9HRFp5TEQtU3JWV053YUlBVGFwckdDaXhSMV91Qm9sRW5DYklxVXQ0cTVWZTZLcm95dGhtcXp5M1RYQnhqclM2bVcxVFA3MDJjcTlMYWdSLTl2VEppNzhCdGpvUFlvX3YyUUt3NlRUQmNlSU9wcFdBWHlwaDBJbVBjaEIxZ3dBb1ZYQ090S19RSUVTUDQyTHJPX1dn?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "CATL's Deal Streak Meets Wall Street Caution as Morgan Stanley Trims Targets",
+   "company": "모건스탠리",
+   "press": "AD HOC NEWS",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNZmJKdEVOYTZKWE9xTm8tbWN0MEgydlJnZ014bEVBNGUwOWQyN05tdGFWS3J4Nm5vVlpURkJ2S0lkTldNWlVSc2stbEpqTnlLVmFwRl9MZGlnMktOOVlFX1J2WWc3TFB0VVNnWU9uV2drMEdPMnN4T3dyZlFxV1duMTJBZEpJMDdkS3FfN0FkTDlVekYxYnRta0tPQUFJeW5CNG1HR1RZa0x6SDVhZTQ2OFJOZ24tcnB3MVoxREVlNTEtX3lranNyMzVqdHhpdWtmeU9LeVNqXzdtTHowX3hLbVVR?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Upgrades Micron to Buy While Warning of 2028 Supply Risks",
+   "company": "모건스탠리",
+   "press": "gadget.qoo10.co.id",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNEg3Y3ZBRDkyam5pUmRLRXpTbFpuRHJpOGtSUmRLenByam0yVmF5V1RERWNtQXN1YlJUN3RuQ1hYNHFGeDhlVGg4Q25CUC0tZmFWWlpVSlBuQnhwTTdvR05IT1BQZnM5X3ZqcTVmZU1CYjBpOG1QWnhEYllVWE52eGwyZ2VweEJrLW8yMzlGR2o?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Upgrades Micron as 2028 Supply Risks Persist",
+   "company": "모건스탠리",
+   "press": "Limapagi",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE91ZkRfazM5c1dKSXA4aHVjc3JoQmlxQ1Fxc3hXU1FIekRwSmhCU0VPb28zQ05EMl9rWG5MZmFPZzJWRWhrMkRteHBOTmpyMTgwWmh4MFdzaERNRXVwQkwtTnhtQTBYbjQ5RkJVQmNR?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Reliance Industries Seen Delivering 18% Earnings CAGR Through FY29: Report",
+   "company": "모건스탠리",
+   "press": "BW Businessworld",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPd1g1cnNaSmtDbWJibC1RLVppUzlEUW5zaFYwLVNsUFRRWXBtRnhfa0t5QVdGNnpXdnhWblM4NDNkWlFBWmtMY202eWh1RGd5eUdXYmFKTDlOdmNrWkZrbFhfSUgtbFQyN2Z1V0U5bWF0RTl1S05oT0NkOV9ZTGVtMEpIXzFVTXZPbm5MaUNSUkhIZGp0Mml4d2ZSb2lYMW04ZlBJVzJpdEw4SzhSMm00R0xhTVQ4ZHM?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Bank of America delivers a clear 2027 message on Amazon stock",
+   "company": "BoA",
+   "press": "AOL.com",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRjhzZGVJMjVUbE04enAzMXY3THRqbl94M0hqcWFYRTdwYTlnZDlsQWNuaXlremFOVDlRdktPOUpaUlIzV3pZMlk1WjUtTWMtcW0zSWZqV3hSeHBETEcyMU1mdlRvVU1hVXBXS1Q0bnVOWHJCRlFGeUYyeVZHN2pRMnVR?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs Backs Nvidia's Business but Warns Its Stock May Lag AI Peers",
+   "company": "BoA",
+   "press": "BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5pejVHXzRDT2ZnRzBWMWhvY0kzY2xmT0h4WUQzbFJYY2lZamU3M3NRaHRmd0RXWTdrUkloUWVMZVpGaDlBSGFsN1RHRmRteFV0UTV6NEZGOWZyNFZLSll2OGk3ckxtRjRPYVFpT3hBMHNMX3IwbXc?oc=5",
+   "reason": "차단 출처(주가·시황 사이트)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Morgan Stanley Cut Its Citigroup Target to $154 From $164. Can the Stock Still Climb 32%?",
+   "company": "씨티그룹",
+   "press": "TIKR.com",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZzZNWVJObnRBOF96bFBVdDAyeU5SRUlwUkxEekJPRHMySUpmdkVkSGZMaFdORHJIZDhsZ3JFSW9SN1dhTHZ1cTVKS01wV21HOFFqMXlQNzRjMW1VVU5yN2FQdDRIbEhiTzh3Wnh2T3ctT2hEUGl4aG1LTHhHcVdkS3pQam5MT0VjQ21BZVNIbWc4UGVDNy1DUE5aR3dXNTF6MXZReWRMMF8yZVFGRzRF?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Thor Industries Q4 earnings due Sept 22; EPS expected at 94 cents",
+   "company": "씨티그룹",
+   "press": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMEh3WVkxZm5abmVfR0dkUGE1UDBkNmRKNENTUHhNZzQtZ01RQTU3dDFLUE83azMtUF9KaXJRQWRXUTVZRUZGQlg1dkRvdzh5bW9vVjNFQnlmZmFXeXlDYlZSOWtWbFFTMGtYZTJMamdBeWpMX1NXbUNSbE1jMVB4MzRzWUdYenhpcmFzeHJ6bVIyd2t6dFJyRkVOSzJxYjN2Z0pCWk0yYi03XzI1cDNjb1NXdDJTdVhhT3ZlbWx6VHp4N28?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Brokerage consensus stock picks: 6 stocks with 7% to 35% upside",
+   "company": "HSBC",
+   "press": "www.financialexpress.com",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA5a3UyWU5Cb2NzMEJWRW5zN2hWVDVpS0ZwYk5wN0xVM29DVWlfVjRzanJqNHV2bFY2SVhjLUdHZFNaSGU5TXJYRVRUb294c25CRjNxZXpwY3U2MXFqT09jbjRpeF8zZzVaOVVRRHpNYXdVaGZkdV9tZ2ln?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered suffers widespread digital banking outage",
+   "company": "스탠다드차타드",
+   "press": "Free Malaysia Today",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxObmJNdHZrSnBUbXFuUXJTQ1VlS0I2eUVpWTFRdkt4THBVWEdrOXpDTXBKNXVWTHVuNU54aDJXNzlYUHRYV0syVGo4Sm84TkRxNDNyYTR1c05KZUc0UWR3R3BzWDNIblRYMnJYWThjTnFQUjdIWWV2QTBydDFVWnRJVXlfQmVYVkg1amFHZVNLWEJkUjh1MnNuQk1yQjJTSnNtN0EzZzJhUUFoVFA3TW9LRXN5cUZra0h0Mnp1UzdPc1A?oc=5",
+   "reason": "관련 주제어 없음",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered suspends digital banking services for cybersecurity upgrade",
+   "company": "스탠다드차타드",
+   "press": "The News International",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQTjQwTFZrWTU3d3BVN0tFSTUta2FtbWJ1dllJVWphZ2dlYUtVWVlMblU4c0tpLUZCeTQ1VFZGZTB6cU1ReGQ3Tk12LVQ5Z05nYlFkRmdVMTVOMkpXN3JPMWdZeFF0WlBaLU5GMkh2VktGeHNuME1GNXhrT0wtR0JqbmJMTGpxM0lZR0VOLXF0NTRvWXBaZC1jVFRmbmwwVElvU1JnRi1mZXAwbGZJZmtqb3ByLVlpcDZn0gG4AUFVX3lxTFBONDBMVmtZNTd3cFU3S0VJNS1rYW1tYnV2WUlVamFnZ2VhS1VZWUxuVThzS2ktRkJ5NDVUVkZlMHpxTVF4ZDdOTXYtVDlnTmdiUWRGZ1UxNU4ySlc3ck8xZ1l4UXRaUFotTkYySHZWS0Z4c24wTUY1eGtPTC1HQmpuYkxManEzSVlHRU4tcXQ1NG9ZcFpkLWNUVGZubDBUSW9TUmdGLWZlcDBsZklma2pvcHItWWlwNmc?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Meta launches Muse in UK as banks push AI fraud liability",
+   "company": "웰스파고",
+   "press": "AI Weekly",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNG9ESmpPVnE3V05mcDRHc2NYbkdYS0pZZVY4Ung0cW90dndrMzM4RGRtajRGakI2cGVPSkdOaTFJLVlQOUdpNjZvTDFHMDNiVGliTk9FSl9LMUVmdmJnamtTSTZ4WXNWdUJfbjgtMVlETThMam9INlFtNmJYd2lQZ0JYdElBWGtMR2RwdQ?oc=5",
+   "reason": "이미 반영된 기사와 같은 사건(제목)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Robert Kiyosaki Sells All Crypto Holdings Over AI Hacking Fears",
+   "company": "웰스파고",
+   "press": "Hokanews",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9KZFhkRTZHUjZtMGJ4QzRJQjVyY19IZVlLVFFwU042WGMyR182dzZZTDhWbV90c1dEZ0RlSV95U1psR0hKZWlpMVZJU29tYlNwM01vdGZ6NTVQd2JKeklqcUE4M2ZpU2lsSERLMjRqQUxuSGJPR2FDRXN3?oc=5",
+   "reason": "시황·종목 분석성 제목",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "OCBC blocks AI agents like Muse from transacting on users' behalf; other banks discourage use",
+   "company": "모건스탠리",
+   "press": "The Business Times",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQdHdtdGtNWjdKMHlKSktXYzlIcVZJZ1ZwMzFjUGMxaDZtdEx3SFpDUk92aEJPWElXSUFCVVVQRE9KdFB5QUJzRjFpOW43Q2dDQWNFOVR6WDJlcy1vVkNUOFY1SXhOUVFZVDZPTjItNlFkQjh0WG11dUlNcC14cmxYMUp6T0s4TTNEREYxdllJQWZhMk9CWHJobm5nTVFVOE1DeDJoQ2RZQUxMNEh3NzVMZUpWTzNmM2RQNU9iRWt0a1l1ME56LWRDV1VQLVVuTUMxSGt4LS14c2ZjRmZBT0E?oc=5",
+   "reason": "비슷한 제목(대표: OCBC blocks AI agents like Muse from tra)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "In AI tug of war, US bond investors gain ground",
+   "company": "씨티그룹",
+   "press": "The Edge Singapore",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOGFFajljR19UMzViN2MzSjNYbWRJNWluZkpjcWlyVi05MHVxTE1TVFlZYUpWRjRuZ041UVVkWWwwLUYweWhCU0dLSkFzQlI3XzFnVDM5VmdHbGxQNDhmZVhOUnNDanFRVV90eklmcnc4NDE5TngzNlo1S1RtaUg3ZmhWRnBrakRRSFhB?oc=5",
+   "reason": "비슷한 제목(대표: In AI tug of war, US bond investors gain)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered Pulls Internet and Mobile Banking Across Asia and Africa Amid AI Cyber Threat Fears",
+   "company": "스탠다드차타드",
+   "press": "Times Now",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPVzBGMkpyTEFDTl9xZTc1dk1NekRQSkxkdmk1YUNVdWNNT0UtTldpZUY2T0tMSnRtM3VUbDcwSVhCYXJtZXZqRElsbDZJQmxtX09DYTZ5MkdGOXJZZDZab0ZSSzNHemRON3RDQTVuMXRhR2VfNjQxY2hSQ1c3WTN0TEtmSXJUcGtUMXYzNnJuRW9XV0xZdUxDRzRZZEFXMnQ0eHRCQmpYZ3pvRXludEY0Tm9wWGdEVTRkWVprZm9FemYzLUZDc1M3N2xfMEhQNHFyOWhSX1VmY0Y2Nm9LNEJaVEdIYjF4RUxVcTFN0gHwAUFVX3lxTE5LYzhrYlJyTXViQncxekY5ZTZSQnFCSWVadFdvdks5YmJmTHlLMWFXdEp0N0lKQUtfTlpwZWFxOGd1cEJPYkcxT2x5Y2t5UU9ySFNfNXY5M3JzaDlXblZQYUJvOVZWWDM5dDJQXzhVX2NTYWF0cHBlcExmb0tEalA3YTNVZWptTDhPY0FSb3lwbjNya1VFMjJiNUJMbGpJd0JIRldRMGoyc1hoY04ydG1KRU1lZVN4VEtvbTAtNDFMV2FCWEg2U3BzMk9FYUJhQ3hWYWdoZmpwWVh6R0xiTEZzekRpRHV6RjRGTXlDVVdRTA?oc=5",
+   "reason": "비슷한 제목(대표: Standard Chartered pulls internet and mo)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "If AI were truly \"boxed\", how exactly would it destroy all of humanity?",
+   "company": "BoA",
+   "press": "深潮TechFlow",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVi1tSFpaTFJrMjhJeGhialRSN3V3bklSSllqYXo0MUNWZVBOS20wc3FIT2FlNC1KZUF1RnJ6TFhBeEt1alFlWVh6bEZ1amZpb29OYWNsUy1pdkRnM05EUzE4Xzd6dkYtbld0NlgwSzNqZGE4MmVnbjVJZ1VnYl9GV296WQ?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI firms reveal what prompted NSA warning about cybersecurity upgrades",
+   "company": "BoA",
+   "press": "WSMV",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPR1J5dERsVkt6aVBXMUQ0UDRQckVoakp2VE55cVdNUTlCUUJqelpnTmkyTWZKRlNnOFBGckJzZUdWaEU0UVpSbUk0T0plYWU3WFoxdGlkZ1JwTnBRaXlZMzQ1SS0xQkN1SEx6T3gzd2NFZFYwMnQyWFV5RDlDQWpGVGx5ZENYS1JiT0t3aW1qc2tiLWIxUFFGNDRLQzFCcDBRdnI5b1Z30gG6AUFVX3lxTE95NWh5Uk50N2VrY1BzaXVzQVViTWtXbWM1aDVzRkE2a0FEMVB2dlZVbHozR3g5cDlGcVhYNWdpY0dxN1MzcFhia0prZmVHamNJWi1LYXZvcUllQXNaVTQyaFJwLWxzd1YzdTIyVlFlLXBoYTR1Sm91ZnFmZm9yU1NsRjZDVEdKX2RtWVB3bDJKZUxNdllPbGc4OHZmb2ZrRzJZdENUSlZwMW1teFY0SlpKd0wxdVpXTGFIZw?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Revisiting the Film Her: Why Do We Still Fall in Love With AI When We Know It Isn't Human?",
+   "company": "BoA",
+   "press": "深潮TechFlow",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVXNlZnZub1RYQ29iVVFabHRwV1FCVWoyek9MSVVRam02VDJsRmlfaDI2anpLWTdrUDJDWkJwMzRnRW9QSktueUdPLXo5QzB2VEkwVW1ET3hxNjFQQnZralZFejA0SEVrQ3RvNHJGQ1oyajRTbnpyRGhkdGg1Vl9WQklXTnZMN282?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Italy urges firms to map encryption systems as AI, quantum threats grow",
+   "company": "BoA",
+   "press": "The Economic Times",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQdS1HV0xkRHVFTDk4Um9KdnlpM2ZxS1phUjNRNjR5MndyR1A0bVRib2dPS1NUanphbXQ1UGFtSE0yd3NDdERlcUVDcm8zUnI3LVRhSFJrZWszclRyM2JJeFFLTGVpQ0RXQ3NORlZya2YtdE1iOWJHallsejZ6eFV5R0Y4dnJxZ2xhbTI3Q3JCUERRRFA2UnQtRFBIVGpyV2xyT2FpaGp3a2hpYUoxS1Q1cEZGeFZIQUhTU2pjUGE3dFBrMVhYVnZQQXpSRVA3cjhzWkNuS25fdm80bVhmSDQydG9lX0JEZDlL0gHcAUFVX3lxTE9tRGdha3pobzlkQ0l0SlNkUjd3djRaU0N3cDhvcjlVUnQ1Tk1GbjJndE1Ic0dySzBuUENXZkdsT2YxMHRXTkJjeU0ybWxqV0NnQ0RKU0dwSXR3TmJQX1lvNTAtR19aMkZnSVkxT0h3WXV6UVM5QlRJNU0zT09BNU5zYTNuTEkzNURXZHFVeWYxQTRGR1BDZExFY3dlSkZsXzdnNmgzOFFCdndMOXhzZmVLdTVjSHZUbjJJbnJlTzNjYTNZZUJkMjRQX0JHeU9yUHBCV0R4aWxIT2t0Q28?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Nebius Group Outlines Funding Plan for $45 Billion AI Build-Out Amid Capacity Delays",
+   "company": "BoA",
+   "press": "NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPOWJjOVNJT21INGIwMG1OMjR4b3RlbGdUNENQZWV6bUpxd2tncTB2SHRtb3NKcW1IOUtWNmpoUmo1cW9zZUthTi1uUng3bUlKOHNQQTdpeU9qZEtOSlcxUU4xcy1NMVNRYnlpRTJENWk5bGZrWnFfRERjbUhWb3N6ZEl4U2NWazhBOTlTVlhwS3lKUnhKYzlqQ2NyUFRXWlFoMFdKZXJVZ3dWNEY5WVNXeFdRVWhVZXp5UjNPdHkwUzdpSmJRTWM2STdQclc0eGZXUDVPTXlXS19Ma0R2?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan Forecasts AI, Private Exits Drive 2027 Deals",
+   "company": "JP모건",
+   "press": "Wisevoter",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQSGVieE9DMFlTM2dRS0tZb09uX0RZYklqSVhRWnZJaUpmVkFfMUE3a0FlZVdaU0Y4STY4cnczc1NwTW01cURQdHZDdjZDRUJZRGcwSG5yQkE0bE1xTWVBbGlsMmVfLUc5bGt4ZV93d09vTFJvX1lmX3ZkZGFES2lURTRzNFhfbzA?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "OCBC Blocks Meta's AI Agent From Banking Platform, But Muse Still Reaches Its Login Page",
+   "company": "JP모건",
+   "press": "International Business Times, Singapore Edition",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcFJPMFZ0bEZIUmloU2tyNTIwS2pqa2hOV1FyVjhvdEhWTU5JcVQyajhPaTlqY3ZoNUxmWXlobko4aElfUXhQRGJuazdGRHpuY3d2WFNNY2lRLWs1R1NveC1MWkJ0bEZKV05hQTNTUnFEWnhuY3dZMEFyVXczOFpPTnVJRDhlLTRmVlJnQ0M2ZW1UV3ZjSVNORzNIU1VYdXdZMVVBU1NwNlhadw?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "We need to turn AI from a job eliminator into a job creator: Narayana Murthy",
+   "company": "JP모건",
+   "press": "IBTimes India",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQkEtWVd3MzZQYUt6RmlFMm93YWl4RC1nMFgwQnVHalNtLU9naVJRZFFiRExHTndjM1NfMXZGSFYyTkM5bWpONHNxVjVFSWZBZ21tTmExQzNnTzExamRfQ2tKRG9wTkVjaDFhNXM1M0x5a0JKZjdvX0VBMUF4TUh5eFdFc28zZFUzbGw4V0ZoWVVhUzBkOEhCZnV5YWc?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Oracle Q2FY26 Results: Cloud revenue up 68%, RPO hits $664 billion",
+   "company": "JP모건",
+   "press": "scanx.trade",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbmswT3YtQjdvbmVjUER1cVVGbVJCZ1Z6MlFyeVh0VjZsUWJ0bFZmdDNuZUhCSWZCZWU0RHc2MkhqQ1pYTzNRbU5kejBUTldHSUprT1NzeVhJZWpjOXMwQjZHVl8tOWlMR09FdVBUUnktQmNVZ0IxZ0VpX2w4U3NfZktQLThCVzljdkQxRGgxRkF3QnFZMXRjb3BUQU9vODhhXzNORUpub3VFd0tENDhITk11dVl0Q1Bock9j?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "'It is not cyber-related': Chase blamed a software bug for its Nov. 16 outage. Customers hit with fees still have to ask for their money back",
+   "company": "JP모건",
+   "press": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1nNTg1VldpWXQyYUVqMTFMcDJkVWNHTXhMZUltU01MLWlmZExSTmVWUXl1QjViLUxUOGZjN21QWmY4YzdBd1JMcW9ybDJTZmlOSThvNFlobDAtWERNa19paV9nS0RoeU8xR0VTamtKQ05LckF4MndV?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan’s Ethereum Expansion Challenges XRP’s Payment Role",
+   "company": "JP모건",
+   "press": "CoinTrust",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTDF6SW9NZGV2VmNRczNjSEdNdjJxTHFhU09vMjlUdzhLekZyZ0ZMS2IxeEg3WTB5U05VLVVrUHltOEVzZnBibFgzU18tSFNEV3FPeHhkSGI4REVqalVOWFZTZnluYUIzWkwyT1hUa1ZIQmxCbVJ5SzhhY0FSMzd1R3pJVEtlaEFOQWdSVlZxUmxncVlGanBpY0tFZ9IBoAFBVV95cUxOMXlFT1dwZXRrQ1RhcWZMS3BuNHk5bG5ibko5d0RvNUhvYVdUeWxwbXp2Tmg3MFVvbHRObXVWS0JxcnNOX1RpeC02TmRCZHpYRjl6c0tWanBBdEtEaGRwZ01PNUZKMDk5NHBvcDZ2UUM2SU90a2VEMFNTeXdlbnJEeVZJUkRwamNBUVZyZkpCRUVhMFNHeEUyS0FKSTNJSlZu?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "LinqAlpha R&D uses financial AI to streamline investment research",
+   "company": "골드만삭스",
+   "press": "Chosunbiz",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOejd0TWl5X1VETTlHejN6eWh4WENVYkI2OHUwd3NoRVpIcHBSTXZ0emxydU1GS2hxMUloa2MwOVVjUDl5V3pWMFR5YUlETVdrNzh4a1hocndNenBtY19XYWFIcXlldEVQSDh2VXVUQUtnWERiQVlzRWdiNm1qcWlBenh30gGWAUFVX3lxTE5lMnRTVzZlOWlvMlBqVFBuWEVVZ3FMLWQ4RzNSLWJrZ3ZYRjVTUWhLUm9oWXR4dVJpaTB3MjctX0x1aG1SUzBKSUZ1Z0pydi1TMTNmZ0pTNnd0WGdaX2FzV19vRXlWd0FJZVZUTnVjdFpwb29aMHVWcUtTdXZlX29VS0xfV3hKbV9Qc0E0ZEhkWXEzV1pTdw?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI in it together",
+   "company": "골드만삭스",
+   "press": "POLITICO.eu",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5MTU1LUGhfdVVHdlp3Yjd1b09EanI1eTJrVnpJUEN5MzdQRlUxMWlad1JQcHpGQ01zSjlMeDY0cWFMTjJfaklnbC1VVk5HNjNlcTd6bXBLRVBXamEtV3hpb09HTTBUelFueHdHX2FkX3Fzc3dRbHc?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Open-source AI, local innovation key to reducing technology dependence: Experts",
+   "company": "골드만삭스",
+   "press": "The Peninsula Qatar",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaXh6Qm8zQkJpYWE3NFlEQlRYdHNyZDdmX19yM3ppLU1FNEhwaVZJc19MYThiZkRkUWxZWEFFdVNXWkpseDNwSTJfaVdkeHhVQTRNWjZGcTlwMmdZRWNkdVA4dTBPcHJlTXBzQ25DN29rR1pSdGI5M2RMNVdBa2RjN1BFalNtZkdrakpMMXd0UnhrNS1Ba0txRmQ3NDg0ZFV5dmN6YVJEWnhjRGozdVNaNEc4QmhkS3JZY0RubUZJYVVralpo?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI Tied to More Than 200,000 Layoffs Since 2023, New Report Finds",
+   "company": "골드만삭스",
+   "press": "The New York Sun",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNUVvOUhDZ0tpa1JYTDVKSlptY29BdlJaOFJHQnphWUdwMDJWUGJzaXZaVU16d254a2lmdzVnNzg5cnBZbXlSbjliYm01am5tTlBfUHZqczdERXl5WFVyY1pWNUNNNVh3alFZTWk0RjhWeGpnS3VISktoeHgtUlYwYmJ3ZWthUlhSWUxGZlhuVF92UTZnRG43dA?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI Linked to 208,000 Corporate Layoffs, Goldman Says",
+   "company": "골드만삭스",
+   "press": "Wisevoter",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYVVoSm1zeVZyWDFCNVp2VGtzV196WFp2R2hrWk55TFVrcFR1cU50QkFQT0dLSEtQenVZa0RLMTZlSHhjdmR1U0l2a2RSYlFjX2ZQUzJGVWZJejU3WlJIT2tTRUNhTHVhblJQSFEwbEdHMm5XVkpBMmxJYlZYcHZSdG42OA?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Power equipment, data centres and semiconductor firms among India’s top AI beneficiaries: Top expert",
+   "company": "골드만삭스",
+   "press": "Social News XYZ",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNSTctTFo0VHRsVlNHanZJb0l2ckRPUDJZbTZOSi01TEVXcUMzOG5UM2RmWUlrNlhxN1luVkxENkxUVm9iY3NqMXhYeWdZTTh6UFlpNHFnY1dSdnM1Mjg0Z1pqM2lIMjU3VGJwd2pKWFZ3RzNGYXg5aUFabDFDb3p5b2R1RkdwNDg4MVVCODUyWlZFMmIzT1lIeFJmVDVJaDFndjRHekhsem9ydVFtcXdXa3J2ZTFYT3M5R2xrUHdyZXRsdEEtUGcwZ1N4XzlxRFZ2bkHSAdIBQVVfeXFMTUk3LUxaNFR0bFZTR2p2SW9JdnJET1AyWW02TkotNUxFV3FDMzhuVDNkZllJazZYcTdZblZMRDZMVFZvYmNzajF4WHlnWU04elBZaTRxZ2NXUnZzNTI4NGdaajNpSDI1N1RicHdqSlhWd0czRmF4OWlBWmwxQ296eW9kdUZHcDQ4ODFVQjg1MlpWRTJiM09ZSHhSZlQ1SWgxZ3Y0R3pIbHpvcnVRbXF3V2tydmUxWE9zOUdsa1B3cmV0bHRBLVBnMGdTeF85cURWdm5B?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Broadcom’s $115B AI promise faces its biggest test yet",
+   "company": "골드만삭스",
+   "press": "TheStreet",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZVpzSmt3WUJIZmxvVU1QdzBLeFIxY09mVEFad3gxdmlXVGtxNDNwUjdOQnBwVnE5QXRtbThmakJsQ3RMSi1jODZuc0hPcUg1RkIycFBMR0RMQ3BiUlU2M0NDWEd4QTZCY2wyVmhiZGQzaWxiblVXbVJvQkNUUURBMWlEWG5DVHc2VXhBNjlBclc3NG1a?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "The urgency of \"post-quantum cryptography\" is rising sharply; how significant are the opportunities for the cybersecurity industry?",
+   "company": "골드만삭스",
+   "press": "富途牛牛",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbEhrZTNjNFFMd2dNNlM5V0lWSi1tZDdIdTRlTjlDMnNWOFNaVnQ2U3B6Q1pjMm9qVWhJS2NWNGdkbTd3SzhjeW5wWDVacHFzYnJnTzVTSjFnaVVJNEJPQlJYa2JYZEdhZ3RkRmhjbC10d0RvVS1BQ2ljeDhLSDJzNENRbGpOc0Vtc0plUXlkSW9DNThaeDNwSHRBa0YxLS1haGJ1OUEtRlg?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered Restores ATM and Card Payments in Pakistan",
+   "company": "스탠다드차타드",
+   "press": "UrduPoint",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNWpJTm9XSzlKRFduQ2NqTmNMS253T0tNV0VZRkNlOEpxLS1DNzlMRGoxNnRQVkZzcHZILVRLY3VWS3dMa1dKSVdhenBzVXJRQzZxR0IzNUFXdzZIc2w3cUpxWjJqSWZ6MFhHY3VFeWIzV2Z5UDY3M0VLZTdQQnZlWXpid3pfX3JEeEFtYUxvRVV5dnpZZk9tRjMwOEZ4a2RtbGdxMDBWNnhPRXVMZm1FVWZRTzZKMHl5OXRKUlVHeFVjbnVJZXpQZnRodFg?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered Kenya Restores App, Website Banking Still Offline",
+   "company": "스탠다드차타드",
+   "press": "https://streamlinefeed.co.ke/",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOaDVsT25sMjctWmRqUG1vb2xtSFY5NTJmbXF6UTM1TlkwUUxDVWNpb3lvNUdqU0pUWjgyWkNvMDgyZEhTNVNoSWhvdnltZFdxMk1NQjFSV2xFMjdWdlF5bVRpQ2RXTHFOMTdGRXA1eUtCSTJyMFFJd3U2VWtINVFrb00wMmhFS19FUmMwYzlxSE40dnpoSHlVRVlHNlBPWDFaYVhv?oc=5",
+   "reason": "후보 상한(회사별 6건)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Meet the Agentic AI Tools that Want to Bank with You: A Two-Part Primer",
+   "company": "BoA",
+   "press": "The Financial Brand",
+   "url": "https://thefinancialbrand.com/news/artificial-intelligence-banking/meet-the-agentic-ai-tools-that-want-to-bank-with-you-a-two-part-primer-201046",
+   "reason": "대상 회사가 주제가 아님",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "End of boom & AI euphoria: Bank of America says money managers cut tech bets by the most since 2006. Is your 401(k) ready for what comes next?",
+   "company": "BoA",
+   "press": "Moneywise on MSN",
+   "url": "https://www.msn.com/en-us/news/other/end-of-boom-ai-euphoria-bank-of-america-says-money-managers-cut-tech-bets-by-the-most-since-2006-is-your-401k-ready-for-what-comes-next/ar-AA2iXkij",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI is making it easier to scam holiday shoppers. 5 things to look out for.",
+   "company": "BoA",
+   "press": "KWQC",
+   "url": "https://www.kwqc.com/2026/12/06/ai-is-making-it-easier-scam-holiday-shoppers-5-things-look-out/",
+   "reason": "대상 회사가 주제가 아님",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Ease and AI knowledge predict AI adoption intention in Pakistani Islamic banks",
+   "company": "BoA",
+   "press": "Bioengineer.org",
+   "url": "https://bioengineer.org/ease-and-ai-knowledge-predict-ai-adoption-intention-in-pakistani-islamic-banks/",
+   "reason": "대상 회사가 주제가 아님",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "a16z: Under the AI cryptographic crisis, which systems need priority upgrades, and how should ordinary people protect t…",
+   "company": "BoA",
+   "press": "深潮TechFlow",
+   "url": "https://www.techflowpost.com/en-US/article/35962/a16z-a16z-ai",
+   "reason": "대상 회사가 주제가 아님",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Jamie Dimon fumes about big tech’s AI attack risk to banks",
+   "company": "JP모건",
+   "press": "Australian Financial Review",
+   "url": "https://www.afr.com/world/europe/jamie-dimon-fumes-about-big-tech-s-ai-attack-risk-to-banks-20261207-p61kam",
+   "reason": "같은 사건(요약 유사): Why Wall Street Is Furious Over Big Tech",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Fortune 500 companies aren’t driving the AI boom, JPMorgan warns. Who’s actually buying is a red flag.",
+   "company": "JP모건",
+   "press": "MarketWatch on MSN",
+   "url": "https://www.msn.com/en-us/news/other/fortune-500-companies-aren-t-driving-the-ai-boom-jpmorgan-warns-who-s-actually-buying-is-a-red-flag/ar-AA2iQJWe",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorganChase Institute finds regular AI use tied to $47,000 revenue bump for small businesses",
+   "company": "JP모건",
+   "press": "Crypto Briefing",
+   "url": "https://cryptobriefing.com/jpmorgan-institute-ai-small-business-revenue/",
+   "reason": "대상 회사가 주제가 아님",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI: Feeding the Geese Again, Anthropic Joins the Nasdaq-100 Early too. AI-RTZ #1292",
+   "company": "JP모건",
+   "press": "AI: Reset to Zero",
+   "url": "https://michaelparekh.substack.com/p/ai-feeding-the-geese-again-anthropic",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "JPMorgan CEO Links Frontier AI Cyber Defense to Higher Costs",
+   "company": "JP모건",
+   "press": "www.tokenpost.com",
+   "url": "https://www.tokenpost.com/news/technology/69657",
+   "reason": "같은 사건(요약 유사): Why Wall Street Is Furious Over Big Tech",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Sachs AI layoffs versus data center jobs",
+   "company": "골드만삭스",
+   "press": "Startup Fortune",
+   "url": "https://startupfortune.com/tag/goldman-sachs-ai-layoffs-versus-data-center-jobs/",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 386자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "\"Everything hinges on AI trading\"! Goldman Sachs: Equities, bonds, exchange rates, and the Federal Reserve are all \"derivatives\"",
+   "company": "골드만삭스",
+   "press": "富途牛牛",
+   "url": "https://news.futunn.com/en/post/1006600777/everything-hinges-on-ai-trading-goldman-sachs-equities-bonds-exchange",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "From AI Euphoria to Investor Fatigue: The Great Rotation Is Underway",
+   "company": "골드만삭스",
+   "press": "The Dark Side Of The Boom",
+   "url": "https://thedarksideoftheboom.substack.com/p/from-ai-euphoria-to-investor-fatigue",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "It's All One Big AI Feedback Loop: The Fed, the Nasdaq and the Bond Market Are Trading the Same Story",
+   "company": "골드만삭스",
+   "press": "The Dark Side Of The Boom",
+   "url": "https://thedarksideoftheboom.substack.com/p/its-all-one-big-ai-feedback-loop",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Goldman Says These 6 AI Hardware Stocks Are Buys as the Data-center Buildout Has Room to Run",
+   "company": "골드만삭스",
+   "press": "Briefs Finance",
+   "url": "https://www.briefs.co/news/goldman-says-these-6-ai-hardware-stocks-are-buys-as-the-data/",
+   "reason": "같은 사건(본문 유사)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI data centre boom puts ultrafast lasers in the manufacturing spotlight",
+   "company": "골드만삭스",
+   "press": "Digital Journal",
+   "url": "https://www.digitaljournal.com/article/ai-data-centre-boom-puts-ultrafast-lasers-in-the-manufacturing-spotlight/",
+   "reason": "대상 회사가 주제가 아님",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Hong Kong finance chief says leaders should not see AI as tool to replace staff",
+   "company": "HSBC",
+   "press": "China Labour Bulletin",
+   "url": "https://clb.org.hk/en/artificial-intelligence/Hong-Kong-finance-chief-says-leaders-should-not-see-AI-as-to-311058",
+   "reason": "대상 회사가 주제가 아님",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Dubai Gears Up for Global AI Summit",
+   "company": "HSBC",
+   "press": "News of Bahrain",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORm44dElmUThqLTM1WFZvVlVNZE54eGc4SkJLT3pBMm9MMXFaR3JaVlhscGZ2Y21XZExQclgzbHRXLUN6RUlGam1ZNVJ4UUJIS1dBYzVtbENHcXg5alVBSjcyeVQ1RkIzVUs4bnZTX3N6ajBhR3pBcUdocG81Y0ttMDVn?oc=5",
+   "reason": "구글 링크 해독 제한(차단 방지)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Banks face rising AI cyber defence costs as Big Tech risks grow",
+   "company": "HSBC",
+   "press": "Traders Union",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcFFoa29xejRJNTdrNkRmbld3OVZmYlNjanR0TFFLaDBjWHJ0c3R2R25OTHU0b01wc3FjTkJDYVB6OG5Fem10SFBTVW9hMW4zVVUyTmVIS242MlVwUGc3bldSdHBwLTRfdm0wVkVwYlQ5Z3ludF9oZ3RWUHEzMUc1ckxuR2pyTW9ucjdaTDdR?oc=5",
+   "reason": "구글 링크 해독 제한(차단 방지)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered pulls internet and mobile banking across Asia and Africa amid AI cyber threat fears",
+   "company": "스탠다드차타드",
+   "press": "Times Now on MSN",
+   "url": "https://www.msn.com/en-in/news/other/standard-chartered-pulls-internet-and-mobile-banking-across-asia-and-africa-amid-ai-cyber-threat-fears/ar-AA2iZ1sk",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered revises Bitcoin price targets on AI threats",
+   "company": "스탠다드차타드",
+   "press": "TheStreet",
+   "url": "https://www.thestreet.com/crypto/markets/standard-chartered-revises-bitcoin-price-targets-on-ai-threats",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 0자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered Halves Long-Term Bitcoin Forecasts Over AI, Quantum Risks",
+   "company": "스탠다드차타드",
+   "press": "Decrypt",
+   "url": "https://decrypt.co/384551/standard-chartered-halves-long-term-bitcoin-forecasts-over-ai-quantum-risks",
+   "reason": "본문 접근 불가(유료벽·차단·짧음 338자)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Bitcoin prices plunge below $42,000 for first time in 3 yrs on AI-driven threats; Standard Chartered cuts forecast",
+   "company": "스탠다드차타드",
+   "press": "Livemint",
+   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxONnU4X1NNOHJpczJoVjNsZEdLUFRUVjdsV2tmblFYTUthcEt1eDhVSk1sbnlqMC1YTTZrT0FDZmo1WF8tSTB5QkFvaVFwNlVxVnRHNXFWaUMtNkFfTTVveGluTGMwenBIRUs2UUthdEdRV01XSUlJZWpOWmNnZ09ETHNBX2JHMUR6NTNIRHA4SW1rTGJHa0xJVF83YUVnUGljV1Z5bG9RR3FsV3ZGYThRWHdJajctSTgtc3gtYkJMOS1WVWRaNWNnWlBzSVRXYUhBODNqeTRkYmhVdGdiRFp0eEs0MzBqcFhSb0J2eVFfNjJfNVVuVXNYV3JNLTVRd9IBgwJBVV95cUxOaldCZEI4R1JhOGRWYUkzTzAtQ1NyXzJENnNwMkl5YkxOdmZ1SG0wQmhOOXJrMkFUVUpKY25oTllGRW9XRWUxdl9NWjNJcVg3ZVkxRGJZSmZaWm9UVTUxRWVPd0o2LTVGeVhrcnhaZ3FQRzd0QW1GQjk5c2dOVGhsVGFWYXhZX3VGTW5TYWZFckdway1HZm85SlNycXVGVEdvSEFTdHp2MXJFQzRHMmU4bzdDODdVUHA0bExPU0RiTmRaWWlpWnFGNGFna002Z2hMOTFkWnV6RzdoSEpOLXNFbkpfbnlwdE1ZZHBSb2ktWTJQMUVqNEprVWExZ2I4TE5DUUNj?oc=5",
+   "reason": "구글 링크 해독 제한(차단 방지)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "AI Stocks Crash: What Should Investors Do Now?",
+   "company": "웰스파고",
+   "press": "Intellectia AI",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQV2g3MllOVHJHUGRoMXRPR1VNYXlBeVRfTV9tcmI5bExtd19Lb1NwclJ2UFBNa040VU5aVlhVMDVULXYtMmVaSWstRHc5SUFtbEVNQkVWTGtoODBUS0pGM3pPdHYzMjJENVJhVklEd3pSa0JRTGQzRTVlNHdJQ3haaHVMQ0Q?oc=5",
+   "reason": "구글 링크 해독 제한(차단 방지)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "CZ Says AI Will Both Attack and Defend Crypto as Machines Emerge as the Next Billion Users",
+   "company": "웰스파고",
+   "press": "Hokanews",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTG1pLXRiV2N4T1dYX3BQQVQtX1cxQXdWVXdjcC1NT2p1cTUzWDd4MF9LdmJvU1RVSERhM3kzVGVBaWd6S2JGYnJaSUROSGxUYkZyVEZBOHBzV3pCTDBJVDBWajR3a2xEczFTbFQ4Zi1xaFdMX0h3UWt2ZXFNNFk5Y1VB?oc=5",
+   "reason": "구글 링크 해독 제한(차단 방지)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
    "title": "Banks warn of new risks when making online payments.",
    "company": "HSBC",
    "press": "Vietnam.vn",
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNemIzTGl4MGhRRmFneThOR2tmWVF2ZHVBMUo4YjNaSTEtYVN5MzhZaV9vRTNldGlrOWRXU2xrLWJzWk1XQ2dRMVhUeXg5bEp3RWlELTFvbWsxZGNxWEt2MUwzbzhHNGI1Ql9IU0FFU2pwY0pOSi1MM1BMdUstYlR2dE5sLVo?oc=5",
    "reason": "구글 링크 해독 제한(차단 방지)",
-   "at": "2026-12-07T02:52:25+09:00"
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered suspends online banking for security upgrades after app outage",
+   "company": "스탠다드차타드",
+   "press": "China Labour Bulletin",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQenB2dFQxZXppZk95S2tyXzhqMlBxZHk5SVdiaExxLUEzREl0ekZHckdqQU01MllIZFVBSVN2VDN2NkxESW9NQk9WZlVfaTd3a1Boc0s5Q2RzSk5XRnBYRjFYTDFZRmhfeXRIeWZRakpRV1R5MkExQ1pYSkFPNm84aUUwZEJHTHJQd1l5bWo2R0xFb3lHRnFLN2R4RTNoeDdJ?oc=5",
+   "reason": "구글 링크 해독 제한(차단 방지)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Standard Chartered app and online banking down for a second day across Asia and Africa",
+   "company": "스탠다드차타드",
+   "press": "3News",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMng0TlJSdlFMSlZjUFhMYVBpOTE2Uk5zZnk1eXJrQnM0N0R4NGtaZnpacnhjck1VdnllR2ctUE9ibGV4S19NY3RrcWhGb01yREhjUnFhTmZNdTBQNlBPOXdKVmExVE1HQW5IcUU1a0JwUFpSaHZfT2FHVkxIN0VxaGNETkR5aUN6MmtoS3ZHZ0w0Zw?oc=5",
+   "reason": "구글 링크 해독 제한(차단 방지)",
+   "at": "2026-12-07T07:02:23+09:00"
+  },
+  {
+   "title": "Pompano Rent Diversion: Bookkeeper Charged in $240k Fraud",
+   "company": "웰스파고",
+   "press": "TAPinto",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNekhWa2RGYmNkdUh4QmtQcE00YlZ5OEx5S1VjRW15VlZsZmRGeXlXc2w3aWxuWlBfcnRfbmlIMDhvN2FNNnZmckI5OXF2dExWNGtNcV9LYjNLTm1pb1d2cS1XSXpxeFBjNnQtY2VqNG0xTjJldlRDMVVqS1NTWUdENl9VWTNxR0k0aEJjYkd3aGF3ZlZ5RGlBc0VZd05SbG9hRm5rd191SU5JbnN0cU1jZl9qTjB3V2ZKWDltVnVKOUM5RUJUYmw4b0dGRExlUQ?oc=5",
+   "reason": "구글 링크 해독 제한(차단 방지)",
+   "at": "2026-12-07T07:02:23+09:00"
   },
   {
    "title": "Standard Chartered Restores Kenya Mobile App as Online Banking Outage Persists",
@@ -1980,7 +2294,7 @@
    "press": "streamlinefeed.co.ke",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZHg3MV9xX21ZX0JWeDdIU3pzTUIyMXFRSXVFMjEwUTM2cmtZTW1UbzZxUk9faU9yNFQ0cVRrUWo0R2IyWnV6Q0NNOGtqVDNsT2FJQVdDSjFJWkZnUld5Z1FXREFwTnctMjhYSF94a1NibHozWngyOVJNWElJeGU3S0REc0FFcXlfRnpHU1pZR1dkTmI4UzFYWGMzSDJJWXNLeXl6VjFaTktHbm85aDlIOTZn?oc=5",
    "reason": "구글 링크 해독 제한(차단 방지)",
-   "at": "2026-12-07T02:52:25+09:00"
+   "at": "2026-12-07T07:02:23+09:00"
   },
   {
    "title": "Fees for accepting and receiving payments, seven services compared in 2026",
@@ -1988,7 +2302,7 @@
    "press": "Pasquale Pillitteri",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNanBoSEV0OGJnYUNqR2JnU0M1Slk0Tjl0ZmZPYjUtSkhmZU4wV19YYlY5N1J2Uk5wVGZadFQ3N2ZCZjZTRmktSzFHdlFoNy1BNEdGcVphSjJIZ3RfQnlZLWZJN0NpU2R1MFcwcWtPaGYza1MyVVc0cVBPNTF2QmhQU0FwempsM0ZfU1FfNzN3?oc=5",
    "reason": "구글 링크 해독 제한(차단 방지)",
-   "at": "2026-12-07T02:52:25+09:00"
+   "at": "2026-12-07T07:02:23+09:00"
   }
  ],
  "drop_keys": {
@@ -2394,12 +2708,12 @@
   "cf0fae1deb42": "차단 출처",
   "e86e9a1aaa59": "관련 주제어 없음",
   "ff412c91834e": "대상 회사가 주제가 아님",
-  "6b58a6ebd12f": "비슷한 제목",
+  "6b58a6ebd12f": "이미 반영된 기사와 같은 사건",
   "385d8f56b21f": "비슷한 제목",
   "01cc099b0b16": "후보 상한",
   "465e5e1b4dbd": "후보 상한",
-  "16fc7853ca65": "후보 상한",
-  "ffdf0a319885": "비슷한 제목",
+  "16fc7853ca65": "구글 링크 해독 제한",
+  "ffdf0a319885": "구글 링크 해독 제한",
   "45814a2dc33e": "후보 상한",
   "ddababd572d2": "비슷한 제목",
   "22c3d59f32b4": "비슷한 제목",
@@ -2427,12 +2741,12 @@
   "8d0e879bdca0": "후보 상한",
   "667d7d853ca7": "후보 상한",
   "baac498ae621": "후보 상한",
-  "78155a80aa7e": "후보 상한",
+  "78155a80aa7e": "구글 링크 해독 제한",
   "35e29e1064d2": "후보 상한",
   "92c2c2dd8df7": "후보 상한",
   "1fdc4c106d14": "후보 상한",
   "126a3c353911": "본문 접근 불가",
-  "3ed81e3a528e": "본문 접근 불가",
+  "3ed81e3a528e": "대상 회사가 주제가 아님",
   "008ce0c14956": "대상 회사가 주제가 아님",
   "85ef071b1ff3": "대상 회사가 주제가 아님",
   "b2b38047f77a": "본문 접근 불가",
@@ -2454,6 +2768,103 @@
   "d8fd3cb4064d": "구글 링크 해독 제한",
   "1a0b255cf2bf": "구글 링크 해독 제한",
   "e85677670cc8": "구글 링크 해독 제한",
-  "6164d6119c47": "구글 링크 해독 제한"
+  "6164d6119c47": "구글 링크 해독 제한",
+  "cdca3f8b52e0": "오래된 기사",
+  "826d77285aa2": "오래된 기사",
+  "d934a74d6b35": "오래된 기사",
+  "bae56ca34df2": "오래된 기사",
+  "4c6fa581edd4": "오래된 기사",
+  "b136814bd2f0": "오래된 기사",
+  "213b83e3ac54": "오래된 기사",
+  "3dd84cadd97a": "오래된 기사",
+  "d58538279595": "오래된 기사",
+  "5220e051b885": "오래된 기사",
+  "a1fc0e9faed6": "오래된 기사",
+  "f6e8203ae1dc": "오래된 기사",
+  "105656eec69f": "오래된 기사",
+  "ec268f442061": "오래된 기사",
+  "0bc5ea6f2cec": "오래된 기사",
+  "a8b65de97e98": "오래된 기사",
+  "5fb723c20167": "차단 출처",
+  "09ea20c39f5c": "차단 출처",
+  "7f87935d802b": "관련 주제어 없음",
+  "340fa3596adc": "차단 출처",
+  "5d5ff873c79e": "이미 반영된 기사와 같은 사건",
+  "4dd4098334d4": "관련 주제어 없음",
+  "64d1fc0f75c9": "관련 주제어 없음",
+  "ccc82eec8c26": "관련 주제어 없음",
+  "e04ff4b38614": "관련 주제어 없음",
+  "29905d41c246": "관련 주제어 없음",
+  "f32c8e49dd0a": "차단 출처",
+  "46493bf1e3b0": "이미 반영된 기사와 같은 사건",
+  "e164f4d22941": "관련 주제어 없음",
+  "e070b050d719": "차단 출처",
+  "79c24b2c1002": "관련 주제어 없음",
+  "f82b9a7f3d3d": "관련 주제어 없음",
+  "33af99f7ec46": "시황·종목 분석성 제목",
+  "54aef39c5bc4": "시황·종목 분석성 제목",
+  "c6986075d8ed": "차단 출처",
+  "e76258429ec8": "관련 주제어 없음",
+  "3120c2885919": "차단 출처",
+  "93b8143abdc6": "관련 주제어 없음",
+  "6fd79bc623c9": "차단 출처",
+  "a39ac8a44a19": "차단 출처",
+  "9e7960446ab0": "시황·종목 분석성 제목",
+  "af820ffd8955": "시황·종목 분석성 제목",
+  "5bc34b0cb7bf": "관련 주제어 없음",
+  "352c432506f4": "차단 출처",
+  "ae5b60fd5403": "관련 주제어 없음",
+  "c1dd359bcb28": "관련 주제어 없음",
+  "982b01760cc0": "관련 주제어 없음",
+  "07830117c963": "차단 출처",
+  "4cb285f82d4d": "차단 출처",
+  "5df6dd348157": "차단 출처",
+  "10f65a7d1efe": "차단 출처",
+  "998624d26143": "차단 출처",
+  "3ce30c1cdb39": "관련 주제어 없음",
+  "2d435ba9c2ac": "차단 출처",
+  "8798b5a38144": "차단 출처",
+  "8900b51a6216": "차단 출처",
+  "e6ff540d4901": "시황·종목 분석성 제목",
+  "8d961a7dc86f": "차단 출처",
+  "0fc51e676a61": "차단 출처",
+  "ccf814cee161": "관련 주제어 없음",
+  "bd46ac3ba8c8": "관련 주제어 없음",
+  "a8fa965d9992": "관련 주제어 없음",
+  "e5d6becb6499": "관련 주제어 없음",
+  "8d1b21221bac": "관련 주제어 없음",
+  "d5e6b6693098": "관련 주제어 없음",
+  "01828e2d6cca": "관련 주제어 없음",
+  "f4f07e1fc5ee": "관련 주제어 없음",
+  "0f8efc42be26": "관련 주제어 없음",
+  "b25a0f30d530": "관련 주제어 없음",
+  "5809e88f39e9": "관련 주제어 없음",
+  "ea4024adc74f": "시황·종목 분석성 제목",
+  "72fa69ec87f1": "관련 주제어 없음",
+  "8ee05f362976": "관련 주제어 없음",
+  "c4d4d0736678": "관련 주제어 없음",
+  "a7df7ca32c08": "차단 출처",
+  "7f5bbb396205": "관련 주제어 없음",
+  "6c3ab25c7464": "관련 주제어 없음",
+  "654f754d909f": "차단 출처",
+  "84ad5ea1c7a1": "차단 출처",
+  "7d2d04b574bc": "관련 주제어 없음",
+  "546e92a4cf41": "관련 주제어 없음",
+  "db3ab7439ced": "후보 상한",
+  "8546212eb882": "비슷한 제목",
+  "707cdae98853": "비슷한 제목",
+  "60b8a7d07214": "후보 상한",
+  "686267c9c53e": "후보 상한",
+  "533d812f5904": "후보 상한",
+  "9f25308b7087": "대상 회사가 주제가 아님",
+  "4eeb2fcd3a73": "같은 사건",
+  "7ea42aacc2e9": "같은 사건",
+  "4ef20c5e9af0": "대상 회사가 주제가 아님",
+  "fd9faa069168": "대상 회사가 주제가 아님",
+  "cad1052a81ba": "구글 링크 해독 제한",
+  "594315a61aef": "본문 접근 불가",
+  "dc58a3a10b26": "구글 링크 해독 제한",
+  "ad447851849a": "구글 링크 해독 제한",
+  "408f496bb78d": "구글 링크 해독 제한"
  }
 }
