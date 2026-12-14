@@ -918,6 +918,9 @@ def render(rows, run_stats: dict, excluded_rows, out_path: str, history=None, gh
     # AI·디지털 보고서 페이지(reports.html)도 별도 트랙이 만든다 — 파일이 있을 때만 링크를 건다.
     f_link += ('<a class="f-link" href="reports.html" title="기관 AI·디지털 보고서 (별도 페이지)">보고서 ↗</a>'
                if os.path.exists(os.path.join(os.path.dirname(out_path) or ".", "reports.html")) else "")
+    # 링크 요약 페이지(link.html) — 주소를 붙여 넣으면 뉴스와 같은 형식으로 요약한다(link.yml이 처리). 파일이 있을 때만 링크를 건다.
+    f_link += ('<a class="f-link" href="link.html" title="기사 주소를 붙여 넣어 요약 (별도 페이지)">링크 요약 ↗</a>'
+               if os.path.exists(os.path.join(os.path.dirname(out_path) or ".", "link.html")) else "")
 
     import json
     subs_json = json.dumps(sub_js, ensure_ascii=False)

@@ -219,6 +219,22 @@ need .github/workflows/reports.yml "pages-deploy"     "Pages 배포 작업 직�
 need .github/workflows/reports.yml "ref: main"        "보고서 워크플로도 최신 main 체크아웃"
 need config.yaml   "^reports:"             "보고서 트랙 수집원 설정"
 need html_generator.py "reports.html"      "국내 페이지에서 보고서 페이지로 링크만(파일 분리)"
+# 링크 요약(link_summary.py · link_page.py · link.yml)
+need link_summary.py "def _is_public"              "링크 요약: 내부·비공개 주소는 열지 않음(SSRF 차단)"
+need link_summary.py "allow_redirects=False"       "링크 요약: 리다이렉트도 한 걸음마다 다시 검사"
+deny link_summary.py "Sec-Fetch"                   "링크 요약: 브라우저인 척 헤더로 차단을 우회하지 않음"
+need link_summary.py "def default_summarize"       "링크 요약: 기존 summarizer를 그대로 사용(새 프롬프트 금지)"
+need link_summary.py "def process"                 "링크 요약: 읽지 못한 주소도 사유가 든 카드로 보존"
+need .github/workflows/link.yml "group: link-pipeline"        "링크 요약 워크플로는 별도 concurrency 그룹(다른 실행 취소 방지)"
+need .github/workflows/link.yml "group: pages-deploy"         "Pages 배포 작업 직렬화(링크 요약)"
+need .github/workflows/link.yml "ref: main"                   "링크 요약 워크플로도 최신 main 체크아웃"
+need .github/workflows/link.yml 'LINK_URLS: \${{ inputs.urls }}' "링크 요약: 입력값은 환경변수로 받음"
+n_inj=$(grep -v '^ *#' .github/workflows/link.yml 2>/dev/null | grep -c 'inputs\.urls')
+if [ "$n_inj" = "1" ]; then printf "  ✓ 링크 요약: 입력값을 스크립트에 직접 끼워 넣지 않음(명령어 주입 방지)\n"
+else printf "  ✗ 링크 요약: inputs.urls가 환경변수 한 곳 말고도 쓰임(%s곳) — 명령어 주입 위험\n" "$n_inj"; fail=1; fi
+deny link_page.py    "GROQ_API_KEY"                "링크 요약 페이지에 API 키를 넣지 않음(공개 페이지)"
+need link_page.py    "fnews_gh_token"              "링크 요약 페이지는 국내 페이지와 같은 토큰 저장 키"
+need html_generator.py 'href="link.html"'          "국내 페이지에서 링크 요약 페이지로 링크만(파일 분리)"
 
 echo "────────────────────────────────────────────"
 # 문법 검사

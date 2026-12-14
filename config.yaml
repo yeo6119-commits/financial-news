@@ -414,6 +414,7 @@ github:
   repo: financial-news            # 저장소명
   workflow: run.yml               # 워크플로 파일명 ([실행] 버튼)
   workflow_foreign: foreign.yml   # 해외(영문) 트랙 워크플로 ([해외 실행] 버튼) — 국내와 별도 concurrency라 동시에 돌 수 있다
+  workflow_link: link.yml         # 링크 요약 워크플로 (link.html의 [요약] 버튼) — 별도 concurrency, 입력값 urls
   branch: main
 
 # -------------------------------------------------------------
@@ -737,3 +738,15 @@ reports:
        queries: ["Accenture report AI banking", "Accenture study generative AI financial services"]}
     - {id: gartner, org: 가트너,     type: bing, kind: 보도, region: 해외, finance: false, mkt: en-US, must: [gartner], need: "(?i)report|study|survey|forecast|predicts|research|hype cycle",
        queries: ["Gartner AI banking survey", "Gartner predicts AI financial"]}
+
+# -------------------------------------------------------------
+# 링크 요약 — 사용자가 붙여 넣은 주소를 읽어 뉴스와 같은 형식으로 요약 (link_summary.py, output/link.html)
+#   요약은 기존 summarizer를 그대로 쓴다: 한국어=Groq(쿼터 소진 시 기존 Claude 대체), 영문=구독 Claude(번역·요약).
+#   기사 1건 = 호출 1회(배치 금지). 실행은 GitHub Actions(link.yml)만 — Groq 키가 Actions 비밀값에만 있다.
+# -------------------------------------------------------------
+link:
+  enabled: true
+  max_urls_per_run: 10     # 한 번 요청에 처리할 최대 주소 수(넘는 것은 사유와 함께 카드로 남김)
+  keep: 500                # 누적 보관 건수
+  timeout: 15              # 주소 접속 제한(초)
+  max_bytes: 3000000       # 한 페이지에서 읽을 최대 크기

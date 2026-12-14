@@ -143,3 +143,4 @@ HTML 생성이 성공해야만 `delivered=1` 마킹. 생성이 실패하면 다�
 국내 뉴스 파이프라인 외에 파일·실행이 분리된 트랙이 둘 있다.
 - **해외 영문**(`foreign.py` → `output/foreign.html`) — 구독 Claude 번역 요약.
 - **AI·디지털 보고서**(`reports.py` → `output/reports.html`) — 기관 발간물 목록. 요약은 하지 않고, 해외(영문) 항목의 제목·설명 번역에만 구독 Claude를 쓴다. 자세한 내용은 [reports.md](reports.md).
+- **링크 요약**(`link_summary.py` → `output/link.html`) — 사용자가 붙여 넣은 주소를 읽어 뉴스와 같은 형식으로 요약. 한국어는 Groq, 영문은 구독 Claude. 페이지 입력칸이 `link.yml`을 호출한다. 자세한 내용은 [link.md](link.md).
