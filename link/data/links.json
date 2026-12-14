@@ -1,6 +1,23 @@
 {
  "items": [
   {
+   "id": "8469dab95074",
+   "url": "https://stock.mk.co.kr/news/view/1216778",
+   "src": [
+    "https://stock.mk.co.kr/news/view/1216778"
+   ],
+   "title": "모두의 AI 첫 공개…",
+   "title_ko": "",
+   "press": "stock.mk.co.kr",
+   "pub_date": "",
+   "summary": "- 모두의 AI, 전 국민 AI 서비스 출범(w/SK텔레콤·KT·카카오)\n- 스마트폰·전화·문자·메신저·TV 등 다양한 채널을 통한 AI 활용 제공\n- 향후 세계인 이용 플랫폼 확대 및 AI 풀스택 수출 연계",
+   "ok": 1,
+   "fail": "",
+   "lang": "ko",
+   "model": "openai/gpt-oss-120b",
+   "requested_at": "2026-12-14 16:15"
+  },
+  {
    "id": "d14998c14823",
    "url": "https://www.yna.co.kr/view/AKR20261214060351017?input=2457m",
    "src": [
@@ -18,5 +35,5 @@
    "requested_at": "2026-12-14 16:12"
   }
  ],
- "updated": "2026-12-14 16:12"
+ "updated": "2026-12-14 16:15"
 }
