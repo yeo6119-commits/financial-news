@@ -184,13 +184,21 @@ def parse_dt(s: str) -> str:
         return d.strftime("%Y-%m-%d %H:%M")
     except ValueError:
         pass
-    m = re.match(r"(\d{4})[-./년\s]+(\d{1,2})[-./월\s]+(\d{1,2})", s)
+    m = re.match(r"(\d{4})[-./년\s]+(\d{1,2})[-./월\s]+(\d{1,2})일?(?:\s*(\d{1,2}):(\d{2}))?", s)
     if m:
         try:
+            if m.group(4):
+                return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                                int(m.group(4)), int(m.group(5))).strftime("%Y-%m-%d %H:%M")
             return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).strftime("%Y-%m-%d")
         except ValueError:
             return ""
     return ""
+
+
+_DATE_LABEL_RX = re.compile(
+    r"(?:입력|등록|게재|발행|작성|송고|기사입력|Published(?:\s+on)?)\s*[:：]?\s*"
+    r"(\d{4}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}\s*일?(?:\s*\d{1,2}:\d{2}(?::\d{2})?)?)", re.I)
 
 
 def page_meta(html: str, url: str) -> dict:
@@ -211,6 +219,12 @@ def page_meta(html: str, url: str) -> dict:
         h1 = soup.find("h1")
         title = h1.get_text(" ") if h1 else ""
     title = H.unescape(title)                         # 일부 매체는 og:title을 두 번 이스케이프한다('&hellip;')
+    if soup.title and re.search(r"(…|\.\.\.)\s*$", title.strip()):
+        # 매일경제처럼 og:title을 말줄임으로 자르는 매체 — <title>이 같은 말로 시작하면 그쪽이 온전한 제목이다
+        full = clean_title(H.unescape(soup.title.get_text()))
+        stem = re.sub(r"(…|\.\.\.)\s*$", "", title.strip())
+        if len(full) > len(stem) and full.startswith(stem):
+            title = full
     pub = meta("article:published_time", "og:article:published_time", "pubdate", "pubDate", "datePublished",
                "parsely-pub-date", "dc.date", "og:regDate", "date")
     if not parse_dt(pub):                             # 네이버 뉴스: data-date-time, 그 밖: <time datetime>
@@ -222,10 +236,16 @@ def page_meta(html: str, url: str) -> dict:
     if not parse_dt(pub):
         m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html)
         pub = m.group(1) if m else ""
+    if not parse_dt(pub):
+        # 메타에 게재일이 없는 매체(매일경제 증권 등)는 본문 위쪽에 '입력 : 2026.12.14 15:12:49'처럼 적는다.
+        #   '수정'은 보지 않는다(게재일이 아니다).
+        text = soup.get_text(" ", strip=True)[:30000]
+        m = _DATE_LABEL_RX.search(text)
+        pub = m.group(1) if m else ""
     host = (urlsplit(url).hostname or "").lower()
     host = re.sub(r"^(www|m|n|news)\.", "", host)
-    return {"title": clean_title(title), "press": meta("og:site_name", "application-name") or host,
-            "pub_date": parse_dt(pub)}
+    return {"title": clean_title(title), "press": meta("og:site_name", "application-name"),
+            "host": host, "pub_date": parse_dt(pub)}
 
 
 def extract_body(html: str, url: str, title: str) -> tuple:
@@ -279,6 +299,22 @@ def default_summarize(art: dict, cfg: dict) -> None:
     smr.summarize(art, cfg)
 
 
+def default_outlet_name(final_url: str) -> str:
+    """기사 페이지가 매체명을 안 밝힐 때: outlets.json(이미 아는 이름) → 사이트 첫 화면이 밝힌 이름.
+    추측하지 않는다(domestic 카드와 같은 원칙). 모르면 ''."""
+    import outlets
+    k = outlets.key_of(final_url)
+    if not k:
+        return ""
+    name = outlets.name_for(final_url, None, outlets.load())
+    if name:
+        return name
+    try:
+        return outlets.fetch_name(k, final_url) or ""
+    except Exception:
+        return ""
+
+
 def default_translate_title(title: str, cfg: dict) -> str:
     import foreign as fg
     ccfg = fg.claude_cfg(cfg)
@@ -287,12 +323,14 @@ def default_translate_title(title: str, cfg: dict) -> str:
     return fg.translate_title(title, ccfg)
 
 
-def process(raw_url: str, cfg: dict, now: str, fetch_fn=None, summarize_fn=None, translate_fn=None) -> dict:
+def process(raw_url: str, cfg: dict, now: str, fetch_fn=None, summarize_fn=None, translate_fn=None,
+            name_fn=None) -> dict:
     """주소 하나 → 카드 한 장(실패해도 사유가 든 카드를 돌려준다. 예외를 밖으로 내지 않는다)."""
     lc = cfg.get("link") or {}
     fetch_fn = fetch_fn or (lambda u: fetch_page(u, timeout=lc.get("timeout", 15), max_bytes=lc.get("max_bytes", 3_000_000)))
     summarize_fn = summarize_fn or default_summarize
     translate_fn = translate_fn or default_translate_title
+    name_fn = name_fn or default_outlet_name
     n = norm_url(raw_url)
     item = {"id": url_id(raw_url), "url": n, "src": [raw_url], "title": "", "title_ko": "", "press": "",
             "pub_date": "", "summary": "", "ok": 0, "fail": "", "lang": "", "model": "", "requested_at": now}
@@ -300,6 +338,7 @@ def process(raw_url: str, cfg: dict, now: str, fetch_fn=None, summarize_fn=None,
         final, html = fetch_fn(raw_url)
         meta = page_meta(html, final)
         item.update(title=meta["title"], press=meta["press"], pub_date=meta["pub_date"])
+        _fill_press(item, final, meta, name_fn)
         if urlsplit(final).netloc.lower() != urlsplit(n).netloc.lower():
             item["final_url"] = final
         body, press2 = extract_body(html, final, meta["title"])
@@ -327,6 +366,17 @@ def process(raw_url: str, cfg: dict, now: str, fetch_fn=None, summarize_fn=None,
     return item
 
 
+def _fill_press(item: dict, final: str, meta: dict, name_fn) -> None:
+    """매체명이 비었으면 채운다(없으면 도메인). 네이버 뉴스는 본문 추출이 매체명을 따로 준다."""
+    if not item.get("press"):
+        try:
+            item["press"] = name_fn(final) or ""
+        except Exception:
+            item["press"] = ""
+    if not item.get("press"):
+        item["press"] = meta.get("host") or ""
+
+
 # ---------------------------------------------------------------- 저장
 def load_store(data_dir: str = DATA_DIR) -> dict:
     p = os.path.join(data_dir, STORE_FILE)
@@ -348,6 +398,25 @@ def save_store(store: dict, data_dir: str = DATA_DIR) -> None:
     os.replace(tmp, p)
 
 
+def _refresh_meta(item: dict, raw: str, cfg: dict, fetch_fn=None, name_fn=None) -> None:
+    """게재일이 없거나 매체명이 도메인뿐인 옛 카드를 보강한다(요약·제목은 건드리지 않는다). 실패는 조용히 넘긴다."""
+    host_like = bool(re.fullmatch(r"[A-Za-z0-9.-]+\.[A-Za-z]{2,}", item.get("press") or ""))
+    if item.get("pub_date") and not host_like:
+        return
+    lc = cfg.get("link") or {}
+    fetch_fn = fetch_fn or (lambda u: fetch_page(u, timeout=lc.get("timeout", 15), max_bytes=lc.get("max_bytes", 3_000_000)))
+    try:
+        final, html = fetch_fn(raw)
+        meta = page_meta(html, final)
+        if meta["pub_date"] and not item.get("pub_date"):
+            item["pub_date"] = meta["pub_date"]
+        if host_like:
+            item["press"] = meta["press"]               # 페이지가 밝힌 이름(없으면 비어서 아래에서 채운다)
+            _fill_press(item, final, meta, name_fn or default_outlet_name)
+    except Exception:
+        pass
+
+
 def run(urls: list, cfg: dict, data_dir: str = DATA_DIR, now: str = None, **fns) -> dict:
     """urls(원문 표기 목록)를 처리해 저장소를 갱신해 돌려준다."""
     lc = cfg.get("link") or {}
@@ -366,6 +435,7 @@ def run(urls: list, cfg: dict, data_dir: str = DATA_DIR, now: str = None, **fns)
                   "fail": "한 번에 처리할 수 있는 %d건을 넘어 건너뛰었습니다 — 다시 요청하세요" % cap}
         elif old and old.get("ok"):
             old["requested_at"] = now                      # 이미 요약된 글은 다시 부르지 않고 맨 위로
+            _refresh_meta(old, raw, cfg, **{k: v for k, v in fns.items() if k in ("fetch_fn", "name_fn")})
             if raw not in old.setdefault("src", []):
                 old["src"] = (old["src"] + [raw])[-5:]
             stats["repeat"] += 1

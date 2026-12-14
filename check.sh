@@ -234,6 +234,9 @@ if [ "$n_inj" = "1" ]; then printf "  ✓ 링크 요약: 입력값을 스크립�
 else printf "  ✗ 링크 요약: inputs.urls가 환경변수 한 곳 말고도 쓰임(%s곳) — 명령어 주입 위험\n" "$n_inj"; fail=1; fi
 deny link_page.py    "GROQ_API_KEY"                "링크 요약 페이지에 API 키를 넣지 않음(공개 페이지)"
 need link_page.py    "fnews_gh_token"              "링크 요약 페이지는 국내 페이지와 같은 토큰 저장 키"
+deny link_page.py    "게재일 미상"                 "링크 요약 카드에 '게재일 미상'을 쓰지 않음(모르면 날짜 줄을 내지 않는다)"
+deny link_page.py    "· 요약 "                     "링크 요약 카드에 요약한 날짜를 표시하지 않음(사용자 요청 2026-12-14)"
+need link_summary.py "_DATE_LABEL_RX"              "링크 요약: 메타에 없는 게재일은 본문 '입력 :' 표기에서 읽음"
 need html_generator.py 'href="link.html"'          "국내 페이지에서 링크 요약 페이지로 링크만(파일 분리)"
 
 echo "────────────────────────────────────────────"

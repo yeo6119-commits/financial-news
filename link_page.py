@@ -172,7 +172,7 @@ if(left.length && token()){
 
 def _share_text(it: dict) -> str:
     """카톡 등에 붙여넣을 문구 — 국내 카드의 공유 문구와 같은 모양(제목 줄 + 요약 + 링크)."""
-    day = (it.get("pub_date") or it.get("requested_at") or "")[:10].replace("-", "/")
+    day = (it.get("pub_date") or "")[:10].replace("-", "/")        # 게재일을 모르면 날짜를 붙이지 않는다(요약한 날은 기사 날짜가 아니다)
     title = it.get("title_ko") or it.get("title") or ""
     head = ("[%s] %s" % (day, title)).strip() if day else title
     lines = ["- " + l.lstrip("*-• ").strip() for l in (it.get("summary") or "").splitlines() if l.strip()]
@@ -190,8 +190,8 @@ def _card(it: dict) -> str:
         tags += '<span class="tag fail">요약 실패</span>'
     show_title = it.get("title_ko") or it.get("title") or it.get("url") or ""
     orig = '<div class="r-orig">원제: %s</div>' % H.escape(it["title"]) if it.get("title_ko") else ""
-    pub = it.get("pub_date") or "게재일 미상"
-    meta = "%s · 요약 %s" % (pub, it.get("requested_at", ""))
+    meta = it.get("pub_date") or ""                    # 게재일만 — 모르면 줄을 아예 내지 않는다(요약한 날짜는 보여 주지 않는다)
+    meta_html = '<div class="a-meta">%s</div>' % H.escape(meta) if meta else ""
     if ok:
         lis = "".join("<li>%s</li>" % H.escape(l.lstrip("*-• ").strip()) for l in it["summary"].splitlines() if l.strip())
         body = '<ul class="summary">%s</ul>' % lis
@@ -205,7 +205,7 @@ def _card(it: dict) -> str:
  {copy_btn}
  <div class="tags">{tags}</div>
  <h3><a href="{url}" target="_blank" rel="noopener">{H.escape(show_title)}</a></h3>
- {orig}<div class="a-meta">{H.escape(meta)}</div>
+ {orig}{meta_html}
  {body}
  <div class="card-actions"><a class="src-link" href="{url}" target="_blank" rel="noopener">원문 보기 →</a></div>
 </div>"""
