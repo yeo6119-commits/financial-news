@@ -14,6 +14,7 @@
 import re
 from datetime import timedelta
 
+import backfill
 import db as dbm
 import extractor as ext
 import summarizer as smr
@@ -83,6 +84,7 @@ def run(conn, cfg) -> tuple[int, int]:
         if art.get("summary_ok"):
             ok += 1
             print(f"  재추출 OK: {r['title'][:40]}")
+            backfill._late_dedup(conn, cfg, r["id"])
         else:
             print(f"  재추출 본문 확보·요약 실패({reason[:14]}): {r['title'][:30]}")
             if reason.startswith(LIMIT_REASONS):

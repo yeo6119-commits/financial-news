@@ -4,6 +4,7 @@
 # 중복으로 제외된 기사는 excluded_log에 '어느 기사의 중복인지'가 사유 문자열로 남는다.
 #   중복(요약기준 0.43 | 대표: <대표 제목 앞 26자>)        — 같은 회차 안에서 묶인 기사
 #   기열람(동일 사건 0.60: <이전 기사 제목 앞 24자 안팎>)   — 이전 회차에 이미 반영된 기사의 재탕
+#   기열람(요약 동일 사건 0.54: <이전 기사 제목 앞 24자>)    — 요약 대조로 잡은 재탕 (옛 형식 '요약 동일사건'도 읽는다)
 #   기열람(본문 재탕: <이전 기사 제목 앞 24자>)
 # 이 사유의 제목 앞부분으로 대표 카드를 찾아 연결한다. DB 스키마는 바꾸지 않는다(렌더링 시점 계산).
 #
@@ -16,7 +17,7 @@ from datetime import datetime
 import outlets
 
 # 사유 끝의 대표 제목 조각 — 제목 안에 ')'가 있어도 마지막 ')' 직전까지 취한다
-_REF = re.compile(r"(?:대표: |동일 사건 [0-9.]+: |본문 재탕: )(.+)\)\s*$")
+_REF = re.compile(r"(?:대표: |동일 ?사건 [0-9.]+: |본문 재탕: )(.+)\)\s*$")
 _WS = re.compile(r"\s+")
 
 MIN_PREFIX = 10      # 이보다 짧은 조각은 다른 기사와 헷갈릴 수 있어 연결하지 않는다
@@ -65,7 +66,7 @@ def build(conn, rows, omap=None) -> dict:
     members = conn.execute(
         """SELECT run_id, title, url, press, reason, pub_date FROM excluded_log
            WHERE reason LIKE '중복(%대표: %' OR reason LIKE '기열람(동일 사건%'
-              OR reason LIKE '기열람(본문 재탕:%'""").fetchall()
+              OR reason LIKE '기열람(요약 동일%사건%' OR reason LIKE '기열람(본문 재탕:%'""").fetchall()
 
     out = defaultdict(dict)       # id -> {정규화 제목: item}
     for m in members:

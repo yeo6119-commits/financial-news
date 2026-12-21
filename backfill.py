@@ -15,10 +15,23 @@ import re
 from datetime import timedelta
 
 import db as dbm
+import deduplicator as ddp
 import extractor as ext
 import summarizer as smr
 
 LIMIT_REASONS = ("레이트리밋", "분당한도")
+
+
+def _late_dedup(conn, cfg, art_id):
+    """요약이 나중에 채워진 기사를 비슷한 기사와 대조해 같은 사건이면 화면에서 내린다(요약 직후 판정은 이 경로를 못 탄다)."""
+    try:
+        drop = ddp.dedup_filled_summary(conn, cfg, art_id)
+    except Exception as e:                       # 판정 실패가 요약 보충을 막지 않는다
+        print(f"  ⚠ 사후 중복 판정 건너뜀: {e}")
+        return None
+    if drop:
+        print(f"    ↳ 같은 사건 → 화면에서 내림: {drop['exclude_reason'][:60]}")
+    return drop
 
 
 def run(conn, cfg) -> tuple[int, int]:
@@ -60,6 +73,7 @@ def run(conn, cfg) -> tuple[int, int]:
                 conn.commit()
                 ok += 1
                 print(f"  보충 OK: {r['title'][:40]}")
+                _late_dedup(conn, cfg, r["id"])
                 continue
             reason = art.get("summary_fail_reason") or "알 수 없음"
         if reason.startswith(LIMIT_REASONS):

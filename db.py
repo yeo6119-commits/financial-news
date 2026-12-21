@@ -37,7 +37,8 @@ CREATE TABLE IF NOT EXISTS articles (
     summary_fail_reason TEXT,
     excluded INTEGER DEFAULT 0,
     exclude_reason TEXT,           -- 기간외/중복/스포츠/범죄/무관/기열람
-    dup_of INTEGER,                -- 배치 내 중복 시 대표 기사 id
+    dup_of INTEGER,                -- 요약이 나중에 채워진 뒤 같은 사건으로 판정돼 화면에서 내린 기사의 대표 id
+                                   --  (deduplicator.dedup_filled_summary). 값이 있으면 화면·과거 비교에서 빠지고 행은 남는다
     delivered INTEGER DEFAULT 0,
     run_id INTEGER,                -- 수집 회차
     collected_at TEXT NOT NULL,
@@ -172,7 +173,7 @@ def find_delivered_for_dedup(conn, days: int = 3):
         """SELECT title, body_fingerprint, company, pub_date,
                   COALESCE(NULLIF(naver_url, ''), original_url) AS url
            FROM articles
-           WHERE delivered=1 AND collected_at >= ?""",
+           WHERE delivered=1 AND dup_of IS NULL AND collected_at >= ?""",
         (cutoff,),
     ).fetchall()
 
@@ -200,7 +201,7 @@ def get_archive_articles(conn, days: int = 60):
     return conn.execute(
         """SELECT a.*, r.requested_at AS run_requested, r.search_start AS run_start, r.search_end AS run_end
            FROM articles a JOIN runs r ON a.run_id = r.id
-           WHERE a.delivered=1 AND a.collected_at >= ?
+           WHERE a.delivered=1 AND a.dup_of IS NULL AND a.collected_at >= ?
            ORDER BY r.id DESC, a.fin_group, a.sector, a.company""",
         (cutoff,),
     ).fetchall()
@@ -212,9 +213,9 @@ def get_run_history(conn, days: int = 60):
     return conn.execute(
         """SELECT r.id, r.requested_at, r.search_start, r.search_end,
                   r.raw_collected, r.api_calls, r.status,
-                  COUNT(CASE WHEN a.delivered=1 THEN 1 END) AS delivered_cnt,
-                  COUNT(CASE WHEN a.delivered=1 AND a.summary_ok=1 THEN 1 END) AS summary_ok_cnt,
-                  COUNT(CASE WHEN a.delivered=1 AND a.summary_ok=0 THEN 1 END) AS summary_fail_cnt
+                  COUNT(CASE WHEN a.delivered=1 AND a.dup_of IS NULL THEN 1 END) AS delivered_cnt,
+                  COUNT(CASE WHEN a.delivered=1 AND a.dup_of IS NULL AND a.summary_ok=1 THEN 1 END) AS summary_ok_cnt,
+                  COUNT(CASE WHEN a.delivered=1 AND a.dup_of IS NULL AND a.summary_ok=0 THEN 1 END) AS summary_fail_cnt
            FROM runs r LEFT JOIN articles a ON a.run_id = r.id
            WHERE r.requested_at >= ? AND r.status='success'
            GROUP BY r.id ORDER BY r.id DESC""",
@@ -263,7 +264,7 @@ def find_delivered_summaries(conn, days: int = 3):
         """SELECT title, summary, company, pub_date,
                   COALESCE(NULLIF(naver_url, ''), original_url) AS url
            FROM articles
-           WHERE delivered=1 AND summary_ok=1 AND summary IS NOT NULL
+           WHERE delivered=1 AND dup_of IS NULL AND summary_ok=1 AND summary IS NOT NULL
              AND collected_at >= ?""",
         (cutoff,),
     ).fetchall()

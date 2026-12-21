@@ -4,6 +4,7 @@
 # =============================================================
 import hashlib
 import re
+from datetime import date, timedelta
 from difflib import SequenceMatcher
 
 import db as dbm
@@ -263,6 +264,41 @@ def _relaxed_overlap(a: dict, b: dict, dc: dict):
     return None
 
 
+def _prep_article(a: dict, cfg: dict, comp_kw: list) -> None:
+    """요약 기반 대조에 쓰는 토큰·회사 정보를 기사 dict에 붙인다."""
+    flat = (a.get("summary") or "").replace("\n", " ")
+    a["_sum_tokens"] = title_tokens(normalize_title(flat, cfg))
+    a["_comp_hits"] = _company_stems(a.get("title"), comp_kw)
+    a["_ttok"] = title_tokens(normalize_title(a.get("title") or "", cfg))
+    a["_tcomp"] = company_token_set(a.get("title") or "", comp_kw, cfg)
+
+
+def _past_entry(p: dict, cfg: dict, comp_kw: list, obj=None, same_run: bool = False) -> dict:
+    """과거(또는 같은 회차 앞 청크) 기사 하나를 대조용 항목으로 만든다.
+    obj: 같은 회차 기사의 원본 dict — 묶인 기사를 대표의 _dup_members에 붙일 때 쓴다."""
+    e = {"id": p.get("id"), "title": p["title"], "company": p.get("company"), "pub_date": p.get("pub_date"),
+         "url": p.get("url") or "", "summary": p["summary"], "_obj": obj, "_same_run": same_run}
+    _prep_article(e, cfg, comp_kw)
+    return e
+
+
+def _match_past(a: dict, past_info: list, thr: float, dc: dict):
+    """a와 같은 사건인 과거 항목을 찾아 (항목, 겹침)을 반환. 없으면 None.
+    기준선(thr) 이상이면 날짜 무관, 완화 규칙은 같은 날일 때만."""
+    for pe in past_info:
+        if not (a["_comp_hits"] & pe["_comp_hits"]):
+            continue
+        ov = token_overlap(a["_sum_tokens"], pe["_sum_tokens"])
+        if ov < thr:
+            if not same_day(a, pe):
+                continue
+            ov = _relaxed_overlap(a, pe, dc)
+            if ov is None:
+                continue
+        return pe, ov
+    return None
+
+
 def dedup_by_summary(articles: list[dict], cfg: dict, conn=None, prior=None) -> None:
     """요약 완료 후 2차 중복 판정 — 제목만으론 못 잡는 '같은 사건, 다른 제목'을 잡는다.
 
@@ -295,15 +331,8 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None, prior=None) -> 
     if not cands:
         return
 
-    def summ_tokens(a):
-        flat = (a["summary"] or "").replace("\n", " ")
-        return title_tokens(normalize_title(flat, cfg))
-
     for a in cands:
-        a["_sum_tokens"] = summ_tokens(a)
-        a["_comp_hits"] = _company_stems(a.get("title"), comp_kw)
-        a["_ttok"] = title_tokens(normalize_title(a.get("title") or "", cfg))
-        a["_tcomp"] = company_token_set(a.get("title") or "", comp_kw, cfg)
+        _prep_article(a, cfg, comp_kw)
 
     cands.sort(key=_score, reverse=True)
     clusters: list[list[dict]] = []
@@ -363,65 +392,147 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None, prior=None) -> 
     #   요약은 개조식으로 정규화돼 있어 같은 사건이면 핵심 사실이 그대로 겹친다.
     if conn is None and not prior:
         return
-    past = []
+    past_info = []
     if conn is not None:
         try:
-            past = [dict(p) for p in dbm.find_delivered_summaries(conn, days=dc.get("cross_run_days", 3))]
+            for p in dbm.find_delivered_summaries(conn, days=dc.get("cross_run_days", 3)):
+                past_info.append(_past_entry(dict(p), cfg, comp_kw))
         except Exception:
-            past = []
+            past_info = []
     # 같은 회차의 앞 청크 — 아직 delivered가 아니라 DB 조회에는 안 잡힌다
     for p in (prior or []):
         if p.get("excluded") or not p.get("summary_ok") or not p.get("summary"):
             continue
-        past.append({"title": p.get("title"), "summary": p["summary"], "company": p.get("company"),
-                     "pub_date": p.get("pub_date"),
-                     "url": p.get("naver_url") or p.get("original_url") or ""})
-    if not past:
+        past_info.append(_past_entry(
+            {"title": p.get("title"), "summary": p["summary"], "company": p.get("company"),
+             "pub_date": p.get("pub_date"),
+             "url": p.get("naver_url") or p.get("original_url") or ""},
+            cfg, comp_kw, obj=p, same_run=True))
+    if not past_info:
         return
-    past_info = []
-    for p in past:
-        flat = (p["summary"] or "").replace("\n", " ")
-        past_info.append({
-            "_sum_tokens": title_tokens(normalize_title(flat, cfg)),
-            "_comp_hits": _company_stems(p["title"], comp_kw),
-            "_ttok": title_tokens(normalize_title(p["title"] or "", cfg)),
-            "_tcomp": company_token_set(p["title"] or "", comp_kw, cfg),
-            "title": p["title"], "company": p["company"], "pub_date": p["pub_date"], "url": p["url"]})
     for a in articles:
         if a.get("excluded") or not a.get("_sum_tokens"):
             continue
-        for pe in past_info:
-            if not (a["_comp_hits"] & pe["_comp_hits"]):
-                continue
-            ov = token_overlap(a["_sum_tokens"], pe["_sum_tokens"])
-            if ov < thr:
-                # 완화 규칙은 같은 날일 때만 (기준선 이상은 날짜 무관 — 기존 규칙)
-                if not same_day(a, pe):
-                    continue
-                ov = _relaxed_overlap(a, pe, dc)
-                if ov is None:
-                    continue
-            ptitle, pcompany, pdate, purl = pe["title"], pe["company"], pe["pub_date"], pe["url"]
-            a["excluded"] = 1
-            # similar.py가 '동일 사건 <점수>: <제목>' 형식으로 읽는다 — 붙여 쓰면 '비슷한 기사'에 연결되지 않는다
-            a["exclude_reason"] = "기열람(요약 동일 사건 %.2f: %s)" % (ov, ptitle[:24])
-            a["_dup_ref"] = ptitle
-            a["_dup_ref_company"] = pcompany
-            a["_dup_ref_date"] = pdate
-            a["_dup_ref_url"] = purl
-            a["_dup_score"] = ov
-            # 이 기사가 배치 클러스터의 대표였다면 멤버들도 함께 기열람 처리.
-            #   안 그러면 대표만 사라지고 멤버들이 별도 사건처럼 남는다.
-            for m in a.pop("_dup_members", []):
-                for sib in articles:
-                    if sib is a or sib.get("_dup_ref") != a["title"]:
-                        continue
-                    sib["_dup_ref"] = ptitle
-                    sib["_dup_ref_company"] = pcompany
-                    sib["_dup_ref_date"] = pdate
-                    sib["_dup_ref_url"] = purl
-            a["_dup_members"] = []
-            break
+        hit = _match_past(a, past_info, thr, dc)
+        if not hit:
+            continue
+        pe, ov = hit
+        ptitle, pcompany, pdate, purl = pe["title"], pe["company"], pe["pub_date"], pe["url"]
+
+        def _mark(x, sc):
+            """x를 pe의 중복으로 표시 — 사유 형식은 similar.py가 읽는 것에 맞춘다."""
+            x["excluded"] = 1
+            if pe["_same_run"]:
+                # 같은 회차 앞 청크 기사 — 같은 회차 안의 중복과 같은 형식으로 남긴다.
+                #   similar.py는 '중복(… | 대표: 제목)'만 같은 회차 카드에 연결하고, '기열람(…)'은
+                #   더 이른 회차의 카드에만 붙인다. 형식을 틀리면 '비슷한 기사'에 안 나온다.
+                x["exclude_reason"] = "중복(요약기준 %.2f | 대표: %s)" % (sc, ptitle[:26])
+                if pe["_obj"] is not None:
+                    pe["_obj"].setdefault("_dup_members", []).append(
+                        (x.get("title"), x.get("press") or "", f"요약겹침 {sc:.2f}",
+                         x.get("naver_url") or x.get("original_url") or ""))
+            else:
+                # '동일 사건 <점수>: <제목>' 형식으로 읽는다 — 붙여 쓰면 연결되지 않는다
+                x["exclude_reason"] = "기열람(요약 동일 사건 %.2f: %s)" % (sc, ptitle[:24])
+            x["_dup_ref"] = ptitle
+            x["_dup_ref_company"] = pcompany
+            x["_dup_ref_date"] = pdate
+            x["_dup_ref_url"] = purl
+            x["_dup_score"] = sc
+
+        _mark(a, ov)
+        # 이 기사가 배치 클러스터의 대표였다면 멤버들도 같은 과거 기사로 옮긴다.
+        #   안 그러면 대표만 사라지고 멤버들이 별도 사건처럼 남고, 멤버의 사유가
+        #   사라진 대표를 가리켜 '비슷한 기사'에서 길을 잃는다.
+        if a.pop("_dup_members", None):
+            for sib in articles:
+                if sib is not a and sib.get("_dup_ref") == a["title"]:
+                    _mark(sib, sib.get("_dup_score") or ov)
+        a["_dup_members"] = []
+
+
+# 이번 실행에서 사후 중복으로 화면에서 내린 기사 — main이 제외 목록(감사 패널)에 더한다.
+LATE_DROPPED: list = []
+
+
+def dedup_filled_summary(conn, cfg: dict, art_id: int):
+    """요약이 나중에 채워진 기사(backfill·본문 재추출)를 이미 반영된 비슷한 기사와 대조해,
+    같은 사건이면 화면에서 내린다. 내렸으면 감사 패널용 dict, 아니면 None.
+
+    왜: 요약 기반 중복 판정(dedup_by_summary)은 새 기사가 요약된 직후에만 돈다. Groq 한도로 요약이
+    비어 저장된 기사는 비교할 요약이 없어 판정을 통과하고, 다음 회차에 요약이 채워져도 다시 판정하지
+    않았다. 실측(2026-12-08): 카카오뱅크 '내 신용정보' 개편 기사 두 건(요약 겹침 0.54)이 이렇게 남았다.
+
+    어떻게: 같은 규칙(_match_past: 기준선 + 완화 규칙)으로, 이 기사의 게재일 ±cross_run_days일에 반영된
+    기사(이번 회차 대기분 포함)와 대조한다. 같은 사건이면 `dup_of`에 대표 id를 적는다 — 행은 지우지 않고
+    `delivered=1`도 그대로 둔다. 그래야 ① 같은 URL이 다시 수집돼도 '기열람'으로 막히고 ② 요약 캐시가 살고
+    ③ cleanup이 지우지 않는다. 화면·이력·과거 비교 쿼리는 `dup_of IS NULL`만 본다.
+
+    기사는 사라지지 않는다: excluded_log에 사유를 남겨 대표 카드의 '비슷한 기사'에 나오고,
+    이 기사가 다른 기사들의 대표였다면 그 기사들의 참조도 새 대표로 옮긴다.
+    """
+    dc = cfg.get("dedup", {})
+    if not dc.get("backfill_dedup", True):
+        return None
+    row = conn.execute(
+        """SELECT id, title, summary, summary_ok, company, pub_date, press, naver_url, original_url, run_id, dup_of
+           FROM articles WHERE id=?""", (art_id,)).fetchone()
+    if not row or row["dup_of"] is not None or not row["summary_ok"] or not row["summary"]:
+        return None
+    x = dict(row)
+    x["url"] = x.get("naver_url") or x.get("original_url") or ""
+    try:
+        import filter as _flt
+        comp_kw = _flt.company_keywords(cfg)
+    except Exception:
+        comp_kw = []
+    _prep_article(x, cfg, comp_kw)
+    try:
+        day = date.fromisoformat((x.get("pub_date") or "")[:10])
+    except ValueError:
+        return None
+    if not x["_comp_hits"]:
+        return None
+    span = timedelta(days=dc.get("cross_run_days", 3))
+    cur_run = conn.execute("SELECT MAX(id) FROM runs").fetchone()[0]
+    cands = conn.execute(
+        """SELECT id, title, summary, company, pub_date, run_id,
+                  COALESCE(NULLIF(naver_url, ''), original_url) AS url
+           FROM articles
+           WHERE id != ? AND excluded=0 AND dup_of IS NULL AND summary_ok=1 AND summary IS NOT NULL
+             AND (delivered=1 OR run_id=?) AND substr(pub_date, 1, 10) BETWEEN ? AND ?""",
+        (x["id"], cur_run, (day - span).isoformat(), (day + span).isoformat())).fetchall()
+    past_info = []
+    for c in cands:
+        e = _past_entry(dict(c), cfg, comp_kw)
+        e["_run_id"] = c["run_id"]
+        past_info.append(e)
+    hit = _match_past(x, past_info, dc.get("summary_dup_threshold", 0.5), dc)
+    if not hit:
+        return None
+    pe, ov = hit
+    # 대표가 이번 회차 대기분이면 같은 회차 형식('중복')으로 — similar.py가 같은 회차 카드에만 연결한다
+    if pe["_run_id"] == cur_run:
+        reason = "중복(요약기준 %.2f | 대표: %s)" % (ov, pe["title"][:26])
+    else:
+        reason = "기열람(요약 동일 사건 %.2f: %s)" % (ov, pe["title"][:24])
+    from db import now_kst
+    conn.execute("UPDATE articles SET dup_of=? WHERE id=?", (pe["id"], x["id"]))
+    conn.execute(
+        """INSERT INTO excluded_log (run_id, title, url, press, reason, pub_date, collected_at)
+           VALUES (?,?,?,?,?,?,?)""",
+        (cur_run, x["title"], x["url"], x.get("press"), reason, x.get("pub_date"), now_kst().isoformat()))
+    # 이 기사를 대표로 가리키던 제외 기록(제목·본문 중복 등)을 새 대표로 옮긴다 — 안 그러면 '비슷한 기사'가 길을 잃는다
+    for lid, lreason in conn.execute(
+            "SELECT id, reason FROM excluded_log WHERE reason LIKE '중복(%)' OR reason LIKE '기열람(%)'").fetchall():
+        n = 26 if "대표: " in (lreason or "") else 24
+        if (lreason or "").endswith((x["title"] or "")[:n] + ")") and len(lreason) > n + 1:
+            conn.execute("UPDATE excluded_log SET reason=? WHERE id=?",
+                         (lreason[:-(n + 1)] + (pe["title"] or "")[:n] + ")", lid))
+    conn.commit()
+    drop = {"title": x["title"], "press": x.get("press"), "pub_date": x.get("pub_date"), "exclude_reason": reason}
+    LATE_DROPPED.append(drop)
+    return drop
 
 
 def dedup_before_summary(articles: list[dict], cfg: dict, conn=None) -> dict:

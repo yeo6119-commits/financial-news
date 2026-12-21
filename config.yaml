@@ -379,6 +379,8 @@ dedup:
   # summary_dup_min_facts개 이상 겹치거나 제목 내용 토큰 겹침이 summary_dup_title_overlap 이상이면 같은 사건.
   # 실측(2026-12-21, 12월 화면 기사 799쌍): 우리은행 AI 에이전트 도입 기사 4건이 요약 겹침 0.36~0.37로 기준 바로 아래였다.
   # 숫자 규칙은 14쌍 중 12쌍, 제목 규칙은 7쌍 중 6쌍이 같은 사건. 0이면 끈다.
+  # 요약이 나중에 채워진 기사(backfill·본문 재추출)도 같은 규칙으로 비슷한 기사와 대조해, 같은 사건이면 화면에서 내린다. false면 끔.
+  backfill_dedup: true
   summary_dup_relaxed: 0.30
   summary_dup_min_facts: 2
   summary_dup_title_overlap: 0.30

@@ -362,7 +362,7 @@ def main():
             {"title": it.get("title"), "press": it.get("press"),
              "pub_date": it.get("pub_date"), "exclude_reason": it.get("exclude_reason")}
             for it in items if it.get("excluded")
-        ]
+        ] + list(ddp.LATE_DROPPED)      # 요약이 나중에 채워진 뒤 같은 사건으로 판정돼 내려간 기사
         # 1차 통과분의 최종 행방 — 중복 제거가 타당했는지 검수용
         screened_rows = [
             {"title": it.get("title"), "press": it.get("press"),
