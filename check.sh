@@ -238,6 +238,10 @@ deny link_page.py    "게재일 미상"                 "링크 요약 카드에
 deny link_page.py    "· 요약 "                     "링크 요약 카드에 요약한 날짜를 표시하지 않음(사용자 요청 2026-12-14)"
 need link_summary.py "_DATE_LABEL_RX"              "링크 요약: 메타에 없는 게재일은 본문 '입력 :' 표기에서 읽음"
 need html_generator.py 'href="link.html"'          "국내 페이지에서 링크 요약 페이지로 링크만(파일 분리)"
+need filter.py       "_law_topic("                 "AI 기본법+금융 맥락 기사는 회사명 없이도 통과(제목 단계 제외로 안 보이던 건)"
+need config.yaml     "law_terms:"                  "AI 기본법 통과 규칙의 법 이름 목록"
+deny config.yaml     "    - AI 규제"                 "law_terms에 'AI 규제' 일반어 금지(코스피 시황이 딸려 옴)"
+deny config.yaml     "    - AI법"                    "law_terms에 'AI법' 일반어 금지('국방AI법안'이 딸려 옴)"
 
 echo "────────────────────────────────────────────"
 # 문법 검사

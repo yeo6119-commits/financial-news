@@ -418,6 +418,17 @@ def _policy_screen(article: dict, cfg: dict) -> dict:
     return article
 
 
+def _law_topic(title: str, cfg: dict) -> list:
+    """제목에 'AI 기본법' 류 법 이름과 금융 맥락어가 함께 있으면 [법이름, 맥락어]를, 아니면 []를 돌려준다.
+    topic_section이 꺼져 있거나 설정이 없으면 항상 []."""
+    ts = cfg.get("topic_section") or {}
+    if not ts.get("enabled"):
+        return []
+    law = _hit(title, ts.get("law_terms") or [])
+    ctx = _hit(title, ts.get("law_context") or [])
+    return [law[0], ctx[0]] if law and ctx else []
+
+
 def _topic_screen(article: dict, cfg: dict) -> dict:
     """업계 동향 기사 전용 판정 — 회사명 대신 '업권어 + 디지털 맥락'을 본다.
 
@@ -593,6 +604,16 @@ def prescreen(article: dict, cfg: dict, companies: list, relevance: list) -> dic
     # (5) 핵심: 제목에 회사·브랜드명이 반드시 있어야 함
     comp_hits = _hit(title, companies)
     if not comp_hits:
+        # AI 기본법 + 금융 맥락 — 회사명이 없어도 업계 동향으로 통과 (config topic_section.law_*)
+        law = _law_topic(title, cfg)
+        if law:
+            _ts = cfg["topic_section"]
+            article["menu_id"] = _ts["menu_id"]        # classify()가 '업계동향'으로 분류하도록
+            article["excluded"] = 0
+            article["exclude_reason"] = None
+            article["_needs_body_check"] = False
+            article["matched_keywords"] = ", ".join(law)
+            return article
         article["excluded"] = 1
         article["exclude_reason"] = "무관(제목에 대상 금융사 없음)"
         return article
