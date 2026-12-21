@@ -40,7 +40,7 @@ def rows(conn, limit_days: int | None = None):
         SELECT pub_date, company, fin_group, title, summary, press,
                COALESCE(NULLIF(naver_url, ''), original_url) AS url, run_id
         FROM articles
-        WHERE excluded = 0
+        WHERE excluded = 0 AND dup_of IS NULL
     """
     if limit_days:
         sql += " AND collected_at >= datetime('now', ?)"

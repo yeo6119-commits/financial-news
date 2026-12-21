@@ -313,6 +313,17 @@ def main():
         except Exception as e:
             print(f"  ⚠ 협력사 표기 정리 건너뜀: {e}")
 
+        #   화면에 이미 올라간 같은 사건 기사를 한 번에 정리한다 (설정 dedup.bulk_cleanup 라벨당 1회).
+        try:
+            bk = ddp.run_bulk_once(conn, cfg)
+            if bk:
+                print(f"화면의 같은 사건 기사 일괄 정리: {bk['note']}")
+                if bk["aborted"]:
+                    print("  ⚠ 안전 상한을 넘어 아무것도 내리지 않았다 — dedup.bulk_cleanup_max_ratio와 묶음을 점검할 것")
+            timer.lap("같은 사건 일괄 정리", (bk or {}).get("note", "해당 없음"))
+        except Exception as e:
+            print(f"  ⚠ 같은 사건 일괄 정리 건너뜀(다음 실행에서 다시 시도): {e}")
+
         live = final_live  # 이후 통계·HTML 코드는 최종 생존 리스트를 그대로 사용 (기존과 동일)
 
         # 제외 목록은 이번 회차분을 메모리에서 HTML로 바로 전달하므로

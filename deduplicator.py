@@ -511,8 +511,15 @@ def dedup_filled_summary(conn, cfg: dict, art_id: int):
     if not hit:
         return None
     pe, ov = hit
+    drop = _hide_as_dup(conn, x, pe, ov, cur_run)
+    conn.commit()
+    return drop
+
+
+def _hide_as_dup(conn, x: dict, pe: dict, ov: float, cur_run: int) -> dict:
+    """x를 pe(대표)의 중복으로 화면에서 내린다 — `dup_of`에 대표 id, 제외 로그에 사유. 커밋은 호출하는 쪽이 한다."""
     # 대표가 이번 회차 대기분이면 같은 회차 형식('중복')으로 — similar.py가 같은 회차 카드에만 연결한다
-    if pe["_run_id"] == cur_run:
+    if pe.get("_run_id") == cur_run:
         reason = "중복(요약기준 %.2f | 대표: %s)" % (ov, pe["title"][:26])
     else:
         reason = "기열람(요약 동일 사건 %.2f: %s)" % (ov, pe["title"][:24])
@@ -529,10 +536,132 @@ def dedup_filled_summary(conn, cfg: dict, art_id: int):
         if (lreason or "").endswith((x["title"] or "")[:n] + ")") and len(lreason) > n + 1:
             conn.execute("UPDATE excluded_log SET reason=? WHERE id=?",
                          (lreason[:-(n + 1)] + (pe["title"] or "")[:n] + ")", lid))
-    conn.commit()
     drop = {"title": x["title"], "press": x.get("press"), "pub_date": x.get("pub_date"), "exclude_reason": reason}
     LATE_DROPPED.append(drop)
     return drop
+
+
+def dedup_displayed_bulk(conn, cfg: dict, days: int = 60, dry_run: bool = False) -> dict:
+    """이미 화면에 올라간 같은 사건 기사를 한 번에 정리한다 — 요약 중복 판정이 도입되기 전(또는 청크 경계·요약 지연으로
+    놓친) 쌍이 대상이다. 같은 사건끼리 묶어 대표 1건만 남기고 나머지는 `dup_of`로 내린다(dedup_filled_summary와 같은 방식).
+
+    규칙: 새 기사 판정과 같은 규칙(_match_past: 기준선 + 완화 규칙)을 쓴다. 기준선은 게재일 ±cross_run_days일,
+    완화 규칙은 같은 날이고, 완화 규칙은 묶음 안 아무 멤버와 비교한다. 기준선 판정은 대표하고만 비교한다(체인 방지).
+    대표: 묶음기사가 아니고 → 본문 추출 성공 → 신뢰 매체 → 먼저 반영된 순 (새 기사 판정의 대표 우선순위와 같은 취향).
+    안전장치: 내릴 기사가 대상의 `dedup.bulk_cleanup_max_ratio`(기본 0.15)를 넘으면 아무것도 하지 않고 중단한다.
+    dry_run이면 DB를 바꾸지 않고 계획만 돌려준다.
+    반환: {"candidates": n, "clusters": [[(기사, 점수) ...]], "hidden": n, "aborted": bool}
+    """
+    dc = cfg.get("dedup", {})
+    thr = dc.get("summary_dup_threshold", 0.5)
+    span = dc.get("cross_run_days", 3)
+    try:
+        import filter as _flt
+        comp_kw = _flt.company_keywords(cfg)
+    except Exception:
+        comp_kw = []
+    from db import now_kst
+    cutoff = (now_kst() - timedelta(days=days)).date().isoformat()
+    rows = conn.execute(
+        """SELECT id, title, summary, company, pub_date, press, naver_url, original_url, run_id, extract_ok
+           FROM articles
+           WHERE delivered=1 AND excluded=0 AND dup_of IS NULL AND summary_ok=1 AND summary IS NOT NULL
+             AND substr(pub_date, 1, 10) >= ?""", (cutoff,)).fetchall()
+    arts = []
+    for r in rows:
+        a = dict(r)
+        a["url"] = a.get("naver_url") or a.get("original_url") or ""
+        a["_run_id"] = a["run_id"]
+        _prep_article(a, cfg, comp_kw)
+        try:
+            a["_day"] = date.fromisoformat((a.get("pub_date") or "")[:10])
+        except ValueError:
+            a["_day"] = None
+        arts.append(a)
+    res = {"candidates": len(arts), "clusters": [], "hidden": 0, "aborted": False}
+
+    def _rank(a):
+        press = a.get("press") or ""
+        return (1 if _ROUNDUP_RE.search(a.get("title") or "") else 0,
+                0 if a.get("extract_ok") else 1,
+                0 if any(p in press for p in TRUSTED_PRESS) else 1,
+                a["id"])
+    arts.sort(key=_rank)
+
+    clusters: list[list[dict]] = []          # 각 묶음의 [0]이 대표
+    by_stem: dict = {}                       # 회사 어간 → 묶음 번호들
+    for a in arts:
+        if not a["_comp_hits"] or a["_day"] is None:
+            clusters.append([a])
+            continue
+        hit = None
+        seen = set()
+        for stem in a["_comp_hits"]:
+            for ci in by_stem.get(stem, ()):
+                if ci in seen:
+                    continue
+                seen.add(ci)
+                cl = clusters[ci]
+                rep = cl[0]
+                if rep["_day"] is not None and abs((a["_day"] - rep["_day"]).days) <= span:
+                    h = _match_past(a, [rep], thr, dc)
+                    if h:
+                        hit = (ci, h[1])
+                        break
+                for m in cl:                 # 완화 규칙은 묶음 안 아무 멤버와든 (같은 날·같은 회사)
+                    if m["_day"] == a["_day"] and (a["_comp_hits"] & m["_comp_hits"]):
+                        ov = _relaxed_overlap(a, m, dc)
+                        if ov is not None:
+                            hit = (ci, ov)
+                            break
+                if hit:
+                    break
+            if hit:
+                break
+        if hit:
+            clusters[hit[0]].append(a)
+            a["_bulk_ov"] = hit[1]
+        else:
+            clusters.append([a])
+            for stem in a["_comp_hits"]:
+                by_stem.setdefault(stem, []).append(len(clusters) - 1)
+    multi = [cl for cl in clusters if len(cl) > 1]
+    res["clusters"] = [[(m, m.get("_bulk_ov")) for m in cl] for cl in multi]
+    res["hidden"] = sum(len(cl) - 1 for cl in multi)
+    if res["hidden"] > len(arts) * dc.get("bulk_cleanup_max_ratio", 0.15):
+        res["aborted"] = True
+        return res
+    if dry_run:
+        return res
+    cur_run = conn.execute("SELECT MAX(id) FROM runs").fetchone()[0]
+    for cl in multi:
+        rep = cl[0]
+        for m in cl[1:]:
+            _hide_as_dup(conn, m, rep, m.get("_bulk_ov") or 0.0, cur_run)
+    conn.commit()
+    return res
+
+
+def run_bulk_once(conn, cfg: dict):
+    """설정 `dedup.bulk_cleanup`에 라벨이 있고 그 라벨의 완료 표지(maintenance)가 없을 때만 일괄 정리를 한 번 한다.
+    다시 하고 싶으면 라벨을 바꾼다. 실패하면 표지를 남기지 않아 다음 실행에서 다시 시도한다(정리는 멱등).
+    안전 상한에 걸려 중단됐으면 표지에 '중단'을 남겨 매 실행 반복하지 않는다. 결과 dict 또는 None(할 일 없음)."""
+    dc = cfg.get("dedup", {})
+    label = dc.get("bulk_cleanup")
+    if not label:
+        return None
+    key = "bulk_dedup:%s" % label
+    if conn.execute("SELECT 1 FROM maintenance WHERE key=?", (key,)).fetchone():
+        return None
+    from db import now_kst
+    res = dedup_displayed_bulk(conn, cfg, days=dc.get("bulk_cleanup_days", 60))
+    note = ("중단: 내릴 기사 %d건이 대상 %d건의 상한을 넘음" % (res["hidden"], res["candidates"])
+            if res["aborted"] else "대상 %d건 중 %d건을 %d개 묶음에서 내림" % (res["candidates"], res["hidden"], len(res["clusters"])))
+    conn.execute("INSERT OR REPLACE INTO maintenance(key, done_at, note) VALUES (?,?,?)",
+                 (key, now_kst().isoformat(), note))
+    conn.commit()
+    res["note"] = note
+    return res
 
 
 def dedup_before_summary(articles: list[dict], cfg: dict, conn=None) -> dict:

@@ -58,6 +58,12 @@ CREATE TABLE IF NOT EXISTS excluded_log (
     pub_date TEXT,
     collected_at TEXT NOT NULL
 );
+-- 한 번만 하는 정리 작업의 완료 표지 (예: 화면에 있는 같은 사건 기사 일괄 정리). 같은 key는 다시 하지 않는다.
+CREATE TABLE IF NOT EXISTS maintenance (
+    key TEXT PRIMARY KEY,
+    done_at TEXT NOT NULL,
+    note TEXT
+);
 CREATE INDEX IF NOT EXISTS idx_exlog_run ON excluded_log(run_id);
 CREATE INDEX IF NOT EXISTS idx_exlog_at ON excluded_log(collected_at);
 
