@@ -255,7 +255,7 @@ def main():
                       + (f"  ⏱ 느림 {_fmt(dt)}" if dt >= SLOW_SUM else ""))
 
             before_sum_dedup = len(chunk)
-            ddp.dedup_by_summary(chunk, cfg, conn)
+            ddp.dedup_by_summary(chunk, cfg, conn, prior=final_live)   # 같은 회차의 앞 청크도 대조 대상
             chunk = [it for it in chunk if not it.get("excluded")]
             if before_sum_dedup != len(chunk):
                 print(f"  요약 기반 중복 제거: {before_sum_dedup}건 → {len(chunk)}건 (이 청크)")

@@ -108,6 +108,10 @@ deny filter.py     '"결제", "QR"'          "BODY_CORE에 '결제' 단독 없�
 
 need deduplicator.py "회사 충돌 검사를 맨 앞에" "매칭함수 순서(회사충돌 최우선)"
 need deduplicator.py "if acomp and pcomp and not" "회차간 판정 회사충돌 가드"
+need deduplicator.py "def _relaxed_overlap"  "요약 중복 완화 규칙(같은 날·같은 회사: 공통 숫자·제목 겹침)"
+need config.yaml   "summary_dup_relaxed:"  "요약 중복 완화 임계"
+need main.py       "prior=final_live"       "같은 회차 앞 청크도 요약 중복 대조"
+deny deduplicator.py "if len(cands) < 2:"   "후보 1건이어도 과거 대조(조기 반환 금지)"
 need config.yaml   "summary_dup_threshold: 0.40" "요약중복 임계 실측조정(0.5→0.40)"
 need extractor.py  "attempt in range(3)" "접속실패 최대 3회 시도·10초(Actions 간헐 지연 흡수)"
 need retry_extract.py "접속 실패"         "본문 접속 실패 기사 다음 실행에서 재추출(유료·구조 문제는 제외)"

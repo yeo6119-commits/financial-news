@@ -232,8 +232,43 @@ def _company_stems(title: str, comp_kw: list) -> set:
     return stems
 
 
-def dedup_by_summary(articles: list[dict], cfg: dict, conn=None) -> None:
+# 요약 겹침이 기준선(summary_dup_threshold)에 못 미쳐도 같은 사건으로 보는 보조 신호 —
+#   같은 날·같은 회사 기사끼리, 요약 겹침이 완화 기준(summary_dup_relaxed) 이상이면서
+#     (a) 요약에 같은 구체 숫자가 2개 이상 겹치거나  (b) 제목의 내용 토큰도 겹칠 때.
+#   실측(2026-12-21, 12월 화면 기사 같은 날·같은 회사 799쌍): 우리은행 AI 에이전트 도입 기사 4건이
+#   요약 겹침 0.36~0.37로 기준(0.40) 바로 아래라 모두 살아남았다. 이 쌍들은 '10영업일·6영업일' 같은
+#   숫자를 공통으로 담고 있었다. (a)로 14쌍 중 12쌍, (b)로 7쌍 중 6쌍이 같은 사건이었다.
+#   병합돼도 대표 카드의 '비슷한 기사'로 남으므로 기사가 사라지지는 않는다.
+_FACT_TRIVIAL_RE = re.compile(r"\d{1,2}|\d{4}년?|\d+(?:월|일|분기|위|차)")
+
+
+def _fact_tokens(toks: set) -> set:
+    """요약 토큰 중 구체 숫자(금액·건수·기간 등). 연·월·일·분기·순위·차수와 한두 자리 숫자는 뺀다."""
+    return {t for t in toks if re.search(r"\d", t) and not _FACT_TRIVIAL_RE.fullmatch(t)}
+
+
+def _relaxed_overlap(a: dict, b: dict, dc: dict):
+    """완화 규칙으로 두 기사가 같은 사건이면 요약 겹침 값을, 아니면 None.
+    같은 날·같은 회사인지는 호출하는 쪽이 이미 확인했다고 본다."""
+    relaxed = dc.get("summary_dup_relaxed", 0)
+    if not relaxed:
+        return None
+    ov = token_overlap(a["_sum_tokens"], b["_sum_tokens"])
+    if ov < relaxed:
+        return None
+    if len(_fact_tokens(a["_sum_tokens"]) & _fact_tokens(b["_sum_tokens"])) >= dc.get("summary_dup_min_facts", 2):
+        return ov
+    if content_overlap(a["_ttok"], b["_ttok"], a["_tcomp"], b["_tcomp"]) >= dc.get("summary_dup_title_overlap", 0.30):
+        return ov
+    return None
+
+
+def dedup_by_summary(articles: list[dict], cfg: dict, conn=None, prior=None) -> None:
     """요약 완료 후 2차 중복 판정 — 제목만으론 못 잡는 '같은 사건, 다른 제목'을 잡는다.
+
+    prior: 같은 회차에서 앞서 처리돼 이미 저장된 청크의 기사들. delivered는 회차가 끝나야 켜지므로
+    DB 조회만으로는 이 기사들이 '과거'로 보이지 않는다. 실측(2026-12): 같은 회차 안에서 청크(40건)를
+    넘어 갈라진 같은 사건 기사가 그대로 화면에 남았다(KB증권·토스뱅크·우리은행 해킹 등 요약 겹침 0.45~0.52).
 
     실측(2026-07-26): "KB국민, JP모건 키넥시스 활용 송금 서비스 출시" vs
     "KB국민은행, 블록체인 기반 국제결제망으로 기업결제 서비스 혁신" — 제목 토큰
@@ -245,7 +280,8 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None) -> None:
     묶는다. 이미 검증(2026-07-24 세션)에서 회사 무관 조건으로는 15쌍 중 1쌍이
     오병합됐으나, 이번엔 시간 여유가 없어 같은 조건(같은 회사)만 우선 반영한다.
     """
-    thr = cfg["dedup"].get("summary_dup_threshold", 0.5)
+    dc = cfg["dedup"]
+    thr = dc.get("summary_dup_threshold", 0.5)
     try:
         import filter as _flt
         comp_kw = _flt.company_keywords(cfg)
@@ -254,7 +290,9 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None) -> None:
 
     cands = [a for a in articles if not a.get("excluded") and a.get("summary_ok")
              and a.get("summary")]
-    if len(cands) < 2:
+    # 후보가 1건이어도 과거 기사와의 대조는 해야 한다. 예전엔 2건 미만이면 여기서 바로 반환해
+    # 새 기사가 적은 회차(대부분의 정기 실행)에서는 회차 간 요약 대조가 통째로 생략됐다.
+    if not cands:
         return
 
     def summ_tokens(a):
@@ -264,22 +302,35 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None) -> None:
     for a in cands:
         a["_sum_tokens"] = summ_tokens(a)
         a["_comp_hits"] = _company_stems(a.get("title"), comp_kw)
+        a["_ttok"] = title_tokens(normalize_title(a.get("title") or "", cfg))
+        a["_tcomp"] = company_token_set(a.get("title") or "", comp_kw, cfg)
 
     cands.sort(key=_score, reverse=True)
     clusters: list[list[dict]] = []
     for a in cands:
-        placed = False
+        hit = None                     # (클러스터, 겹침 값)
         for cl in clusters:
             rep = cl[0]
-            if not same_day(a, rep):
-                continue
-            if not (a["_comp_hits"] & rep["_comp_hits"]):
-                continue
-            if token_overlap(a["_sum_tokens"], rep["_sum_tokens"]) >= thr:
-                cl.append(a)
-                placed = True
+            # 기준선 이상이면 대표와의 겹침으로 합류 (기존 규칙)
+            if same_day(a, rep) and (a["_comp_hits"] & rep["_comp_hits"]):
+                ov = token_overlap(a["_sum_tokens"], rep["_sum_tokens"])
+                if ov >= thr:
+                    hit = (cl, ov)
+                    break
+            # 완화 규칙(숫자·제목 보조 신호)은 묶음 안 아무 멤버와든 — 같은 사건 기사가
+            #   대표와는 표현이 멀어도 다른 멤버와는 가까운 경우가 흔하다(행장 인터뷰 기사 등).
+            for m in cl:
+                if same_day(a, m) and (a["_comp_hits"] & m["_comp_hits"]):
+                    ov = _relaxed_overlap(a, m, dc)
+                    if ov is not None:
+                        hit = (cl, ov)
+                        break
+            if hit:
                 break
-        if not placed:
+        if hit:
+            hit[0].append(a)
+            a["_cl_ov"] = hit[1]
+        else:
             clusters.append([a])
 
     for cl in clusters:
@@ -288,7 +339,9 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None) -> None:
         rep = cl[0]
         rep.setdefault("_dup_members", [])
         for dup in cl[1:]:
-            ov = token_overlap(dup["_sum_tokens"], rep["_sum_tokens"])
+            ov = dup.pop("_cl_ov", None)
+            if ov is None:
+                ov = token_overlap(dup["_sum_tokens"], rep["_sum_tokens"])
             dup["excluded"] = 1
             dup["exclude_reason"] = "중복(요약기준 %.2f | 대표: %s)" % (ov, rep["title"][:26])
             dup["_dup_ref"] = rep["title"]
@@ -308,47 +361,67 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None) -> None:
     # --- 회차 간: 과거 delivered 기사의 요약과 대조 ---
     #   제목 토큰은 한국어 복합명사 때문에 '블록체인망 vs 블록체인'을 못 잡는다.
     #   요약은 개조식으로 정규화돼 있어 같은 사건이면 핵심 사실이 그대로 겹친다.
-    if conn is None:
+    if conn is None and not prior:
         return
-    try:
-        past = dbm.find_delivered_summaries(conn, days=cfg["dedup"].get("cross_run_days", 3))
-    except Exception:
-        return
+    past = []
+    if conn is not None:
+        try:
+            past = [dict(p) for p in dbm.find_delivered_summaries(conn, days=dc.get("cross_run_days", 3))]
+        except Exception:
+            past = []
+    # 같은 회차의 앞 청크 — 아직 delivered가 아니라 DB 조회에는 안 잡힌다
+    for p in (prior or []):
+        if p.get("excluded") or not p.get("summary_ok") or not p.get("summary"):
+            continue
+        past.append({"title": p.get("title"), "summary": p["summary"], "company": p.get("company"),
+                     "pub_date": p.get("pub_date"),
+                     "url": p.get("naver_url") or p.get("original_url") or ""})
     if not past:
         return
     past_info = []
     for p in past:
         flat = (p["summary"] or "").replace("\n", " ")
-        past_info.append((title_tokens(normalize_title(flat, cfg)),
-                          _company_stems(p["title"], comp_kw),
-                          p["title"], p["company"], p["pub_date"], p["url"]))
+        past_info.append({
+            "_sum_tokens": title_tokens(normalize_title(flat, cfg)),
+            "_comp_hits": _company_stems(p["title"], comp_kw),
+            "_ttok": title_tokens(normalize_title(p["title"] or "", cfg)),
+            "_tcomp": company_token_set(p["title"] or "", comp_kw, cfg),
+            "title": p["title"], "company": p["company"], "pub_date": p["pub_date"], "url": p["url"]})
     for a in articles:
         if a.get("excluded") or not a.get("_sum_tokens"):
             continue
-        for ptok, pcomp, ptitle, pcompany, pdate, purl in past_info:
-            if not (a["_comp_hits"] & pcomp):
+        for pe in past_info:
+            if not (a["_comp_hits"] & pe["_comp_hits"]):
                 continue
-            ov = token_overlap(a["_sum_tokens"], ptok)
-            if ov >= thr:
-                a["excluded"] = 1
-                a["exclude_reason"] = "기열람(요약 동일사건 %.2f: %s)" % (ov, ptitle[:24])
-                a["_dup_ref"] = ptitle
-                a["_dup_ref_company"] = pcompany
-                a["_dup_ref_date"] = pdate
-                a["_dup_ref_url"] = purl
-                a["_dup_score"] = ov
-                # 이 기사가 배치 클러스터의 대표였다면 멤버들도 함께 기열람 처리.
-                #   안 그러면 대표만 사라지고 멤버들이 별도 사건처럼 남는다.
-                for m in a.pop("_dup_members", []):
-                    for sib in articles:
-                        if sib is a or sib.get("_dup_ref") != a["title"]:
-                            continue
-                        sib["_dup_ref"] = ptitle
-                        sib["_dup_ref_company"] = pcompany
-                        sib["_dup_ref_date"] = pdate
-                        sib["_dup_ref_url"] = purl
-                a["_dup_members"] = []
-                break
+            ov = token_overlap(a["_sum_tokens"], pe["_sum_tokens"])
+            if ov < thr:
+                # 완화 규칙은 같은 날일 때만 (기준선 이상은 날짜 무관 — 기존 규칙)
+                if not same_day(a, pe):
+                    continue
+                ov = _relaxed_overlap(a, pe, dc)
+                if ov is None:
+                    continue
+            ptitle, pcompany, pdate, purl = pe["title"], pe["company"], pe["pub_date"], pe["url"]
+            a["excluded"] = 1
+            # similar.py가 '동일 사건 <점수>: <제목>' 형식으로 읽는다 — 붙여 쓰면 '비슷한 기사'에 연결되지 않는다
+            a["exclude_reason"] = "기열람(요약 동일 사건 %.2f: %s)" % (ov, ptitle[:24])
+            a["_dup_ref"] = ptitle
+            a["_dup_ref_company"] = pcompany
+            a["_dup_ref_date"] = pdate
+            a["_dup_ref_url"] = purl
+            a["_dup_score"] = ov
+            # 이 기사가 배치 클러스터의 대표였다면 멤버들도 함께 기열람 처리.
+            #   안 그러면 대표만 사라지고 멤버들이 별도 사건처럼 남는다.
+            for m in a.pop("_dup_members", []):
+                for sib in articles:
+                    if sib is a or sib.get("_dup_ref") != a["title"]:
+                        continue
+                    sib["_dup_ref"] = ptitle
+                    sib["_dup_ref_company"] = pcompany
+                    sib["_dup_ref_date"] = pdate
+                    sib["_dup_ref_url"] = purl
+            a["_dup_members"] = []
+            break
 
 
 def dedup_before_summary(articles: list[dict], cfg: dict, conn=None) -> dict:
