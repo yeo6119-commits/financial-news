@@ -203,11 +203,18 @@ STOCK_REPORT_WORD_RE = re.compile(
     _BROKER + r'.{0,30}' + _RPT_WORDS + r'|' + _RPT_WORDS + r'.{0,30}' + _BROKER)
 
 
+# (4) 제목 끝에 '-증권사' 꼬리 — 애널리스트 노트 형식.
+#     예: "SKT, AI 악재 선반영…배당 확대 기대-하나증권" / "LG전자, 냉각사업 가치 재평가 기대-iM증권"
+#     (한자 약칭 '-하나證'을 한글로 바꿔 판정하게 되면서 이 형식이 통과하기 시작해 추가)
+STOCK_REPORT_TAIL_RE = re.compile(r'.{6,}[-\u2013\u2014]\s*' + _BROKER + r'\s*$')
+
+
 def is_broker_report(title: str) -> bool:
     """증권사가 타 종목을 평가하는 리포트 기사인가."""
     return bool(STOCK_REPORT_RE.search(title)
                 or STOCK_REPORT_LEAD_RE.search(title)
-                or STOCK_REPORT_WORD_RE.search(title))
+                or STOCK_REPORT_WORD_RE.search(title)
+                or STOCK_REPORT_TAIL_RE.search(title))
 
 # 인사·부고·동정 — 디지털·AI 사안 아님
 #   '인사'는 '인사이트', '인사말'에도 들어가므로 대괄호 태그/명시 표현만 매칭
@@ -418,6 +425,51 @@ def _policy_screen(article: dict, cfg: dict) -> dict:
     return article
 
 
+_HANJA_RE = re.compile(r"[銀證]")
+
+
+def normalize_title(title: str, cfg: dict = None) -> str:
+    """한자 약칭(우리銀·KB證)을 한글(우리은행·KB증권)로 — 판정 전용(표시 제목은 그대로).
+    config hanja_aliases에 적은 것(NH證→NH투자증권)을 먼저, 나머지는 銀→은행·證→증권."""
+    if not title or not _HANJA_RE.search(title):
+        return title
+    aliases = (cfg or {}).get("hanja_aliases") or {}
+    for k in sorted(aliases, key=len, reverse=True):
+        title = title.replace(k, aliases[k])
+    return title.replace("銀", "은행").replace("證", "증권")
+
+
+def _unwanted_topic(title: str, cfg: dict) -> str:
+    """사용자가 보지 않기로 한 주제(해킹·디지털자산)면 제외 사유를, 아니면 ''를 돌려준다.
+    해킹은 예외 없음. 디지털자산은 제목에 AI 계열 단어가 함께 있으면 AI 기사로 보고 남긴다."""
+    f = cfg.get("filters") or {}
+    hk = _hit(title, f.get("hacking_exclude") or [])
+    if hk:
+        return "해킹(%s)" % hk[0]
+    for pat in f.get("digital_asset_exclude") or []:
+        m = re.search(pat, title)
+        if m:
+            if _hit(title, f.get("digital_asset_keep_if") or []):
+                return ""
+            return "디지털자산(%s)" % m.group()[:10]
+    return ""
+
+
+def _rule_topic(title: str, cfg: dict) -> list:
+    """topic_section.keyword_rules — 용어 + 맥락어(없으면 용어만)가 제목에 있으면 [용어, 맥락어]를 돌려준다."""
+    ts = cfg.get("topic_section") or {}
+    if not ts.get("enabled"):
+        return []
+    for r in ts.get("keyword_rules") or []:
+        term = _hit(title, r.get("terms") or [])
+        if not term:
+            continue
+        ctx = _hit(title, r.get("context") or [])
+        if ctx or not r.get("context"):
+            return [term[0]] + ctx[:1]
+    return []
+
+
 def _law_topic(title: str, cfg: dict) -> list:
     """제목에 'AI 기본법' 류 법 이름과 금융 맥락어가 함께 있으면 [법이름, 맥락어]를, 아니면 []를 돌려준다.
     topic_section이 꺼져 있거나 설정이 없으면 항상 []."""
@@ -482,8 +534,15 @@ def _topic_screen(article: dict, cfg: dict) -> dict:
 
 
 def prescreen(article: dict, cfg: dict, companies: list, relevance: list) -> dict:
-    title = article.get("title", "")
+    title = normalize_title(article.get("title", ""), cfg)   # 한자 약칭을 한글로(판정 전용)
     f = cfg["filters"]
+
+    # (-1) 해킹·디지털자산 — 사용자가 보지 않기로 한 주제. 업계동향·정책 경로보다 먼저 거른다.
+    unwanted = _unwanted_topic(title, cfg)
+    if unwanted:
+        article["excluded"] = 1
+        article["exclude_reason"] = "무관(%s)" % unwanted
+        return article
 
     # 업계 동향 기사는 전용 판정 (회사명 불필요). enabled일 때만.
     _ts = cfg.get("topic_section", {})
@@ -605,7 +664,7 @@ def prescreen(article: dict, cfg: dict, companies: list, relevance: list) -> dic
     comp_hits = _hit(title, companies)
     if not comp_hits:
         # AI 기본법 + 금융 맥락 — 회사명이 없어도 업계 동향으로 통과 (config topic_section.law_*)
-        law = _law_topic(title, cfg)
+        law = _law_topic(title, cfg) or _rule_topic(title, cfg)
         if law:
             _ts = cfg["topic_section"]
             article["menu_id"] = _ts["menu_id"]        # classify()가 '업계동향'으로 분류하도록

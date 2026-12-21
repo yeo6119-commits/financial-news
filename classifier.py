@@ -8,7 +8,7 @@
 # =============================================================
 from collections import Counter
 
-from filter import strip_lead_noise
+from filter import strip_lead_noise, normalize_title
 
 # Tier2 세부 그룹을 묶는 상위 메뉴 (B안: 탭은 그룹 단위)
 TIER2_MENU = {
@@ -120,6 +120,13 @@ def build_index(cfg: dict) -> list:
         "신한라이프생명": "신한라이프",
     }
     by_name = {c: (mid, sub, sec) for c, mid, sub, sec in idx}
+    # 그룹 약칭 — 소속 그룹으로 분류하되 sector는 '그룹'(계열사가 함께 나오면 계열사 우선)
+    for alias, full in {"JB금융": "JB금융그룹", "BNK금융": "BNK금융그룹",
+                        "iM금융": "iM금융그룹", "한화금융": "한화생명"}.items():
+        if alias not in by_name and full in by_name:
+            mid, sub, _sec = by_name[full]
+            idx.append((alias, mid, sub, "그룹"))
+            by_name[alias] = (mid, sub, "그룹")
     for alias, full in ALIAS_TO_FULL.items():
         if alias in by_name or full not in by_name:
             continue
@@ -142,7 +149,7 @@ def _match(text: str, idx: list) -> list:
 
 
 def classify(article: dict, cfg: dict, idx: list) -> dict:
-    title = article.get("title", "")
+    title = normalize_title(article.get("title", ""), cfg)   # 한자 약칭(우리銀)도 회사로 인식
     body = article.get("body") or ""
     head = strip_lead_noise(body[:900])[:500]   # 이미지 설명·위젯의 'AI'로 라벨이 붙지 않게
 
