@@ -270,6 +270,10 @@ deny config.yaml     "terms: \[금융위"              "keyword_rules에 '금융
 need config.yaml     "law_terms:"                  "AI 기본법 통과 규칙의 법 이름 목록"
 deny config.yaml     "    - AI 규제"                 "law_terms에 'AI 규제' 일반어 금지(코스피 시황이 딸려 옴)"
 deny config.yaml     "    - AI법"                    "law_terms에 'AI법' 일반어 금지('국방AI법안'이 딸려 옴)"
+need config.yaml     "name: AI업권"                "회사명 없는 업권 AI 기사(美은행들·카드업계 등)를 업계동향으로 통과"
+need config.yaml     "ignore: \[금융사기"           "AI업권 규칙에서 '금융사기·금융사고' 글자 겹침을 지움"
+need filter.py       "r.get(\"ignore\")"            "keyword_rules의 ignore 적용"
+need config.yaml     "^    - 은행들 "                 "업계동향 검색 경로의 업권어에 '은행들'"
 
 echo "────────────────────────────────────────────"
 # 문법 검사

@@ -461,10 +461,14 @@ def _rule_topic(title: str, cfg: dict) -> list:
     if not ts.get("enabled"):
         return []
     for r in ts.get("keyword_rules") or []:
-        term = _hit(title, r.get("terms") or [])
+        # ignore: 용어·맥락어가 글자만 겹치는 말('금융사' ⊂ '금융사기', 'AI' ⊂ 'AIA')은 지우고 본다
+        text = title
+        for word in r.get("ignore") or []:
+            text = text.replace(word, " ")
+        term = _hit(text, r.get("terms") or [])
         if not term:
             continue
-        ctx = _hit(title, r.get("context") or [])
+        ctx = _hit(text, r.get("context") or [])
         if ctx or not r.get("context"):
             return [term[0]] + ctx[:1]
     return []
