@@ -274,6 +274,7 @@ need config.yaml     "name: AI업권"                "회사명 없는 업권 AI
 need config.yaml     "ignore: \[금융사기"           "AI업권 규칙에서 '금융사기·금융사고' 글자 겹침을 지움"
 need filter.py       "r.get(\"ignore\")"            "keyword_rules의 ignore 적용"
 need config.yaml     "^    - 은행들 "                 "업계동향 검색 경로의 업권어에 '은행들'"
+need filter.py       "rule = _law_topic(norm, cfg) or _rule_topic(norm, cfg)"  "업계동향 검색으로 잡힌 기사에도 법·키워드 규칙 적용"
 
 echo "────────────────────────────────────────────"
 # 문법 검사

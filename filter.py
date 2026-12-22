@@ -531,6 +531,16 @@ def _topic_screen(article: dict, cfg: dict) -> dict:
         article["matched_keywords"] = ", ".join(
             dict.fromkeys(has_sector[:2] + has_digital[:2]))
         return article
+    # 법·키워드 규칙은 어느 검색으로 잡혔든 똑같이 적용한다. 회사명 검색 경로에만 있으면
+    #   업계동향 검색으로 잡힌 "금감원, 법률 AI 도입"이 '업권어 없음'으로 버려진다.
+    norm = normalize_title(title, cfg)
+    rule = _law_topic(norm, cfg) or _rule_topic(norm, cfg)
+    if rule:
+        article["excluded"] = 0
+        article["exclude_reason"] = None
+        article["_needs_body_check"] = False
+        article["matched_keywords"] = ", ".join(rule)
+        return article
     article["excluded"] = 1
     article["exclude_reason"] = ("무관(업계동향이나 업권어 없음)" if not has_sector
                                  else "무관(업계동향이나 디지털 맥락 없음)")
