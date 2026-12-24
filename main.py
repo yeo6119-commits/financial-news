@@ -254,6 +254,14 @@ def main():
                 print(f"  요약 {processed}/{total_live} {mark}: {it['title'][:40]}"
                       + (f"  ⏱ 느림 {_fmt(dt)}" if dt >= SLOW_SUM else ""))
 
+            #   제목으로는 모르던 시상 기사 — 요약 첫 줄(핵심)이 수상이면 내린다. 중복 판정 전에 해야 대표로 안 뽑힌다.
+            for it in chunk:
+                if flt.award_summary(it.get("summary"), cfg):
+                    it["excluded"] = 1
+                    it["exclude_reason"] = "무관(시상)"
+                    print(f"  시상 기사 제외(요약 기준): {it['title'][:40]}")
+            chunk = [it for it in chunk if not it.get("excluded")]
+
             before_sum_dedup = len(chunk)
             ddp.dedup_by_summary(chunk, cfg, conn, prior=final_live)   # 같은 회차의 앞 청크도 대조 대상
             chunk = [it for it in chunk if not it.get("excluded")]
@@ -312,6 +320,15 @@ def main():
                 print(f"  빈 협력사 표기 '(w/없음)' 정리: {cp}건")
         except Exception as e:
             print(f"  ⚠ 협력사 표기 정리 건너뜀: {e}")
+
+        #   화면에 이미 올라간 시상 기사를 한 번 내린다 (설정 filters.award_cleanup 라벨당 1회).
+        #   같은 사건 일괄 정리보다 먼저 — 시상 기사가 대표로 뽑히지 않게.
+        try:
+            aw = ddp.run_award_cleanup_once(conn, cfg)
+            if aw is not None:
+                print(f"화면의 시상 기사 정리: {aw}건 내림")
+        except Exception as e:
+            print(f"  ⚠ 시상 기사 정리 건너뜀(다음 실행에서 다시 시도): {e}")
 
         #   화면에 이미 올라간 같은 사건 기사를 한 번에 정리한다 (설정 dedup.bulk_cleanup 라벨당 1회).
         try:

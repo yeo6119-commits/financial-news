@@ -11,6 +11,7 @@ import os
 import sys
 from datetime import datetime
 
+import filter as flt
 import foreign_store as store
 import html_generator as hg
 
@@ -250,9 +251,44 @@ def render(days: list, companies: list, out_path: str = OUT_FILE, generated_at: 
     return out_path
 
 
+def hide_awards(days: list, cfg: dict) -> list:
+    """이미 저장된 시상 기사는 카드 대신 제외 목록에 보인다. 저장 파일은 건드리지 않는다(설정을 끄면 돌아온다)."""
+    for d in days:
+        keep = []
+        for a in d["articles"]:
+            if flt.award_summary(a.get("summary"), cfg) or (
+                    cfg.get("filters", {}).get("award_exclude") and flt.AWARD_EN_RE.search(a.get("title") or "")):
+                d.setdefault("dropped", []).append({"title": a["title"], "company": a["company"],
+                                                    "press": a.get("press", ""), "url": a.get("url", ""),
+                                                    "reason": "시상 기사", "at": a.get("collected_at", "")})
+            else:
+                keep.append(a)
+        d["articles"] = keep
+    return days
+
+
+def hide_repeats(days: list, root: str = store.DATA_DIR) -> list:
+    """이미 저장된 재수록분은 카드를 내지 않는다(처음 반영한 카드만). 저장 파일은 건드리지 않는다.
+    주소가 같으면 조용히(같은 기사), 주소는 다르고 제목만 같으면 제외 목록에 남긴다."""
+    again = store.repeats(root)
+    for d in days:
+        keep = []
+        for a in d["articles"]:
+            why = again.get((d["date"], a.get("id")))
+            if not why:
+                keep.append(a)
+            elif why == "title":
+                d.setdefault("dropped", []).append({"title": a["title"], "company": a["company"],
+                                                    "press": a.get("press", ""), "url": a.get("url", ""),
+                                                    "reason": "이미 반영된 기사와 같은 사건(같은 제목)",
+                                                    "at": a.get("collected_at", "")})
+        d["articles"] = keep
+    return days
+
+
 def build(cfg: dict, root: str = store.DATA_DIR, out_path: str = OUT_FILE) -> str:
     fc = cfg.get("foreign", {})
-    days = store.load_days(60, root)
+    days = hide_awards(hide_repeats(store.load_days(60, root), root), cfg)
     now = datetime.now(store.KST)
     return render(days, [c["name"] for c in fc.get("companies", [])], out_path,
                   generated_at=now.strftime("%Y-%m-%d %H:%M"), limits=fc)

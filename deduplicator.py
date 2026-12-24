@@ -555,12 +555,18 @@ def dedup_filled_summary(conn, cfg: dict, art_id: int):
     이 기사가 다른 기사들의 대표였다면 그 기사들의 참조도 새 대표로 옮긴다.
     """
     dc = cfg.get("dedup", {})
-    if not dc.get("backfill_dedup", True):
-        return None
     row = conn.execute(
         """SELECT id, title, summary, summary_ok, company, pub_date, press, naver_url, original_url, run_id, dup_of
            FROM articles WHERE id=?""", (art_id,)).fetchone()
     if not row or row["dup_of"] is not None or not row["summary_ok"] or not row["summary"]:
+        return None
+    import filter as _flt
+    if _flt.award_summary(row["summary"], cfg):        # 요약이 채워지고 보니 시상 기사
+        drop = _hide_as_award(conn, dict(row), conn.execute("SELECT MAX(id) FROM runs").fetchone()[0])
+        LATE_DROPPED.append(drop)
+        conn.commit()
+        return drop
+    if not dc.get("backfill_dedup", True):
         return None
     x = dict(row)
     x["url"] = x.get("naver_url") or x.get("original_url") or ""
@@ -760,6 +766,51 @@ def run_bulk_once(conn, cfg: dict):
     conn.commit()
     res["note"] = note
     return res
+
+
+def run_award_cleanup_once(conn, cfg: dict):
+    """화면에 이미 올라간 시상 기사를 한 번 내린다(설정 `filters.award_cleanup` 라벨당 1회).
+
+    제목과 저장된 요약 첫 줄로 판정한다. 행은 지우지 않고 `dup_of=0`(대표 없음)으로 숨긴다 — `delivered=1`이
+    남아 같은 URL이 다시 수집되지 않고, 되돌리려면 NULL로 바꾸면 된다.
+    반환: 내린 건수, 할 일이 없으면 None."""
+    label = (cfg.get("filters") or {}).get("award_cleanup")
+    if not label:
+        return None
+    key = "award:%s" % label
+    if conn.execute("SELECT 1 FROM maintenance WHERE key=?", (key,)).fetchone():
+        return None
+    import filter as _flt
+    from db import now_kst
+    rows = conn.execute(
+        """SELECT id, title, summary, press, pub_date, naver_url, original_url FROM articles
+           WHERE delivered=1 AND excluded=0 AND dup_of IS NULL""").fetchall()
+    hits = [dict(r) for r in rows
+            if _flt.award_title(_flt.normalize_title(r["title"] or "", cfg), cfg)
+            or _flt.award_summary(r["summary"], cfg)]
+    note = "%d건 내림" % len(hits)
+    if len(hits) > len(rows) * cfg.get("dedup", {}).get("bulk_cleanup_max_ratio", 0.15):
+        note, hits = "중단: 내릴 기사 %d건이 상한을 넘음" % len(hits), []
+    cur_run = conn.execute("SELECT MAX(id) FROM runs").fetchone()[0]
+    for a in hits:
+        LATE_DROPPED.append(_hide_as_award(conn, a, cur_run))
+    conn.execute("INSERT OR REPLACE INTO maintenance(key, done_at, note) VALUES (?,?,?)",
+                 (key, now_kst().isoformat(), note))
+    conn.commit()
+    return len(hits)
+
+
+def _hide_as_award(conn, a: dict, cur_run: int) -> dict:
+    """시상 기사를 화면에서 내린다 — `dup_of=0`(대표 없음)과 제외 로그. 커밋은 호출하는 쪽이 한다."""
+    from db import now_kst
+    reason = "무관(시상)"
+    url = a.get("url") or a.get("naver_url") or a.get("original_url") or ""
+    conn.execute("UPDATE articles SET dup_of=0 WHERE id=?", (a["id"],))
+    conn.execute(
+        """INSERT INTO excluded_log (run_id, title, url, press, reason, pub_date, collected_at)
+           VALUES (?,?,?,?,?,?,?)""",
+        (cur_run, a["title"], url, a.get("press"), reason, a.get("pub_date"), now_kst().isoformat()))
+    return {"title": a["title"], "press": a.get("press"), "pub_date": a.get("pub_date"), "exclude_reason": reason}
 
 
 def dedup_before_summary(articles: list[dict], cfg: dict, conn=None) -> dict:

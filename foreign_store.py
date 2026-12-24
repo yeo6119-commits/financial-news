@@ -8,6 +8,7 @@
 # =============================================================
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
@@ -58,6 +59,39 @@ def load_recent(days: int = 60, root: str = DATA_DIR) -> list:
             a["day"] = day
             out.append(a)
     out.sort(key=lambda a: a.get("pub_date") or "", reverse=True)
+    return out
+
+
+def title_key(title: str) -> str:
+    """같은 제목인지 비교하는 값. 낱말 5개 미만은 연재 코너명처럼 다시 쓰일 수 있어 비교하지 않는다('')."""
+    words = re.findall(r"[a-z0-9]+", (title or "").lower())
+    return " ".join(words) if len(words) >= 5 else ""
+
+
+def history(root: str = DATA_DIR) -> list:
+    """저장한 모든 날의 기사를 반영한 순서대로(오래된 것 먼저). 각 기사에 'day'를 붙인다. 실패해도 빈 목록."""
+    try:
+        names = sorted(f for f in os.listdir(root) if f.endswith(".json"))
+    except OSError:
+        return []
+    out = []
+    for f in names:
+        arts = [dict(a, day=f[:-5]) for a in load_day(f[:-5], root)["articles"]]
+        out += sorted(arts, key=lambda a: a.get("collected_at") or "")
+    return out
+
+
+def repeats(root: str = DATA_DIR) -> dict:
+    """앞서 반영한 기사를 다시 저장한 것들 {(날짜, id): 'url' | 'title'} — 주소가 같거나 제목이 같다."""
+    urls, titles, out = set(), set(), {}
+    for a in history(root):
+        url, key = a.get("url"), title_key(a.get("title"))
+        if url in urls:
+            out[(a["day"], a.get("id"))] = "url"
+        elif key and key in titles:
+            out[(a["day"], a.get("id"))] = "title"
+        urls.add(url)
+        titles.add(key)
     return out
 
 

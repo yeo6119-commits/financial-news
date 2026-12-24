@@ -32,6 +32,7 @@ import yaml
 
 import deduplicator as ddp
 import extractor as ext
+import filter as flt
 import foreign_store as store
 import summarizer as smr
 
@@ -140,6 +141,7 @@ class Rules:
         self.action = _rx(fc["action_terms"])
         self.noise = _rx(fc["noise_title"])
         self.blocked = tuple(d.lower() for d in fc["blocked_sources"])
+        self.award_cfg: dict = {}       # run()이 전체 설정을 넣는다 — 국내와 같은 filters.award_exclude를 쓴다
         # 회사별 영문 별칭 정규식 (한글 별칭은 영문 본문에 안 나온다)
         self.co_rx = {co["name"]: _rx([a for a in (co.get("aliases") or []) + co.get("queries", []) if re.search(r"[A-Za-z]", a)])
                       for co in fc["companies"]}
@@ -201,12 +203,14 @@ def age_problem(c: dict, now, max_age_days: float) -> str:
     return "오래된 기사(%d일 전)" % age if age > max_age_days else ""
 
 
-def prefilter(cands: list, rules: Rules, seen_titles: list, drop) -> list:
+def prefilter(cands: list, rules: Rules, seen_titles: list, drop, old_titles: set = frozenset()) -> list:
     """제목·출처만으로 거를 수 있는 것을 거르고, 비슷한 제목은 하나로 합친다."""
     kept = []
     for c in cands:
         if rules.blocked_source(c.get("source_url") or c.get("url")):
             drop(c, "차단 출처(주가·시황 사이트)"); continue
+        if rules.award_cfg.get("filters", {}).get("award_exclude") and flt.AWARD_EN_RE.search(c["title"]):
+            drop(c, "시상 기사"); continue
         if rules.noise.search(c["title"]):
             drop(c, "시황·종목 분석성 제목"); continue
         if rules.deal and rules.deal.search(c["title"]):
@@ -214,6 +218,8 @@ def prefilter(cands: list, rules: Rules, seen_titles: list, drop) -> list:
         if not rules.topic.search(c["title"]):
             drop(c, "관련 주제어 없음"); continue
         c["tok"] = title_tokens(c["title"])
+        if store.title_key(c["title"]) in old_titles:
+            drop(c, "이미 반영된 기사와 같은 사건(같은 제목)"); continue
         if any(jaccard(c["tok"], t) >= 0.6 for t in seen_titles):
             drop(c, "이미 반영된 기사와 같은 사건(제목)"); continue
         kept.append(c)
@@ -421,8 +427,13 @@ def run(cfg: dict, root: str = store.DATA_DIR, now=None, rss_fn=None, body_fn=No
                             "url": c.get("url") or c.get("link", ""), "reason": why, "at": now.isoformat(timespec="seconds")})
 
     rules = Rules(fc)
-    recent = store.load_recent(7, root)                  # 최근 7일 반영분 — 같은 주소·사건은 다시 넣지 않는다
-    seen_urls = {a["url"] for a in recent}
+    rules.award_cfg = cfg
+    recent = store.load_recent(7, root)                  # 최근 7일 반영분 — 같은 사건(비슷한 제목·본문·요약)은 다시 넣지 않는다
+    #   주소·똑같은 제목은 전 기간을 본다: 출처 사이트가 옛 기사를 새 게재일로 다시 내보낸다(실측 9~29일 뒤).
+    #   비슷한 제목·본문까지 전 기간으로 넓히면 후속 기사가 잘리므로 7일 그대로.
+    past = store.history(root)
+    seen_urls = {a["url"] for a in past}
+    old_titles = {store.title_key(a.get("title")) for a in past} - {""}
     seen_titles = [title_tokens(a["title"]) for a in recent]
     seen_fps = [a["fp"] for a in recent if a.get("fp")]
 
@@ -441,7 +452,7 @@ def run(cfg: dict, root: str = store.DATA_DIR, now=None, rss_fn=None, body_fn=No
 
     quota_left = {co["name"]: fc["max_per_company_per_day"] - sum(1 for a in data["articles"] if a["company"] == co["name"])
                   for co in companies}
-    reps = prefilter(raw, rules, seen_titles, drop)
+    reps = prefilter(raw, rules, seen_titles, drop, old_titles)
     chosen = pick_for_extraction(reps, rules, fc, quota_left, drop)
     print(f"  제목 선별 후 후보 {len(reps)}건 → 본문 확인 대상 {len(chosen)}건")
 
@@ -496,6 +507,8 @@ def run(cfg: dict, root: str = store.DATA_DIR, now=None, rss_fn=None, body_fn=No
                     drop(rest, "구독 Claude 오류로 미처리(다음 실행에서 다시 시도)")
                 break
             continue
+        if flt.award_summary(art["summary"], cfg):     # 제목으로는 모르던 시상 기사 — 요약 첫 줄로 확인
+            drop(c, "시상 기사"); continue
         # 2차 중복: 같은 사건을 다른 제목으로 쓴 기사는 본문 핵심어로 못 잡는 경우가 있어(실측) 요약 겹침으로 한 번 더 본다.
         #   같은 회사가 관련된 기사끼리만 묶는다(국내 요약 중복과 같은 원칙).
         stok = summary_tokens(art["summary"], cfg)

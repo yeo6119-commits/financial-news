@@ -279,6 +279,15 @@ need deduplicator.py "def _reorg_key("            "인사·조직개편 발표�
 need deduplicator.py "_flt.normalize_title(a.get"   "인사 판정은 원제목 기준(중복용 normalize_title은 NH·KB를 소문자로 바꿈)"
 need config.yaml     "reorg_merge: true"           "인사·조직개편 묶기 켜짐"
 need similar.py      "기열람(인사·조직개편 동일 사건%"  "인사·조직개편으로 내린 기사를 '비슷한 기사'에 연결"
+need config.yaml     "award_exclude: true"          "시상 기사 전부 제외(사용자 결정)"
+need filter.py       "if award_title(title, cfg):"  "시상 제목 판정이 prescreen에 연결"
+need main.py         "flt.award_summary(it.get"     "요약 첫 줄이 수상이면 제외"
+need deduplicator.py "_flt.award_summary(row"       "요약이 나중에 채워져도 시상 판정"
+need main.py         "run_award_cleanup_once"       "화면의 시상 기사 1회 정리"
+need foreign.py      "flt.AWARD_EN_RE.search"       "해외 영문 시상 제목 제외"
+need foreign_page.py "days = hide_awards("          "해외 화면의 기존 시상 카드 숨김"
+need foreign.py      "past = store.history(root)"   "해외 재수록 차단은 7일이 아니라 저장 전 기간"
+need foreign_page.py "hide_repeats(store.load_days" "해외 화면은 처음 반영한 카드만"
 
 echo "────────────────────────────────────────────"
 # 문법 검사

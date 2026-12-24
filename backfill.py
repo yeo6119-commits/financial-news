@@ -30,7 +30,7 @@ def _late_dedup(conn, cfg, art_id):
         print(f"  ⚠ 사후 중복 판정 건너뜀: {e}")
         return None
     if drop:
-        print(f"    ↳ 같은 사건 → 화면에서 내림: {drop['exclude_reason'][:60]}")
+        print(f"    ↳ 화면에서 내림: {drop['exclude_reason'][:60]}")
     return drop
 
 
