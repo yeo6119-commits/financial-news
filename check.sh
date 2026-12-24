@@ -288,6 +288,14 @@ need foreign.py      "flt.AWARD_EN_RE.search"       "해외 영문 시상 제목
 need foreign_page.py "days = hide_awards("          "해외 화면의 기존 시상 카드 숨김"
 need foreign.py      "past = store.history(root)"   "해외 재수록 차단은 7일이 아니라 저장 전 기간"
 need foreign_page.py "hide_repeats(store.load_days" "해외 화면은 처음 반영한 카드만"
+need filter.py       "STOCK_REPORT_ANGLE_RE"       "제목 끝 <증권사> 꼬리 리포트 제외"
+need filter.py       "_BROKER_SHORT"               "'-IBK'처럼 '증권'을 뗀 리포트 꼬리 제외"
+need filter.py       "승진)\\\\s\*\[\\\\]】]"          "인사 꼬리표는 괄호 안 빈칸 허용('[인사 ]')"
+need main.py         "run_rule_cleanup_once"       "화면의 인사·리포트 기사 1회 정리"
+need deduplicator.py "_REAPPOINT_SUMMARY_RE"       "행장·대표 연임 발표는 한 건(관측 기사는 제외)"
+need deduplicator.py "a\[\"_comp_hits\"\].add(company)"  "앱 이름만 있는 제목은 분류된 회사로도 비교"
+need config.yaml     "actor_aliases:"              "회사 없는 업권 기사는 발표 기관(금보원 등)으로 비교"
+need deduplicator.py "_FACT_UNIT_RE"               "'392억 원'='392억원' 숫자 비교"
 
 echo "────────────────────────────────────────────"
 # 문법 검사

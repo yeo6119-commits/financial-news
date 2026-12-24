@@ -206,7 +206,14 @@ STOCK_REPORT_WORD_RE = re.compile(
 # (4) 제목 끝에 '-증권사' 꼬리 — 애널리스트 노트 형식.
 #     예: "SKT, AI 악재 선반영…배당 확대 기대-하나증권" / "LG전자, 냉각사업 가치 재평가 기대-iM증권"
 #     (한자 약칭 '-하나證'을 한글로 바꿔 판정하게 되면서 이 형식이 통과하기 시작해 추가)
-STOCK_REPORT_TAIL_RE = re.compile(r'.{6,}[-\u2013\u2014]\s*' + _BROKER + r'\s*$')
+#     '증권'을 떼고 줄여 쓴 꼬리('-IBK'·'-NH'·'-하나')도 같은 형식이다. 제목 '끝'일 때만 본다.
+_BROKER_SHORT = (r'(?:NH|IBK|KB|SK|DB|LS|iM|BNK|DS|키움|하나|신한|삼성|대신|메리츠|미래에셋|한투|한국|'
+                 r'유진|흥국|교보|유안타|현대차|한화|다올|상상인|신영|부국|토스증)')
+STOCK_REPORT_TAIL_RE = re.compile(
+    r'.{6,}[-\u2013\u2014]\s*(?:' + _BROKER + r'|' + _BROKER_SHORT + r')\s*$')
+
+# (5) 제목 끝에 <증권사> 꼬리 — 예: "미래대응기금, 연 30조원 신규 크레딧 수요 기대"<신한투자證>
+STOCK_REPORT_ANGLE_RE = re.compile(r'[<〈]\s*' + _BROKER + r'\s*[>〉]\s*$')
 
 
 def is_broker_report(title: str) -> bool:
@@ -214,12 +221,14 @@ def is_broker_report(title: str) -> bool:
     return bool(STOCK_REPORT_RE.search(title)
                 or STOCK_REPORT_LEAD_RE.search(title)
                 or STOCK_REPORT_WORD_RE.search(title)
-                or STOCK_REPORT_TAIL_RE.search(title))
+                or STOCK_REPORT_TAIL_RE.search(title)
+                or STOCK_REPORT_ANGLE_RE.search(title))
 
 # 인사·부고·동정 — 디지털·AI 사안 아님
 #   '인사'는 '인사이트', '인사말'에도 들어가므로 대괄호 태그/명시 표현만 매칭
 PERSONNEL_RE = re.compile(
-    r"^\[(인사|부고|동정|화촉|승진)\]|\[인사\]|임원\s?인사|정기\s?인사|인사\s?발령|"
+    # 괄호 안에 빈칸을 넣은 꼬리표('[인사 ]', '[ 인사 ]')도 있다
+    r"^\s*[\[【]\s*(인사|부고|동정|화촉|승진)\s*[\]】]|[\[【]\s*인사\s*[\]】]|임원\s?인사|정기\s?인사|인사\s?발령|"
     r"승진\s?인사|^\[신임\]|부고\s?:|"
     # 자연어 인사 (관련성보다 먼저 걸러 'AI 석학 수혈' 같은 인사 기사 제외)
     r"사외이사|사내이사|석학['\s]*수혈|이사회['\s]*.{0,8}(수혈|영입|합류|선임)|"

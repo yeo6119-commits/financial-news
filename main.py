@@ -330,6 +330,14 @@ def main():
         except Exception as e:
             print(f"  ⚠ 시상 기사 정리 건너뜀(다음 실행에서 다시 시도): {e}")
 
+        #   넓힌 인사·증권사 리포트 규칙에 걸리는 기존 화면 기사를 한 번 내린다 (설정 filters.rule_cleanup 라벨당 1회).
+        try:
+            rc = ddp.run_rule_cleanup_once(conn, cfg)
+            if rc is not None:
+                print(f"화면의 인사·리포트 기사 정리: {rc}건 내림")
+        except Exception as e:
+            print(f"  ⚠ 인사·리포트 기사 정리 건너뜀(다음 실행에서 다시 시도): {e}")
+
         #   화면에 이미 올라간 같은 사건 기사를 한 번에 정리한다 (설정 dedup.bulk_cleanup 라벨당 1회).
         try:
             bk = ddp.run_bulk_once(conn, cfg)

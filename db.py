@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS articles (
     summary_fail_reason TEXT,
     excluded INTEGER DEFAULT 0,
     exclude_reason TEXT,           -- 기간외/중복/스포츠/범죄/무관/기열람
-    dup_of INTEGER,                -- 화면에서 내린 기사 표시. 같은 사건이면 대표 id, 규칙 변경(시상 기사)으로 내린 것은 0
+    dup_of INTEGER,                -- 화면에서 내린 기사 표시. 같은 사건이면 대표 id, 규칙 변경(시상·인사·증권사 리포트)으로 내린 것은 0
                                    --  (deduplicator.dedup_filled_summary). 값이 있으면 화면·과거 비교에서 빠지고 행은 남는다
     delivered INTEGER DEFAULT 0,
     run_id INTEGER,                -- 수집 회차

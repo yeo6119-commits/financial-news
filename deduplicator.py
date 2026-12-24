@@ -241,11 +241,16 @@ def _company_stems(title: str, comp_kw: list) -> set:
 #   숫자를 공통으로 담고 있었다. (a)로 14쌍 중 12쌍, (b)로 7쌍 중 6쌍이 같은 사건이었다.
 #   병합돼도 대표 카드의 '비슷한 기사'로 남으므로 기사가 사라지지는 않는다.
 _FACT_TRIVIAL_RE = re.compile(r"\d{1,2}|\d{4}년?|\d+(?:월|일|분기|위|차)")
+# '392억 원'/'392억원', '100만 명'/'100만명' — 띄어쓰기에 따라 다른 숫자로 갈린다.
+#   억·조·천 뒤의 단위어는 떼고, '만'은 단위어째 뗀다(조사 제거가 '100만'의 '만'을 이미 조사로 보고 떼기 때문).
+#   ('2000원'은 그대로 — 떼면 연도 모양이 되어 버려진다)
+_FACT_UNIT_RE = re.compile(r"(?<=[천억조])(?:원|명|건|개|곳)$|(?<=\d)만(?:원|명|건|개|곳)?$")
 
 
 def _fact_tokens(toks: set) -> set:
     """요약 토큰 중 구체 숫자(금액·건수·기간 등). 연·월·일·분기·순위·차수와 한두 자리 숫자는 뺀다."""
-    return {t for t in toks if re.search(r"\d", t) and not _FACT_TRIVIAL_RE.fullmatch(t)}
+    return {_FACT_UNIT_RE.sub("", t) for t in toks
+            if re.search(r"\d", t) and not _FACT_TRIVIAL_RE.fullmatch(t)}
 
 
 def _relaxed_overlap(a: dict, b: dict, dc: dict):
@@ -284,21 +289,34 @@ _HOLDING_GROUPS = (
     ("woori", re.compile(r"우리(?:금융|은행|카드|투자증권|자산운용|FIS|에프아이에스|종합금융)")),
     ("nh", re.compile(r"NH(?![A-Za-z])|농협")),
 )
+# 행장·대표 연임 발표 — 인사 발표와 같은 취급이되 '연임'끼리만 묶는다(다른 인사 기사에 가려지지 않게).
+#   실측(2026-12-24): 강태영 농협은행장 연임 3장이 요약 겹침 0.16~0.37로 모두 남았다.
+#   발표 전 관측 기사('연임 여부'·'연임이냐'·'연임 기로')는 걸리지 않게 좁힌다 — 걸리면 발표 기사가 그 뒤에 숨는다.
+_REAPPOINT_TITLE_RE = re.compile(
+    r"단임['’\"”]?\s?(?:관행\s?)?(?:벽['’\"”]?\s?(?:깬|깨|넘|허)|깼)|"
+    r"(?:행장|대표|사장|회장)\s?연임\s?(?:확정|추천|성공|결정)")
+_REAPPOINT_SUMMARY_RE = re.compile(
+    r"(?:행장|대표|사장|회장)(?:의)?\s?연임(?:\s?(?:추천|확정|결정|성공)|\s*\(|\s*$)")
 _REORG_DIGITAL_RE = re.compile(r"AI|AX|인공지능|디지털")
 _REORG_GROUPWIDE_RE = re.compile(r"(?:하나|신한|KB|우리|NH|농협)\s?(?:금융|지주)")
 
 
-def _reorg_key(title: str, company) -> str | None:
-    """인사·조직개편 발표 제목이면 묶음 키(금융그룹, 그룹 밖이면 회사명)를, 아니면 None.
+def _reorg_key(title: str, company, summary: str = "") -> str | None:
+    """인사·조직개편 발표면 묶음 키(금융그룹, 그룹 밖이면 회사명)를, 아니면 None.
+    행장·대표 연임 발표는 키에 ':연임'을 붙인다(제목 또는 요약 첫 줄로 판정).
     두 그룹 이상이 함께 나오는 제목('신한·하나금융…')은 비교 기사라 None."""
+    kind = ""
     if not _REORG_RE.search(title):
-        return None
+        first = next((l for l in (summary or "").split("\n") if l.strip()), "")
+        if not (_REAPPOINT_TITLE_RE.search(title) or _REAPPOINT_SUMMARY_RE.search(first)):
+            return None
+        kind = ":연임"
     groups = [g for g, rx in _HOLDING_GROUPS if rx.search(title)]
     if len(groups) > 1:
         return None
     if groups:
-        return groups[0]
-    return company if company and company != "금융권" else None
+        return groups[0] + kind
+    return company + kind if company and company != "금융권" else None
 
 
 def _same_reorg(a: dict, b: dict, dc: dict) -> bool:
@@ -331,6 +349,17 @@ def _prep_article(a: dict, cfg: dict, comp_kw: list) -> None:
     flat = (a.get("summary") or "").replace("\n", " ")
     a["_sum_tokens"] = title_tokens(normalize_title(flat, cfg))
     a["_comp_hits"] = _company_stems(a.get("title"), comp_kw)
+    # 제목에 앱 이름만 있는 기사('하나원큐에 … 공급')는 분류된 회사(하나은행)로도 비교한다
+    company = (a.get("company") or "").replace(" ", "")
+    if company and company != "금융권":
+        a["_comp_hits"].add(company)
+    # 회사가 없는 업권 기사는 발표 주체 기관(금융보안원=금보원 등)을 회사처럼 본다.
+    #   회사가 있는 기사에는 적용하지 않는다 — 같은 기관과 일한 두 회사의 기사가 묶이면 안 된다.
+    if not a["_comp_hits"]:
+        flat_title = (a.get("title") or "").replace(" ", "")
+        for name, forms in (cfg.get("dedup", {}).get("actor_aliases") or {}).items():
+            if any(f in flat_title for f in forms):
+                a["_comp_hits"].add(name)
     a["_ttok"] = title_tokens(normalize_title(a.get("title") or "", cfg))
     a["_tcomp"] = company_token_set(a.get("title") or "", comp_kw, cfg)
     a["_reorg"] = None
@@ -338,7 +367,8 @@ def _prep_article(a: dict, cfg: dict, comp_kw: list) -> None:
         # 여기의 normalize_title은 소문자화·문장부호 제거를 해서 'NH'·'KB'·'[프로필]'이 안 맞는다 —
         #   원제목에서 한자 약칭만 한글로 바꾼 것(filter.normalize_title)으로 판정한다
         import filter as _flt
-        a["_reorg"] = _reorg_key(_flt.normalize_title(a.get("title") or "", cfg), a.get("company"))
+        a["_reorg"] = _reorg_key(_flt.normalize_title(a.get("title") or "", cfg), a.get("company"),
+                                 a.get("summary"))
 
 
 def _past_entry(p: dict, cfg: dict, comp_kw: list, obj=None, same_run: bool = False) -> dict:
@@ -562,7 +592,7 @@ def dedup_filled_summary(conn, cfg: dict, art_id: int):
         return None
     import filter as _flt
     if _flt.award_summary(row["summary"], cfg):        # 요약이 채워지고 보니 시상 기사
-        drop = _hide_as_award(conn, dict(row), conn.execute("SELECT MAX(id) FROM runs").fetchone()[0])
+        drop = _hide_by_rule(conn, dict(row), conn.execute("SELECT MAX(id) FROM runs").fetchone()[0], "무관(시상)")
         LATE_DROPPED.append(drop)
         conn.commit()
         return drop
@@ -793,17 +823,52 @@ def run_award_cleanup_once(conn, cfg: dict):
         note, hits = "중단: 내릴 기사 %d건이 상한을 넘음" % len(hits), []
     cur_run = conn.execute("SELECT MAX(id) FROM runs").fetchone()[0]
     for a in hits:
-        LATE_DROPPED.append(_hide_as_award(conn, a, cur_run))
+        LATE_DROPPED.append(_hide_by_rule(conn, a, cur_run, "무관(시상)"))
     conn.execute("INSERT OR REPLACE INTO maintenance(key, done_at, note) VALUES (?,?,?)",
                  (key, now_kst().isoformat(), note))
     conn.commit()
     return len(hits)
 
 
-def _hide_as_award(conn, a: dict, cur_run: int) -> dict:
-    """시상 기사를 화면에서 내린다 — `dup_of=0`(대표 없음)과 제외 로그. 커밋은 호출하는 쪽이 한다."""
+def run_rule_cleanup_once(conn, cfg: dict):
+    """넓힌 인사·증권사 리포트 규칙에 걸리는, 이미 화면에 올라간 기사를 한 번 내린다
+    (설정 `filters.rule_cleanup` 라벨당 1회). 반환: 내린 건수, 할 일이 없으면 None.
+
+    제목의 '꼬리표'·'끝' 규칙만 소급한다 — 증권사명 뒤 인용(STOCK_REPORT_RE)은 자사 실적을 말한
+    제목('미래에셋證 "…흑자"')에도 맞아서 이미 반영된 기사에는 적용하지 않는다."""
+    label = (cfg.get("filters") or {}).get("rule_cleanup")
+    if not label:
+        return None
+    key = "rules:%s" % label
+    if conn.execute("SELECT 1 FROM maintenance WHERE key=?", (key,)).fetchone():
+        return None
+    import filter as _flt
     from db import now_kst
-    reason = "무관(시상)"
+    rows = conn.execute(
+        """SELECT id, title, press, pub_date, naver_url, original_url FROM articles
+           WHERE delivered=1 AND excluded=0 AND dup_of IS NULL""").fetchall()
+    hits = []
+    for r in rows:
+        t = _flt.normalize_title(r["title"] or "", cfg)
+        if _flt.PERSONNEL_RE.search(t):
+            hits.append((dict(r), "무관(인사·부고)"))
+        elif _flt.STOCK_REPORT_TAIL_RE.search(t) or _flt.STOCK_REPORT_ANGLE_RE.search(t):
+            hits.append((dict(r), "무관(증권사 종목 리포트)"))
+    note = "%d건 내림" % len(hits)
+    if len(hits) > len(rows) * cfg.get("dedup", {}).get("bulk_cleanup_max_ratio", 0.15):
+        note, hits = "중단: 내릴 기사 %d건이 상한을 넘음" % len(hits), []
+    cur_run = conn.execute("SELECT MAX(id) FROM runs").fetchone()[0]
+    for a, reason in hits:
+        LATE_DROPPED.append(_hide_by_rule(conn, a, cur_run, reason))
+    conn.execute("INSERT OR REPLACE INTO maintenance(key, done_at, note) VALUES (?,?,?)",
+                 (key, now_kst().isoformat(), note))
+    conn.commit()
+    return len(hits)
+
+
+def _hide_by_rule(conn, a: dict, cur_run: int, reason: str) -> dict:
+    """규칙에 걸린 기사를 화면에서 내린다 — `dup_of=0`(대표 없음)과 제외 로그. 커밋은 호출하는 쪽이 한다."""
+    from db import now_kst
     url = a.get("url") or a.get("naver_url") or a.get("original_url") or ""
     conn.execute("UPDATE articles SET dup_of=0 WHERE id=?", (a["id"],))
     conn.execute(
