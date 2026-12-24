@@ -275,6 +275,10 @@ need config.yaml     "ignore: \[금융사기"           "AI업권 규칙에서 '
 need filter.py       "r.get(\"ignore\")"            "keyword_rules의 ignore 적용"
 need config.yaml     "^    - 은행들 "                 "업계동향 검색 경로의 업권어에 '은행들'"
 need filter.py       "rule = _law_topic(norm, cfg) or _rule_topic(norm, cfg)"  "업계동향 검색으로 잡힌 기사에도 법·키워드 규칙 적용"
+need deduplicator.py "def _reorg_key("            "인사·조직개편 발표는 계열사가 달라도 한 건으로 묶음"
+need deduplicator.py "_flt.normalize_title(a.get"   "인사 판정은 원제목 기준(중복용 normalize_title은 NH·KB를 소문자로 바꿈)"
+need config.yaml     "reorg_merge: true"           "인사·조직개편 묶기 켜짐"
+need similar.py      "기열람(인사·조직개편 동일 사건%"  "인사·조직개편으로 내린 기사를 '비슷한 기사'에 연결"
 
 echo "────────────────────────────────────────────"
 # 문법 검사

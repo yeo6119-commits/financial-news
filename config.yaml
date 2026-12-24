@@ -384,12 +384,17 @@ dedup:
   # 화면에 이미 올라간 같은 사건 기사를 한 번에 정리한다. 라벨이 바뀔 때마다 한 번만 실행되고(DB maintenance 표지),
   # 같은 라벨은 다시 하지 않는다. 비우면(빈 값) 끈다. 대표 1건만 남기고 나머지는 '비슷한 기사'로 내린다.
   #   실측(2026-12-21): 60일 화면 기사 2,598건 중 106개 묶음·126건(4.8%), 눈으로 확인한 묶음은 거의 전부 같은 사건.
-  bulk_cleanup: "2026-12-21"
+  bulk_cleanup: "2026-12-24"
   bulk_cleanup_days: 60            # 게재일 기준 대상 기간
   bulk_cleanup_max_ratio: 0.15     # 내릴 기사가 대상의 이 비율을 넘으면 아무것도 하지 않고 중단(오작동 방지)
   summary_dup_relaxed: 0.30
   summary_dup_min_facts: 2
   summary_dup_title_overlap: 0.30
+  # 인사·조직개편 발표는 같은 금융그룹이면 계열사·요약이 달라도 한 건으로 묶는다(사용자 요청, 2026-12-24).
+  #   제목이 발표(승진·조직개편·내정·총괄 체제 등)이고 게재일 차이가 reorg_window_days 이내일 때만.
+  #   두 그룹이 함께 나오는 비교 기사는 묶지 않는다. 내린 기사는 대표 카드의 '비슷한 기사'에 남는다.
+  reorg_merge: true
+  reorg_window_days: 1
   title_similarity_threshold: 0.62     # 정규화 제목 자카드/시퀀스 유사도
   # 요약 전 중복 판정(dedup_before_summary) — 같은 사건은 요약(LLM 호출)하기 전에 거른다. 실측 근거는 함수 주석 참조.
   presummary: true

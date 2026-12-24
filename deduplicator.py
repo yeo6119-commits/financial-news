@@ -264,6 +264,68 @@ def _relaxed_overlap(a: dict, b: dict, dc: dict):
     return None
 
 
+# 인사·조직개편 발표 — 같은 금융그룹이 하루 이내에 낸 것은 계열사가 달라도 한 건으로 본다.
+#   실측(2026-12-24): 하나은행 '부행장 4명 승진' 두 건조차 요약 겹침 0.13(매체마다 다른 인사를 골라 적음),
+#   하나금융·하나증권 기사는 회사명이 달라 요약 규칙이 아예 닿지 않았다. NH(12/3·12/10)·신한(12/23)도 같은 모양.
+_REORG_RE = re.compile(
+    # '승진하면 금리 인하' 같은 상품 기사, '광고모델 발탁', '대표 상품 추천'은 걸리지 않게 좁힌다
+    r"승진(?!하면|했|\s?시\b|\s?때|\s?축하)|조직\s?(?:개편|재편|재정비|대수술|격상)|(?:그룹|본부|부문|조직|실|단|부)\s?신설|"
+    r"(?:연말|정기|대규모|수시|조직|임원|부장|부서장|본부장|행장|부행장|부사장|\d{4}|\d+명)\s?인사(?!이트|말|정보)|"
+    r"인사\s?(?:단행|실시|태풍)|(?:대거|임원|부행장|대표|행장|사장)\s?(?:발탁|중용)|"
+    r"(?:새|신임|차기)\s?(?:대표|행장|사장|회장|부행장|부사장)(?!\s?상품|\s?서비스|적)|"
+    r"(?:대표|행장|사장|회장|부행장|부회장|부사장|수장|CEO)[^…,]{0,6}?(?:내정|선임|교체|후보)|"
+    r"(?:임원|인력)\s?(?:\d+명|인사|교체|발탁|물갈이)|\d+명\s?(?:승진|발탁|내정|교체|보직)|"
+    r"(?:경영진|사장단)[^…]{0,6}?(?:재편|교체|개편|윤곽|추천)|새\s?경영진|보직\s?(?:이동|배치)|"
+    r"\d\s?총괄|총괄\s?(?:부회장|사장)\s?체제|각자\s?대표\s?체제|^\[프로필\]")
+_HOLDING_GROUPS = (
+    ("hana", re.compile(r"하나(?:금융|은행|증권|카드|캐피탈|생명|손해?보험|손보|자산운용|저축은행|F&I|벤처스|TI)")),
+    ("shinhan", re.compile(r"신한")),
+    ("kb", re.compile(r"KB(?![A-Za-z])|국민은행|국민카드")),
+    ("woori", re.compile(r"우리(?:금융|은행|카드|투자증권|자산운용|FIS|에프아이에스|종합금융)")),
+    ("nh", re.compile(r"NH(?![A-Za-z])|농협")),
+)
+_REORG_DIGITAL_RE = re.compile(r"AI|AX|인공지능|디지털")
+_REORG_GROUPWIDE_RE = re.compile(r"(?:하나|신한|KB|우리|NH|농협)\s?(?:금융|지주)")
+
+
+def _reorg_key(title: str, company) -> str | None:
+    """인사·조직개편 발표 제목이면 묶음 키(금융그룹, 그룹 밖이면 회사명)를, 아니면 None.
+    두 그룹 이상이 함께 나오는 제목('신한·하나금융…')은 비교 기사라 None."""
+    if not _REORG_RE.search(title):
+        return None
+    groups = [g for g, rx in _HOLDING_GROUPS if rx.search(title)]
+    if len(groups) > 1:
+        return None
+    if groups:
+        return groups[0]
+    return company if company and company != "금융권" else None
+
+
+def _same_reorg(a: dict, b: dict, dc: dict) -> bool:
+    if not a.get("_reorg") or a.get("_reorg") != b.get("_reorg"):
+        return False
+    try:
+        da, db_ = (date.fromisoformat((x.get("pub_date") or "")[:10]) for x in (a, b))
+    except ValueError:
+        return False
+    return abs((da - db_).days) <= dc.get("reorg_window_days", 1)
+
+
+def _reorg_front(cluster: list) -> None:
+    """인사·조직개편 묶음의 대표를 AI·디지털이 제목에 있는 지주 단위 기사로 바꾼다(동점이면 원래 순서)."""
+    if len(cluster) < 2 or not any(m.get("_reorg") for m in cluster):
+        return
+
+    def pref(m):
+        t = m.get("title") or ""
+        return (0 if m.get("_reorg") else 1, 0 if _REORG_DIGITAL_RE.search(t) else 1,
+                0 if _REORG_GROUPWIDE_RE.search(t) else 1)
+    best = min(cluster, key=pref)
+    if best is not cluster[0]:
+        cluster.remove(best)
+        cluster.insert(0, best)
+
+
 def _prep_article(a: dict, cfg: dict, comp_kw: list) -> None:
     """요약 기반 대조에 쓰는 토큰·회사 정보를 기사 dict에 붙인다."""
     flat = (a.get("summary") or "").replace("\n", " ")
@@ -271,6 +333,12 @@ def _prep_article(a: dict, cfg: dict, comp_kw: list) -> None:
     a["_comp_hits"] = _company_stems(a.get("title"), comp_kw)
     a["_ttok"] = title_tokens(normalize_title(a.get("title") or "", cfg))
     a["_tcomp"] = company_token_set(a.get("title") or "", comp_kw, cfg)
+    a["_reorg"] = None
+    if cfg.get("dedup", {}).get("reorg_merge"):
+        # 여기의 normalize_title은 소문자화·문장부호 제거를 해서 'NH'·'KB'·'[프로필]'이 안 맞는다 —
+        #   원제목에서 한자 약칭만 한글로 바꾼 것(filter.normalize_title)으로 판정한다
+        import filter as _flt
+        a["_reorg"] = _reorg_key(_flt.normalize_title(a.get("title") or "", cfg), a.get("company"))
 
 
 def _past_entry(p: dict, cfg: dict, comp_kw: list, obj=None, same_run: bool = False) -> dict:
@@ -286,6 +354,8 @@ def _match_past(a: dict, past_info: list, thr: float, dc: dict):
     """a와 같은 사건인 과거 항목을 찾아 (항목, 겹침)을 반환. 없으면 None.
     기준선(thr) 이상이면 날짜 무관, 완화 규칙은 같은 날일 때만."""
     for pe in past_info:
+        if _same_reorg(a, pe, dc):
+            return pe, token_overlap(a["_sum_tokens"], pe["_sum_tokens"])
         if not (a["_comp_hits"] & pe["_comp_hits"]):
             continue
         ov = token_overlap(a["_sum_tokens"], pe["_sum_tokens"])
@@ -340,6 +410,11 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None, prior=None) -> 
         hit = None                     # (클러스터, 겹침 값)
         for cl in clusters:
             rep = cl[0]
+            # 인사·조직개편 발표는 회사명·요약이 달라도 합류 — 묶음의 첫 발표 기사와만 비교(날짜 체인 방지)
+            anchor = next((m for m in cl if m.get("_reorg")), None)
+            if anchor is not None and _same_reorg(a, anchor, dc):
+                hit = (cl, token_overlap(a["_sum_tokens"], anchor["_sum_tokens"]))
+                break
             # 기준선 이상이면 대표와의 겹침으로 합류 (기존 규칙)
             if same_day(a, rep) and (a["_comp_hits"] & rep["_comp_hits"]):
                 ov = token_overlap(a["_sum_tokens"], rep["_sum_tokens"])
@@ -365,18 +440,22 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None, prior=None) -> 
     for cl in clusters:
         if len(cl) < 2:
             continue
+        _reorg_front(cl)
         rep = cl[0]
+        rep.pop("_cl_ov", None)
         rep.setdefault("_dup_members", [])
         for dup in cl[1:]:
             ov = dup.pop("_cl_ov", None)
             if ov is None:
                 ov = token_overlap(dup["_sum_tokens"], rep["_sum_tokens"])
+            reorg = bool(dup.get("_reorg")) and dup.get("_reorg") == rep.get("_reorg")
             dup["excluded"] = 1
-            dup["exclude_reason"] = "중복(요약기준 %.2f | 대표: %s)" % (ov, rep["title"][:26])
+            dup["exclude_reason"] = "중복(%s | 대표: %s)" % (
+                "인사·조직개편" if reorg else "요약기준 %.2f" % ov, rep["title"][:26])
             dup["_dup_ref"] = rep["title"]
             dup["_dup_score"] = ov
             rep["_dup_members"].append((dup["title"], dup.get("press") or "",
-                                        f"요약겹침 {ov:.2f}",
+                                        "인사·조직개편" if reorg else f"요약겹침 {ov:.2f}",
                                         dup.get("naver_url") or dup.get("original_url") or ""))
             # dup이 앞 단계(제목 기준)에서 이미 자기 클러스터의 '대표'였다면,
             # 그 멤버들이 고아가 되어 화면에 별도 사건처럼 남는다.
@@ -422,18 +501,22 @@ def dedup_by_summary(articles: list[dict], cfg: dict, conn=None, prior=None) -> 
         def _mark(x, sc):
             """x를 pe의 중복으로 표시 — 사유 형식은 similar.py가 읽는 것에 맞춘다."""
             x["excluded"] = 1
+            reorg = bool(x.get("_reorg")) and x.get("_reorg") == pe.get("_reorg")
             if pe["_same_run"]:
                 # 같은 회차 앞 청크 기사 — 같은 회차 안의 중복과 같은 형식으로 남긴다.
                 #   similar.py는 '중복(… | 대표: 제목)'만 같은 회차 카드에 연결하고, '기열람(…)'은
                 #   더 이른 회차의 카드에만 붙인다. 형식을 틀리면 '비슷한 기사'에 안 나온다.
-                x["exclude_reason"] = "중복(요약기준 %.2f | 대표: %s)" % (sc, ptitle[:26])
+                x["exclude_reason"] = "중복(%s | 대표: %s)" % (
+                    "인사·조직개편" if reorg else "요약기준 %.2f" % sc, ptitle[:26])
                 if pe["_obj"] is not None:
                     pe["_obj"].setdefault("_dup_members", []).append(
-                        (x.get("title"), x.get("press") or "", f"요약겹침 {sc:.2f}",
+                        (x.get("title"), x.get("press") or "",
+                         "인사·조직개편" if reorg else f"요약겹침 {sc:.2f}",
                          x.get("naver_url") or x.get("original_url") or ""))
             else:
                 # '동일 사건 <점수>: <제목>' 형식으로 읽는다 — 붙여 쓰면 연결되지 않는다
-                x["exclude_reason"] = "기열람(요약 동일 사건 %.2f: %s)" % (sc, ptitle[:24])
+                x["exclude_reason"] = "기열람(%s 동일 사건 %.2f: %s)" % (
+                    "인사·조직개편" if reorg else "요약", sc, ptitle[:24])
             x["_dup_ref"] = ptitle
             x["_dup_ref_company"] = pcompany
             x["_dup_ref_date"] = pdate
@@ -519,10 +602,11 @@ def dedup_filled_summary(conn, cfg: dict, art_id: int):
 def _hide_as_dup(conn, x: dict, pe: dict, ov: float, cur_run: int) -> dict:
     """x를 pe(대표)의 중복으로 화면에서 내린다 — `dup_of`에 대표 id, 제외 로그에 사유. 커밋은 호출하는 쪽이 한다."""
     # 대표가 이번 회차 대기분이면 같은 회차 형식('중복')으로 — similar.py가 같은 회차 카드에만 연결한다
+    reorg = bool(x.get("_reorg")) and x.get("_reorg") == pe.get("_reorg")
     if pe.get("_run_id") == cur_run:
-        reason = "중복(요약기준 %.2f | 대표: %s)" % (ov, pe["title"][:26])
+        reason = "중복(%s | 대표: %s)" % ("인사·조직개편" if reorg else "요약기준 %.2f" % ov, pe["title"][:26])
     else:
-        reason = "기열람(요약 동일 사건 %.2f: %s)" % (ov, pe["title"][:24])
+        reason = "기열람(%s 동일 사건 %.2f: %s)" % ("인사·조직개편" if reorg else "요약", ov, pe["title"][:24])
     from db import now_kst
     conn.execute("UPDATE articles SET dup_of=? WHERE id=?", (pe["id"], x["id"]))
     conn.execute(
@@ -590,13 +674,19 @@ def dedup_displayed_bulk(conn, cfg: dict, days: int = 60, dry_run: bool = False)
 
     clusters: list[list[dict]] = []          # 각 묶음의 [0]이 대표
     by_stem: dict = {}                       # 회사 어간 → 묶음 번호들
+    by_reorg: dict = {}                      # 인사·조직개편 키 → 묶음 번호들
     for a in arts:
-        if not a["_comp_hits"] or a["_day"] is None:
+        if a["_day"] is None or not (a["_comp_hits"] or a["_reorg"]):
             clusters.append([a])
             continue
         hit = None
         seen = set()
-        for stem in a["_comp_hits"]:
+        for ci in by_reorg.get(a["_reorg"], ()):
+            anchor = next(m for m in clusters[ci] if m["_reorg"] == a["_reorg"])
+            if _same_reorg(a, anchor, dc):
+                hit = (ci, token_overlap(a["_sum_tokens"], anchor["_sum_tokens"]))
+                break
+        for stem in (() if hit else a["_comp_hits"]):
             for ci in by_stem.get(stem, ()):
                 if ci in seen:
                     continue
@@ -619,13 +709,21 @@ def dedup_displayed_bulk(conn, cfg: dict, days: int = 60, dry_run: bool = False)
             if hit:
                 break
         if hit:
-            clusters[hit[0]].append(a)
+            ci = hit[0]
+            clusters[ci].append(a)
             a["_bulk_ov"] = hit[1]
         else:
             clusters.append([a])
+            ci = len(clusters) - 1
+        if not hit or a["_reorg"]:          # 인사 묶음은 계열사 이름으로도 찾을 수 있게 등록
             for stem in a["_comp_hits"]:
-                by_stem.setdefault(stem, []).append(len(clusters) - 1)
+                if ci not in by_stem.setdefault(stem, []):
+                    by_stem[stem].append(ci)
+        if a["_reorg"] and ci not in by_reorg.setdefault(a["_reorg"], []):
+            by_reorg[a["_reorg"]].append(ci)
     multi = [cl for cl in clusters if len(cl) > 1]
+    for cl in multi:
+        _reorg_front(cl)
     res["clusters"] = [[(m, m.get("_bulk_ov")) for m in cl] for cl in multi]
     res["hidden"] = sum(len(cl) - 1 for cl in multi)
     if res["hidden"] > len(arts) * dc.get("bulk_cleanup_max_ratio", 0.15):
