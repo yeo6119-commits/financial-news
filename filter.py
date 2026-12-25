@@ -296,6 +296,8 @@ NON_DIGITAL_TOPICS = [
     "개점", "지점 신설", "점포 이전", "채용", "공모전", "위촉", "임명",
     "간담회", "협의회", "총회", "창립", "시무식", "종무식", "체육대회",
     "골프대회", "마라톤", "음악회", "전시회", "후원 협약",
+    # 정책금융 — 업종 나열의 '디지털데이터' 한 단어로 본문 확인을 통과하던 것(2026-12-25 인천시·수은)
+    "전략산업",
 ]
 
 BODY_CORE = [
@@ -506,6 +508,55 @@ def award_summary(summary: str, cfg: dict) -> bool:
     return bool(AWARD_SUMMARY_RE.search(line))
 
 
+# 봉사·기부가 본론인 기사 — 핀테크사는 본문 확인을 건너뛰어 제목 단계에서 안 걸린다(2026-12-25 유기견 봉사).
+#   '성금'은 '삼성금융'·'합성금리'에, '기부'는 '고향사랑기부'(앱 서비스)에 글자가 겹친다.
+CSR_SUMMARY_RE = re.compile(
+    r"봉사\s?(?:활동|단)|기탁|(?<!고향사랑)(?<!고향사랑 )기부(?!제|채납)|(?<![가-힣])성금|(?<![가-힣])후원|"
+    r"헌혈|연탄|김장\s?(?:나눔|담그|봉사)|장학(?:금|생)|나눔\s?(?:활동|행사|캠페인)|사회공헌\s?(?:활동|캠페인)")
+CSR_DIGITAL_EXTRA = ["앱", "데이터", "핀테크", "키오스크", "뱅킹", "QR", "메타버스"]
+
+
+def csr_summary(title: str, summary: str, cfg: dict) -> bool:
+    """요약 첫 줄이 봉사·기부이고 제목·요약 어디에도 디지털·AI 말이 없는가. 하나라도 있으면 남긴다."""
+    if not (cfg.get("filters") or {}).get("csr_exclude"):
+        return False
+    line = next((l for l in (summary or "").split("\n") if l.strip()), "")
+    for _ in range(2):                    # 괄호 속 협력처 이름('(w/…봉사단)')은 본론이 아니다
+        line = re.sub(r"\([^()]*\)", " ", line)
+    if not CSR_SUMMARY_RE.search(line):
+        return False
+    return not _hit("%s %s" % (title, summary), body_core_keywords(cfg) + CSR_DIGITAL_EXTRA)
+
+
+# 감독기관·금융 유관기관이 직접 AI를 개발·도입하는 기사 — 제도·감독 기사와 달리 보여 준다(사용자 결정 2026-12-25).
+#   기관명이 제목의 주어(맨 앞)일 때만. '한은'은 '신한은행'에, '금융위'는 '금융위기'에 겹치므로 뒤 글자까지 본다.
+_AGENCY = (r"(?:금융감독원|금감원|금융위원회|금융위|한국은행|한은|금융보안원|금보원|금융결제원|금결원|"
+           r"한국신용정보원|신용정보원|신정원|예금보험공사|예보|서민금융진흥원|서금원|보험개발원|"
+           r"한국거래소|예탁결제원|예탁원)")
+AGENCY_HEAD_RE = re.compile(r"^\s*(?:[\[【][^\]】]*[\]】]\s*)*(" + _AGENCY + r")(?=[\s,，·…'\"“‘])")
+AGENCY_AI_RE = re.compile(r"AI(?![A-Z])|인공지능|생성형|에이전트|챗봇")
+AGENCY_ACT_RE = re.compile(r"개발(?!사|자|도구|비)|도입|구축|투입|가동|탑재|오픈(?!AI|뱅킹|API|소스)")
+AGENCY_NOT_RE = re.compile(
+    r"가이드|지침|규제|제재|점검|주문|당부|경고|위험|위협|해야|의무|기준|원칙|방안|교육|과정|공모|경진|"
+    r"(?:개발|도입|구축)\s?지원|"
+    r"(?:금융권|금융사|금융회사|은행권|은행들|보험사|증권사|카드사|업계)(?:의)?\s?(?:생성형\s?)?(?:AI|인공지능)")
+
+
+def agency_ai(title: str, cfg: dict) -> list:
+    """감독·유관기관이 자기 AI를 만드는 제목이면 [기관, AI어]를, 아니면 []를 돌려준다."""
+    ts = cfg.get("topic_section") or {}
+    if not (ts.get("enabled") and ts.get("agency_ai")):
+        return []
+    m = AGENCY_HEAD_RE.match(title or "")
+    if not m:
+        return []
+    rest = title[m.end():]
+    ai = AGENCY_AI_RE.search(rest)
+    if not ai or not AGENCY_ACT_RE.search(rest) or AGENCY_NOT_RE.search(rest):
+        return []
+    return [m.group(1), ai.group()]
+
+
 def _unwanted_topic(title: str, cfg: dict) -> str:
     """사용자가 보지 않기로 한 주제(해킹·디지털자산)면 제외 사유를, 아니면 ''를 돌려준다.
     해킹은 예외 없음. 디지털자산은 제목에 AI 계열 단어가 함께 있으면 AI 기사로 보고 남긴다."""
@@ -601,7 +652,7 @@ def _topic_screen(article: dict, cfg: dict) -> dict:
     # 법·키워드 규칙은 어느 검색으로 잡혔든 똑같이 적용한다. 회사명 검색 경로에만 있으면
     #   업계동향 검색으로 잡힌 "금감원, 법률 AI 도입"이 '업권어 없음'으로 버려진다.
     norm = normalize_title(title, cfg)
-    rule = _law_topic(norm, cfg) or _rule_topic(norm, cfg)
+    rule = _law_topic(norm, cfg) or _rule_topic(norm, cfg) or agency_ai(norm, cfg)
     if rule:
         article["excluded"] = 0
         article["exclude_reason"] = None
@@ -751,7 +802,7 @@ def prescreen(article: dict, cfg: dict, companies: list, relevance: list) -> dic
     comp_hits = _hit(title, companies)
     if not comp_hits:
         # AI 기본법 + 금융 맥락 — 회사명이 없어도 업계 동향으로 통과 (config topic_section.law_*)
-        law = _law_topic(title, cfg) or _rule_topic(title, cfg)
+        law = _law_topic(title, cfg) or _rule_topic(title, cfg) or agency_ai(title, cfg)
         if law:
             _ts = cfg["topic_section"]
             article["menu_id"] = _ts["menu_id"]        # classify()가 '업계동향'으로 분류하도록

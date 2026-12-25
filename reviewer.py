@@ -14,6 +14,8 @@ import threading
 import time
 import requests
 
+import filter as flt
+
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 # 판정 기준 — 프롬프트에 그대로 들어간다.
@@ -30,6 +32,8 @@ SYSTEM = """너는 한국 금융 뉴스 분류기다. 기사가 '금융회사의
   → 해외송금 인프라, 외국인 비대면 계좌, 글로벌 QR결제망 등은 YES
 - 보안 기술 (양자내성암호·PQC·제로트러스트·이상거래탐지)
 - 디지털·데이터 역량 확보를 위한 인수·합병·지분투자
+- 금감원·금융보안원·예금보험공사 등 감독기관·금융 유관기관이 AI를 직접 개발·도입·구축
+  (규제·감독 제도를 다루는 기사와 다름)
 - 핀테크·간편결제사의 사업 재편·서비스 통합·법인 정리
   → "토스페이먼츠 흡수합병", "결제사업 통합" 등은 디지털 금융 구조 변화이므로 YES
 
@@ -60,6 +64,10 @@ def review(article: dict, cfg: dict) -> dict:
         return article
 
     title = article.get("title", "")
+    #   감독·유관기관의 AI 개발·도입은 규칙으로 확정 — 모델은 '감독기관 = 제도 기사'로 보고 뺀 적이 있다.
+    if flt.agency_ai(flt.normalize_title(title, cfg), cfg):
+        article["reviewed"] = "YES"
+        return article
     body = article.get("body") or ""
     lead = body[:500]                    # 본문 앞부분만
     user = f"제목: {title}\n본문: {lead}\n\n이 기사는 금융사의 디지털·AI 활동인가? YES/NO:"

@@ -260,6 +260,10 @@ def main():
                     it["excluded"] = 1
                     it["exclude_reason"] = "무관(시상)"
                     print(f"  시상 기사 제외(요약 기준): {it['title'][:40]}")
+                elif flt.csr_summary(it.get("title", ""), it.get("summary"), cfg):
+                    it["excluded"] = 1
+                    it["exclude_reason"] = "무관(사회공헌)"
+                    print(f"  봉사·기부 기사 제외(요약 기준): {it['title'][:40]}")
             chunk = [it for it in chunk if not it.get("excluded")]
 
             before_sum_dedup = len(chunk)
@@ -334,7 +338,7 @@ def main():
         try:
             rc = ddp.run_rule_cleanup_once(conn, cfg)
             if rc is not None:
-                print(f"화면의 인사·리포트 기사 정리: {rc}건 내림")
+                print(f"화면의 규칙 정리(인사·리포트·봉사·전략산업): {rc}건 내림")
         except Exception as e:
             print(f"  ⚠ 인사·리포트 기사 정리 건너뜀(다음 실행에서 다시 시도): {e}")
 

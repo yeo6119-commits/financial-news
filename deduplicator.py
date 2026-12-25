@@ -596,6 +596,11 @@ def dedup_filled_summary(conn, cfg: dict, art_id: int):
         LATE_DROPPED.append(drop)
         conn.commit()
         return drop
+    if _flt.csr_summary(row["title"], row["summary"], cfg):
+        drop = _hide_by_rule(conn, dict(row), conn.execute("SELECT MAX(id) FROM runs").fetchone()[0], "무관(사회공헌)")
+        LATE_DROPPED.append(drop)
+        conn.commit()
+        return drop
     if not dc.get("backfill_dedup", True):
         return None
     x = dict(row)
@@ -831,7 +836,7 @@ def run_award_cleanup_once(conn, cfg: dict):
 
 
 def run_rule_cleanup_once(conn, cfg: dict):
-    """넓힌 인사·증권사 리포트 규칙에 걸리는, 이미 화면에 올라간 기사를 한 번 내린다
+    """넓힌 인사·증권사 리포트·봉사·전략산업 규칙에 걸리는, 이미 화면에 올라간 기사를 한 번 내린다
     (설정 `filters.rule_cleanup` 라벨당 1회). 반환: 내린 건수, 할 일이 없으면 None.
 
     제목의 '꼬리표'·'끝' 규칙만 소급한다 — 증권사명 뒤 인용(STOCK_REPORT_RE)은 자사 실적을 말한
@@ -845,8 +850,9 @@ def run_rule_cleanup_once(conn, cfg: dict):
     import filter as _flt
     from db import now_kst
     rows = conn.execute(
-        """SELECT id, title, press, pub_date, naver_url, original_url FROM articles
+        """SELECT id, title, summary, press, pub_date, naver_url, original_url FROM articles
            WHERE delivered=1 AND excluded=0 AND dup_of IS NULL""").fetchall()
+    relevance = _flt.relevance_keywords(cfg)
     hits = []
     for r in rows:
         t = _flt.normalize_title(r["title"] or "", cfg)
@@ -854,6 +860,10 @@ def run_rule_cleanup_once(conn, cfg: dict):
             hits.append((dict(r), "무관(인사·부고)"))
         elif _flt.STOCK_REPORT_TAIL_RE.search(t) or _flt.STOCK_REPORT_ANGLE_RE.search(t):
             hits.append((dict(r), "무관(증권사 종목 리포트)"))
+        elif _flt.csr_summary(r["title"], r["summary"], cfg):
+            hits.append((dict(r), "무관(사회공헌)"))
+        elif "전략산업" in t and not _flt._hit(t, relevance):
+            hits.append((dict(r), "무관(전략산업 기사)"))
     note = "%d건 내림" % len(hits)
     if len(hits) > len(rows) * cfg.get("dedup", {}).get("bulk_cleanup_max_ratio", 0.15):
         note, hits = "중단: 내릴 기사 %d건이 상한을 넘음" % len(hits), []

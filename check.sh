@@ -296,6 +296,15 @@ need deduplicator.py "_REAPPOINT_SUMMARY_RE"       "행장·대표 연임 발표
 need deduplicator.py "a\[\"_comp_hits\"\].add(company)"  "앱 이름만 있는 제목은 분류된 회사로도 비교"
 need config.yaml     "actor_aliases:"              "회사 없는 업권 기사는 발표 기관(금보원 등)으로 비교"
 need deduplicator.py "_FACT_UNIT_RE"               "'392억 원'='392억원' 숫자 비교"
+need filter.py       "or agency_ai(norm, cfg)"      "감독기관 AI 개발 기사 통과(업계동향 검색 경로)"
+need filter.py       "or agency_ai(title, cfg)"     "감독기관 AI 개발 기사 통과(회사 검색 경로)"
+need reviewer.py     "if flt.agency_ai("            "감독기관 AI 개발 기사는 검토 에이전트 건너뜀"
+need config.yaml     "agency_ai: true"              "감독기관 AI 통과 켜짐"
+need main.py         "flt.csr_summary(it.get"       "요약 첫 줄이 봉사·기부면 제외"
+need deduplicator.py "_flt.csr_summary(row"         "요약이 나중에 채워져도 봉사 판정"
+need config.yaml     "csr_exclude: true"            "봉사·기부 제외 켜짐"
+need filter.py       "(?<!고향사랑)"                  "'고향사랑기부' 앱 서비스는 봉사로 보지 않음"
+need filter.py       "    \"전략산업\",$"              "업종 나열만 디지털인 전략산업 금융 제외"
 
 echo "────────────────────────────────────────────"
 # 문법 검사
