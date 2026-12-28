@@ -525,6 +525,9 @@ topic_section:
   # 감독·유관기관(금감원·예보·서금원 등)이 직접 AI를 개발·도입하는 기사는 통과(filter.agency_ai).
   #  기관명이 제목 맨 앞일 때만. 검토 에이전트도 건너뛴다.
   agency_ai: true
+  # 정부·공공기관의 AI·디지털 법·가이드라인·보고서는 금융사 이름이 없어도 통과(filter.gov_material).
+  #  'AI 기본법'은 제목만으로, 그 밖은 제목(기관+AI·디지털)과 본문 리드(발간·마련 등)를 함께 본다.
+  gov_material: true
   search_keywords:
     - 금융권 AI
     - 금융권 인공지능
@@ -542,6 +545,14 @@ topic_section:
     - 금융권 AX
     - 금융권 생성형AI
     - 금융권 에이전트
+    # 정부·공공기관의 AI·디지털 법·가이드라인·보고서(gov_material) — 회사명 검색으로는 안 잡힌다.
+    - AI 기본법
+    - AI 가이드라인
+    - AI 안내서
+    - 개인정보위 AI
+    - 금융위 AI
+    - 과기정통부 AI
+    - NIA AI
   # AI 기본법 기사 — 회사명이 없어도 '법 이름 + 금융 맥락'이 제목에 함께 있으면 업계 동향으로 통과.
   #   "AI로 대출 심사하면 알려야…AI기본법 손질"처럼 은행에 직접 영향이 가는 제도 기사가
   #   제목에 금융사 이름이 없다는 이유로 걸러지던 것을 살린다(12/19 하루 7건).
@@ -822,7 +833,7 @@ reports:
     - {id: kbri,  org: KB경영연구소,  type: table, kind: 보고서, finance: true, sub: KB 보고서, pages: 3, page_param: pageIndex,
        url: "https://www.kbfg.com/kbresearch/report/reportList.do"}
     - {id: nia,   org: 한국지능정보사회진흥원, type: nia, kind: 보고서, finance: false,
-       boards: {"82618": 지능사회 이슈분석, "25932": IT&Future Strategy}}
+       boards: {"82618": 지능사회 이슈분석, "25932": IT&Future Strategy, "66361": 연구보고서, "39485": 이슈분석}}
     # ── 해외 중앙은행·감독기구 ──
     - {id: ecb,   org: ECB,          type: rss,  kind: 보고서, region: 해외, finance: true,
        urls: {"https://www.ecb.europa.eu/rss/pub.html": 간행물, "https://www.ecb.europa.eu/rss/wppub.html": Working Paper}}

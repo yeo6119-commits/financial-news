@@ -65,7 +65,8 @@ def review(article: dict, cfg: dict) -> dict:
 
     title = article.get("title", "")
     #   감독·유관기관의 AI 개발·도입은 규칙으로 확정 — 모델은 '감독기관 = 제도 기사'로 보고 뺀 적이 있다.
-    if flt.agency_ai(flt.normalize_title(title, cfg), cfg):
+    #   정부 AI 자료(filter.gov_material)도 마찬가지 — '금융사 활동이 아니다'로 빠지면 안 된다.
+    if article.get("_gov") or flt.agency_ai(flt.normalize_title(title, cfg), cfg):
         article["reviewed"] = "YES"
         return article
     body = article.get("body") or ""

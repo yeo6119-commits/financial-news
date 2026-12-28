@@ -344,6 +344,12 @@ def _reorg_front(cluster: list) -> None:
         cluster.insert(0, best)
 
 
+def _gov_actor(title: str, cfg: dict) -> set:
+    """정부·공공기관 AI 자료 제목(filter.gov_material)이면 {"정부자료"} — 회사 없는 기사의 중복 비교용."""
+    import filter as _flt
+    return {"정부자료"} if _flt.gov_material(_flt.normalize_title(title or "", cfg), cfg) else set()
+
+
 def _prep_article(a: dict, cfg: dict, comp_kw: list) -> None:
     """요약 기반 대조에 쓰는 토큰·회사 정보를 기사 dict에 붙인다."""
     flat = (a.get("summary") or "").replace("\n", " ")
@@ -353,6 +359,7 @@ def _prep_article(a: dict, cfg: dict, comp_kw: list) -> None:
     company = (a.get("company") or "").replace(" ", "")
     if company and company != "금융권":
         a["_comp_hits"].add(company)
+    import filter as _flt
     # 회사가 없는 업권 기사는 발표 주체 기관(금융보안원=금보원 등)을 회사처럼 본다.
     #   회사가 있는 기사에는 적용하지 않는다 — 같은 기관과 일한 두 회사의 기사가 묶이면 안 된다.
     if not a["_comp_hits"]:
@@ -360,13 +367,14 @@ def _prep_article(a: dict, cfg: dict, comp_kw: list) -> None:
         for name, forms in (cfg.get("dedup", {}).get("actor_aliases") or {}).items():
             if any(f in flat_title for f in forms):
                 a["_comp_hits"].add(name)
+        # 정부 AI 자료는 기관 표기가 제각각('개보위'·'개인정보위'·'정부')이라 한 묶음으로 보고 요약 겹침으로 가른다
+        a["_comp_hits"] |= _gov_actor(a.get("title"), cfg)
     a["_ttok"] = title_tokens(normalize_title(a.get("title") or "", cfg))
     a["_tcomp"] = company_token_set(a.get("title") or "", comp_kw, cfg)
     a["_reorg"] = None
     if cfg.get("dedup", {}).get("reorg_merge"):
         # 여기의 normalize_title은 소문자화·문장부호 제거를 해서 'NH'·'KB'·'[프로필]'이 안 맞는다 —
         #   원제목에서 한자 약칭만 한글로 바꾼 것(filter.normalize_title)으로 판정한다
-        import filter as _flt
         a["_reorg"] = _reorg_key(_flt.normalize_title(a.get("title") or "", cfg), a.get("company"),
                                  a.get("summary"))
 
@@ -925,7 +933,7 @@ def dedup_before_summary(articles: list[dict], cfg: dict, conn=None) -> dict:
     cands = [a for a in articles if not a.get("excluded") and len(a.get("body") or "") >= min_body]
     for a in cands:
         a["_btok"] = title_tokens(normalize_title(a["body"][:lead], cfg))
-        a["_pcomp"] = _company_stems(a.get("title"), comp_kw)
+        a["_pcomp"] = _company_stems(a.get("title"), comp_kw) or _gov_actor(a.get("title"), cfg)
     if not cands:
         return res
 
@@ -940,7 +948,8 @@ def dedup_before_summary(articles: list[dict], cfg: dict, conn=None) -> dict:
             flat = (p["summary"] or "").replace("\n", " ")
             ptok = title_tokens(normalize_title(flat, cfg))
             if len(ptok) >= 4:
-                past_info.append((ptok, _company_stems(p["title"], comp_kw), p["title"], p["company"], p["pub_date"], p["url"]))
+                past_info.append((ptok, _company_stems(p["title"], comp_kw) or _gov_actor(p["title"], cfg),
+                                  p["title"], p["company"], p["pub_date"], p["url"]))
     for a in cands:
         best = None
         for ptok, pcomp, ptitle, pcompany, pdate, purl in past_info:

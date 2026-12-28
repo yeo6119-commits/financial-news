@@ -585,6 +585,11 @@ _CORE_EN_RX = re.compile(
 _FIN_RX = re.compile(r"금융|은행|보험|증권|카드|자본시장|결제|대출|펀드|자산운용|여신|핀테크|가상자산|토큰증권|스테이블|예금|신용|"
                      r"bank|financ|insur|payment|securit|capital market|fintech|crypto|stablecoin|CBDC|lending|credit", re.I)
 _REPORT_RX = re.compile(r"보고서|리포트|백서|가이드라인|로드맵|실태조사|통계|연구용역|전망|\breport\b|\bpaper\b|\boutlook\b|\bsurvey\b|\bwhite ?paper", re.I)
+# 정부·기관이 내는 문서·법도 싣는다(사용자 요청 2026-12-28: AI 기본법, 금융위·과기정통부 AI 가이드라인, NIA 자료).
+#   위 단어만 보면 개인정보위 '에이전틱 AI 개인정보 처리 안내서'가 '정책발표'로 빠진다. 행사·논의 소식은 제외.
+_GOVDOC_RX = re.compile(r"안내서|해설서|지침|가이드|길잡이|매뉴얼|사례집|입문서|발간|모범\s?(?:규준|사례)|"
+                        r"(?:원칙|기준)[^,…]{0,10}(?:제정|마련)|(?:AI|인공지능)\s?기본법")
+_EVENT_RX = re.compile(r"간담회|공청회|토론회|설명회|세미나|포럼|컨퍼런스|개최|공모|모집|논의|면담|시상|표창")
 _NO_CORE = "제목에 AI·디지털 핵심어 없음"
 # 핵심어가 있어도 싣지 않는 주제 — 암호·보안 쪽 양자 이야기는 AI·디지털 동향이 아니다(양자컴퓨터·양자 기술 자체는 남긴다).
 _EXCLUDE_TOPIC_RX = re.compile(r"양자\s*내성|양자\s*암호|양자\s*키|양자\s*보안|양자\s*난수|\bPQC\b|post[- ]quantum|quantum[- ](?:safe|resistant|secure|proof)|"
@@ -614,7 +619,8 @@ def classify(it: dict, src: dict) -> None:
     it["finance"] = bool(src.get("finance")) or bool(_FIN_RX.search(both))
     kind = src.get("kind", "보고서")
     if kind == "press":                                    # 보도자료는 '보고서·가이드라인·실태조사' 단어가 있을 때만 보고서로 본다
-        kind = "보고서" if _REPORT_RX.search(it["title"]) else "정책발표"
+        is_doc = _REPORT_RX.search(it["title"]) or (_GOVDOC_RX.search(it["title"]) and not _EVENT_RX.search(it["title"]))
+        kind = "보고서" if is_doc else "정책발표"
     it["kind"] = kind
 
 
@@ -726,6 +732,23 @@ def run(cfg: dict, root: str = DATA_DIR, only=None, lookback=None, now=None) -> 
             del by_id[iid]
     if n_rejudged:
         print("  기준 재적용: 저장된 %d건을 제외 기록으로 옮김" % n_rejudged)
+
+    # 기준을 넓혔을 때의 반대 방향 — 예전에 '정책발표'로 뺀 문서를 되살린다(기관 목록에서 밀려난 글은 다시 수집되지 않는다).
+    press = {s["org"]: s for s in srcs if s.get("kind") == "press"}
+    n_back = 0
+    for iid, d in list(dropped.items()):
+        src = press.get(d["org"])
+        if not src or d.get("reason") != _KIND_OFF % "정책발표":
+            continue
+        it = _item(src, d["title"], d["url"], d["date"], "", src.get("sub") or "보도자료")
+        ok, tags, _ = judge(it, src)
+        classify(it, src)
+        if ok and it["kind"] not in excl_kinds:
+            by_id[iid] = {**it, "id": iid, "date_est": False, "tags": tags, "first_seen": today}
+            del dropped[iid]
+            n_back += 1
+    if n_back:
+        print("  기준 재적용: 제외 기록의 %d건을 되살림" % n_back)
 
     print("보고서 수집: %d개 수집원 (기본 %d일 이내)" % (len(srcs), default_days))
     with ThreadPoolExecutor(max_workers=rc.get("workers", 6)) as ex:

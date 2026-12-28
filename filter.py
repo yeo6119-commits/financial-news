@@ -557,6 +557,64 @@ def agency_ai(title: str, cfg: dict) -> list:
     return [m.group(1), ai.group()]
 
 
+# 정부·공공기관의 AI·디지털 법·가이드라인·보고서 — 금융사 이름이 없어도 업계 동향으로 보여 준다
+#   (사용자 요청 2026-12-28: AI 기본법, 금융위·과기정통부 AI 가이드라인, NIA 자료 같은 것).
+#   ① 제목에 AI 기본법  ② 제목에 정부기관 + AI·디지털, 그리고 제목이나 본문 리드에 '문서를 냈다'는 말.
+#   ②를 기관+AI만으로 통과시키면 행사·인재양성·논의 소식이 문서 기사보다 두 배 넘게 딸려 온다
+#   (일주일 실측: 기관+AI 147건 중 문서 발간 45건).
+GOV_RE = re.compile(
+    r"정부(?!\s?(?:간|급))|당국|개보위|개인정보(?:보호)?위|과기(?:정통)?부|과학기술정보통신부|"
+    r"(?<![가-힣])금융위(?!기)|금감원|금융감독원|(?<![가-힣])한은|한국은행|행안부|행정안전부|산업부|중기부|공정위|"
+    r"방통위|방미통위|국정원|(?<![A-Za-z])(?:KISA|NIA)(?![A-Za-z])|인터넷진흥원|지능정보(?:사회)?(?:진흥)?원|"
+    r"금융보안원|금보원|국가\s?(?:AI|인공지능)\s?전략위|고용부|노동부|교육부|문체부|복지부|식약처|지식재산처|"
+    r"국세청|관세청|재정경제부|기획예산처|국가데이터처|권익위|인권위")
+GOV_FOREIGN_RE = re.compile(
+    r"(?:美|中|日|英|獨|佛|印|EU|유럽|미국|중국|일본|영국|독일|프랑스|인도|대만|싱가포르|베트남|홍콩)\s?(?:연방\s?)?(?:정부|당국)|"
+    r"^\s*(?:[\[【][^\]】]*[\]】]\s*)*(?:美|中|日|英|EU)[\s,，]|지방\s?정부|[시도주]\s정부")
+GOV_AI_RE = re.compile(r"(?<![A-Za-z])AI(?![A-Za-z])|인공지능|생성형|에이전트|에이전틱|디지털|데이터|알고리즘|챗봇|(?<![A-Za-z])LLM")
+AI_LAW_RE = re.compile(r"(?:AI|인공지능)\s?기본법")
+# 행사·인사·의견 글은 문서·법 기사가 아니다
+GOV_SKIP_RE = re.compile(
+    r"간담회|공청회|토론회|설명회|세미나|포럼|컨퍼런스|콘퍼런스|개최|공모|모집|시상|수상|표창|위촉|채용|맞손|업무\s?협약|MOU|"
+    r"기고|칼럼|기자수첩|사설|시론|논단|프리즘|인터뷰|10대|10선|올해의|출시")
+_GOV_DOC = (r"(?:가이드\s?라인|가이드(?![가-힣])|가이드북|안내서|해설서|지침|매뉴얼|길잡이|사례집|백서|보고서|입문서|"
+            r"모범\s?(?:규준|사례)|실태\s?조사|윤리\s?원칙|(?:처리|판단|평가|보안|활용)\s?기준)")
+GOV_DOC_RE = re.compile(
+    _GOV_DOC + r"[^.。]{0,25}?(?:발간|발표|공개|마련|제정|개정|배포|공표|내놨|내놓|나왔|나온|펴냈|결과)(?!해야|돼야|되어야)|"
+    r"(?:원칙|기준)[^.。,]{0,8}(?:제정|마련)(?!해야|돼야|되어야)|발간|펴냈")
+
+
+def gov_material(title: str, cfg: dict) -> list:
+    """정부·공공기관 AI 자료 후보 제목이면 ['AI기본법'] 또는 [기관, AI어]를, 아니면 []를 돌려준다.
+    [기관, AI어]는 문서를 냈는지(GOV_DOC_RE)를 본문까지 보고 확정해야 한다(apply_filters)."""
+    ts = cfg.get("topic_section") or {}
+    if not (ts.get("enabled") and ts.get("gov_material")):
+        return []
+    title = title or ""
+    if GOV_FOREIGN_RE.search(title) or GOV_SKIP_RE.search(title):
+        return []
+    law = AI_LAW_RE.search(title)
+    if law:
+        return [law.group()]
+    gov, ai = GOV_RE.search(title), GOV_AI_RE.search(title)
+    return [gov.group(), ai.group()] if gov and ai else []
+
+
+def _gov_pass(article: dict, title: str, cfg: dict) -> bool:
+    """gov_material에 걸리면 통과 표시를 남기고 True."""
+    hit = gov_material(title, cfg)
+    if not hit:
+        return False
+    article["menu_id"] = cfg["topic_section"]["menu_id"]     # classify()가 '업계동향'으로 분류하도록
+    article["excluded"] = 0
+    article["exclude_reason"] = None
+    article["_needs_body_check"] = False
+    article["_gov"] = True                                    # 검토 에이전트 건너뜀
+    article["_needs_gov_check"] = len(hit) == 2               # AI 기본법은 본문 확인 없이 통과
+    article["matched_keywords"] = ", ".join(hit)
+    return True
+
+
 def _unwanted_topic(title: str, cfg: dict) -> str:
     """사용자가 보지 않기로 한 주제(해킹·디지털자산)면 제외 사유를, 아니면 ''를 돌려준다.
     해킹은 예외 없음. 디지털자산은 제목에 AI 계열 단어가 함께 있으면 AI 기사로 보고 남긴다."""
@@ -658,6 +716,8 @@ def _topic_screen(article: dict, cfg: dict) -> dict:
         article["exclude_reason"] = None
         article["_needs_body_check"] = False
         article["matched_keywords"] = ", ".join(rule)
+        return article
+    if _gov_pass(article, norm, cfg):
         return article
     article["excluded"] = 1
     article["exclude_reason"] = ("무관(업계동향이나 업권어 없음)" if not has_sector
@@ -811,6 +871,8 @@ def prescreen(article: dict, cfg: dict, companies: list, relevance: list) -> dic
             article["_needs_body_check"] = False
             article["matched_keywords"] = ", ".join(law)
             return article
+        if _gov_pass(article, title, cfg):
+            return article
         article["excluded"] = 1
         article["exclude_reason"] = "무관(제목에 대상 금융사 없음)"
         return article
@@ -923,6 +985,12 @@ def apply_filters(article: dict, cfg: dict) -> dict:
             article["exclude_reason"] = "무관(본문 확인: 디지털·AI 내용 아님)"
             return article
         article["_body_relevance"] = core_hits[0]   # 본문 근거 기록
+
+    # 정부기관 + AI 제목: 제목이나 리드에 '문서를 냈다'는 말이 있어야 한다
+    if article.get("_needs_gov_check") and not (GOV_DOC_RE.search(title) or GOV_DOC_RE.search(clean[:600])):
+        article["excluded"] = 1
+        article["exclude_reason"] = "무관(정부 소식: 법·가이드라인·보고서 아님)"
+        return article
 
     security = _hit(text, f["security_override"])
 
