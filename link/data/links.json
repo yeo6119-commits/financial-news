@@ -1,6 +1,23 @@
 {
  "items": [
   {
+   "id": "4fc0fb016aad",
+   "url": "https://m.etnews.com/20261229000333?obj=Tzo4OiJzdGRDbGFzcyI6Mjp7czo3OiJyZWZlcmVyIjtzOjE3MDoiaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw%2Fb3BpPTg5OTc4NDQ5JnE9aHR0cHM6Ly93d3cuZXRuZXdzLmNvbS8yMDI2MTIyOTAwMDMzMyZzYT1VJnZlZD0yYWhVS0V3amxfNjNUNWZtWUF4VWJpRllCSFgwWk9RZ1F4ZlFCS0FCNkJBZ0tFQUUmdXNnPUFPdlZhdzFBajJEZkhvdVNNSnNOY1NrMHo2RnYiO3M6NzoiZm9yd2FyZCI7czoxMzoid2ViIHRvIG1vYmlsZSI7fQ%3D%3D",
+   "src": [
+    "https://m.etnews.com/20261229000333?obj=Tzo4OiJzdGRDbGFzcyI6Mjp7czo3OiJyZWZlcmVyIjtzOjE3MDoiaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS91cmw%2Fb3BpPTg5OTc4NDQ5JnE9aHR0cHM6Ly93d3cuZXRuZXdzLmNvbS8yMDI2MTIyOTAwMDMzMyZzYT1VJnZlZD0yYWhVS0V3amxfNjNUNWZtWUF4VWJpRllCSFgwWk9RZ1F4ZlFCS0FCNkJBZ0tFQUUmdXNnPUFPdlZhdzFBajJEZkhvdVNNSnNOY1NrMHo2RnYiO3M6NzoiZm9yd2FyZCI7czoxMzoid2ViIHRvIG1vYmlsZSI7fQ%3D%3D"
+   ],
+   "title": "신한은행, 앱 화면 AI가 짠다…사람은 '검수'",
+   "title_ko": "",
+   "press": "미래를 보는 신문 - 전자신문",
+   "pub_date": "2026-12-29 16:00",
+   "summary": "- 신한은행, AI 퍼블리싱 자동화 사업 착수(w/신한금융) (내년 1월 시작)\n- 디자인 시안 피그마 → 리액트 기반 코드 변환, 화면 제작 규칙 적용 (버튼·색상·배치 일관)\n- AI 에이전트 80개 보유, 연말 목표 160개 이상, 외주 IT 인력 비중 37.7% (금융정보화추진협의회)\n- 신한 슈퍼SOL 앱 통합, 화면 관리 효율화·개발비 절감 기대 (상품·약관·이벤트 반영)",
+   "ok": 1,
+   "fail": "",
+   "lang": "ko",
+   "model": "openai/gpt-oss-120b",
+   "requested_at": "2026-12-30 08:44"
+  },
+  {
    "id": "8469dab95074",
    "url": "https://stock.mk.co.kr/news/view/1216778",
    "src": [
@@ -35,5 +52,5 @@
    "requested_at": "2026-12-14 16:12"
   }
  ],
- "updated": "2026-12-14 16:15"
+ "updated": "2026-12-30 08:44"
 }
