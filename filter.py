@@ -569,7 +569,7 @@ GOV_RE = re.compile(
     r"금융보안원|금보원|국가\s?(?:AI|인공지능)\s?전략위|고용부|노동부|교육부|문체부|복지부|식약처|지식재산처|"
     r"국세청|관세청|재정경제부|기획예산처|국가데이터처|권익위|인권위")
 GOV_FOREIGN_RE = re.compile(
-    r"(?:美|中|日|英|獨|佛|印|EU|유럽|미국|중국|일본|영국|독일|프랑스|인도|대만|싱가포르|베트남|홍콩)\s?(?:연방\s?)?(?:정부|당국)|"
+    r"(?:美|中|日|英|獨|佛|印|EU|유럽|미국|중국|일본|영국|독일|프랑스|인도|대만|싱가포르|베트남|홍콩)\s?(?:연방\s?)?(?:금융\s?)?(?:감독\s?)?(?:정부|당국)|"
     r"^\s*(?:[\[【][^\]】]*[\]】]\s*)*(?:美|中|日|英|EU)[\s,，]|지방\s?정부|[시도주]\s정부")
 GOV_AI_RE = re.compile(r"(?<![A-Za-z])AI(?![A-Za-z])|인공지능|생성형|에이전트|에이전틱|디지털|데이터|알고리즘|챗봇|(?<![A-Za-z])LLM")
 AI_LAW_RE = re.compile(r"(?:AI|인공지능)\s?기본법")
@@ -582,6 +582,16 @@ _GOV_DOC = (r"(?:가이드\s?라인|가이드(?![가-힣])|가이드북|안내�
 GOV_DOC_RE = re.compile(
     _GOV_DOC + r"[^.。]{0,25}?(?:발간|발표|공개|마련|제정|개정|배포|공표|내놨|내놓|나왔|나온|펴냈|결과)(?!해야|돼야|되어야)|"
     r"(?:원칙|기준)[^.。,]{0,8}(?:제정|마련)(?!해야|돼야|되어야)|발간|펴냈")
+
+
+# 금융당국·금융유관기관의 AI·디지털 발표는 문서가 아니어도 보여 준다 — '금융위, AI 에이전트 실증' 발표가
+#   '발간·마련' 말이 없다고 통째로 빠졌다(2026-12-30). 다른 부처는 여전히 법·가이드라인·보고서만.
+REGULATOR_RE = re.compile(r"(?<![가-힣])금융위(?!기)|금융당국|금감원|금융감독원|금융보안원|금보원")
+
+
+def regulator_ai(title: str, cfg: dict) -> bool:
+    """금융당국·유관기관의 AI·디지털 소식 제목인가."""
+    return bool(gov_material(title, cfg)) and bool(REGULATOR_RE.search(title or ""))
 
 
 def gov_material(title: str, cfg: dict) -> list:
@@ -610,9 +620,18 @@ def _gov_pass(article: dict, title: str, cfg: dict) -> bool:
     article["exclude_reason"] = None
     article["_needs_body_check"] = False
     article["_gov"] = True                                    # 검토 에이전트 건너뜀
-    article["_needs_gov_check"] = len(hit) == 2               # AI 기본법은 본문 확인 없이 통과
+    #   AI 기본법과 금융당국 발표는 본문 확인 없이 통과
+    article["_needs_gov_check"] = len(hit) == 2 and not REGULATOR_RE.search(title)
     article["matched_keywords"] = ", ".join(hit)
     return True
+
+
+#   제목으로는 모르는 종목 리포트·지속가능성 공시 기사는 리드에서 확인한다(2026-12-30).
+#   "투자의견 '매수'와 목표주가 4만3000원" / "'2025 지속가능성 관련 KSSB 보고서'를 발간"
+ANALYST_LEAD_RE = re.compile(
+    r"투자\s?의견\s?[^가-힣A-Za-z0-9]{0,3}(?:매수|매도|중립|보유|Buy|BUY|Hold)|"
+    r"목표\s?주가(?:를|는|로)?\s?(?:기존\s?)?[\d,.]+\s?(?:만|천)?\s?[\d,]*\s?(?:원|달러)")
+ESG_LEAD_RE = re.compile(r"KSSB|TNFD")
 
 
 def _unwanted_topic(title: str, cfg: dict) -> str:
@@ -622,6 +641,12 @@ def _unwanted_topic(title: str, cfg: dict) -> str:
     hk = _hit(title, f.get("hacking_exclude") or [])
     if hk:
         return "해킹(%s)" % hk[0]
+    #   지속가능성 공시·주가 전망은 AI 단어가 함께 있어도 제외
+    for key, label in (("esg_exclude", "지속가능성 공시"), ("stock_outlook_exclude", "주가 전망")):
+        for pat in f.get(key) or []:
+            m = re.search(pat, title)
+            if m:
+                return "%s(%s)" % (label, m.group()[:10])
     for pat in f.get("digital_asset_exclude") or []:
         m = re.search(pat, title)
         if m:
@@ -985,6 +1010,15 @@ def apply_filters(article: dict, cfg: dict) -> dict:
             article["exclude_reason"] = "무관(본문 확인: 디지털·AI 내용 아님)"
             return article
         article["_body_relevance"] = core_hits[0]   # 본문 근거 기록
+
+    if ANALYST_LEAD_RE.search(clean[:600]):
+        article["excluded"] = 1
+        article["exclude_reason"] = "무관(증권사 종목 리포트)"
+        return article
+    if f.get("esg_exclude") and ESG_LEAD_RE.search(clean[:600]):
+        article["excluded"] = 1
+        article["exclude_reason"] = "무관(지속가능성 공시)"
+        return article
 
     # 정부기관 + AI 제목: 제목이나 리드에 '문서를 냈다'는 말이 있어야 한다
     if article.get("_needs_gov_check") and not (GOV_DOC_RE.search(title) or GOV_DOC_RE.search(clean[:600])):

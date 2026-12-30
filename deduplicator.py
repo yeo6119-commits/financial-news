@@ -1166,7 +1166,14 @@ def dedup(conn, articles: list[dict], cfg: dict) -> list[dict]:
             #   한 덩어리가 된다(실측: KB증권 퇴직연금 클러스터가 신한금융
             #   교육생 모집·KB손보 중대재해까지 흡수, 229건→16클러스터).
             #   대표를 기준점으로 고정해 주제 이탈을 막는다.
-            if rep.get("_comp") and a.get("_comp") and not (rep["_comp"] & a["_comp"]):
+            #   대표에 회사가 없는 묶음(정부 발표·업계 흐름)은 먼저 들어온 회사가 기준이다.
+            #   대표만 보면 회사 없는 기사가 다리가 돼 다른 금융사의 다른 사건이 한 덩어리가 된다
+            #   (2026-12-30: 금융위 실증 발표 묶음이 하나금융 39건·우리금융 30건을 삼켰고, 대표가 빠지며 함께 사라짐).
+            anchor = next((m["_comp"] for m in cl if m.get("_comp")), None)
+            if anchor and a.get("_comp") and not (anchor & a["_comp"]):
+                continue
+            #   회사 기사가 회사 없는 묶음에 들어가려면 대표와 직접 같은 사건이어야 한다(돌려 잇기 금지).
+            if not rep.get("_comp") and a.get("_comp") and not _matches(a, rep):
                 continue
             # 대표뿐 아니라 클러스터 내 '아무 멤버와든' 겹치면 합류(전이적 연결).
             #   대표하고만 비교하면 같은 사건이 '성료'류/'개최'류로 쪼개진다.

@@ -140,7 +140,7 @@ need summarizer.py "_EMPTY_PARTNER"       "빈 협력사 표기 (w/없음) 제�
 need summarizer.py "strip_empty_partner(l.lstrip" "요약 검증 단계에서 빈 협력사 표기 제거"
 need main.py       "clean_empty_partner"  "저장된 요약의 빈 협력사 표기 정리 연결"
 
-need deduplicator.py "rep.get(\"_comp\") and a.get(\"_comp\")" "클러스터 합류시 대표와 회사공유 필수"
+need deduplicator.py "anchor and a.get(\"_comp\")" "클러스터 합류시 묶음의 회사와 공유 필수"
 need deduplicator.py "body_ok"              "빈 본문 동일판정 차단"
 need html_generator.py "len(m) > 3"         "중복목록 기사 링크"
 
@@ -258,6 +258,10 @@ need html_generator.py 'href="link.html"'          "국내 페이지에서 링�
 need filter.py       "_law_topic("                 "AI 기본법+금융 맥락 기사는 회사명 없이도 통과(제목 단계 제외로 안 보이던 건)"
 need filter.py       "_unwanted_topic("            "해킹·디지털자산 기사 제외(사용자 결정 2026-12-21)가 prescreen에 연결"
 need config.yaml     "hacking_exclude:"            "해킹 제외 단어 목록"
+need config.yaml     "esg_exclude:"                "지속가능성 공시 기사 제외"
+need config.yaml     "stock_outlook_exclude:"      "주가 전망(수혜 기대) 기사 제외"
+need filter.py       "ANALYST_LEAD_RE.search"      "리드의 투자의견·목표주가로 종목 리포트 제외"
+need filter.py       "ESG_LEAD_RE.search"          "리드의 KSSB·TNFD로 지속가능성 공시 제외"
 need config.yaml     "digital_asset_exclude:"      "디지털자산 제외 단어 목록(정규식)"
 need config.yaml     "digital_asset_keep_if:"      "디지털자산 단어가 있어도 AI 기사면 남기는 예외"
 need filter.py       "def normalize_title("        "한자 약칭(우리銀·KB證)을 한글로 바꿔 판정(리포트 규칙도 함께 적용)"
@@ -313,6 +317,9 @@ need config.yaml     "gov_material: true"           "정부 AI 자료 규칙 켜
 need deduplicator.py "_gov_actor(p\[\"title\"\], cfg)" "정부 자료도 요약 전 중복 판정"
 need reports.py      "_GOVDOC_RX"                   "정부 안내서·지침·원칙·법도 보고서"
 need reports.py      "제외 기록의 %d건을 되살림"        "기준을 넓히면 빠졌던 문서 되살림"
+need deduplicator.py "and not _matches(a, rep):"      "회사 없는 묶음이 다리가 돼 다른 금융사 사건이 섞이지 않게"
+need filter.py       "not REGULATOR_RE.search(title)" "금융당국 AI 발표는 발간 말 없이도 통과"
+need reviewer.py     "flt.regulator_ai(norm, cfg)"    "금융당국 AI 발표는 검토 에이전트 건너뜀"
 
 echo "────────────────────────────────────────────"
 # 문법 검사
