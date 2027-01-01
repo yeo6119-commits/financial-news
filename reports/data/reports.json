@@ -378,7 +378,7 @@
    "src": "wef",
    "region": "해외",
    "kind": "보도",
-   "title": "The 2027 job market is not for software developers and AI engineers, latest World Economic Forum report reveals. So, who are the gainers?",
+   "title": "The 2027 job market is not for software developers and AI engineers, the latest World Economic Forum report reveals. So, who are the gainers?",
    "url": "https://economictimes.indiatimes.com/world/us/wef-future-of-jobs-report-2027-agricultural-construction-and-nursing-jobs-set-to-grow-as-software-roles-decline/articleshow/136921789.cms",
    "date": "2026-12-21",
    "date_est": false,
@@ -417,7 +417,7 @@
    "src": "nia",
    "region": "국내",
    "kind": "보고서",
-   "title": "[IT&Future Strategy 2026-3] 사회적 위험 해결을 위한 주요분야 AI 활용 현황 및 이슈 첨부파일 있음 new",
+   "title": "[IT&Future Strategy 2026-3] 사회적 위험 해결을 위한 주요분야 AI 활용 현황 및 이슈 첨부파일 있음",
    "url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?cbIdx=25932&bcIdx=30294",
    "date": "2026-12-21",
    "date_est": false,
@@ -4695,6 +4695,38 @@
    "reason": "제목에 AI·디지털 핵심어 없음"
   },
   {
+   "id": "034c461e5b2376b8",
+   "org": "한국은행",
+   "title": "중저신용자 대출 확대와 금융안정 간의 관계",
+   "url": "https://www.bok.or.kr/portal/bbs/B0000257/view.do?nttId=11068420&menuNo=200327",
+   "date": "2026-12-31",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "0700a5c2f5048edf",
+   "org": "한국은행",
+   "title": "「글로벌 금융규제 뉴스레터」(제2026-4호)",
+   "url": "https://www.bok.or.kr/portal/bbs/P0002767/view.do?nttId=11068430&menuNo=200343",
+   "date": "2026-12-31",
+   "reason": "제목에 AI·디지털 핵심어 없음"
+  },
+  {
+   "id": "8427e1cfa4732ac7",
+   "org": "과학기술정보통신부",
+   "title": "첨단 GPU 약 3천장, 산·학·연 과제 공모 개시",
+   "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188180",
+   "date": "2026-12-31",
+   "reason": "정책발표는 싣지 않음(보고서 위주 설정)"
+  },
+  {
+   "id": "148bf546b0d29137",
+   "org": "맥킨지",
+   "title": "Mexico Eyes AI-Driven Industrial Growth",
+   "url": "https://mexico-now.com/mexico-eyes-ai-driven-industrial-growth/",
+   "date": "2026-12-31",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
    "id": "14c7a909311a8e4d",
    "org": "금융위원회",
    "title": "금융 분야 AI 에이전트의 안전한 도입을 위해 단계적으로 실증하겠습니다. - 「민관합동 금융권 AX 추진단」 제1차 회의 개최",
@@ -5281,7 +5313,7 @@
   {
    "id": "5e23e2cca62e182e",
    "org": "맥킨지",
-   "title": "Retail Banks Must Embrace Conversational AI to Retain Customer Loyalty",
+   "title": "Retail banks must embrace conversational AI to retain customer loyalty",
    "url": "https://www.msn.com/en-in/news/other/retail-banks-must-embrace-conversational-ai-to-retain-customer-loyalty/ar-AA2kmScX",
    "date": "2026-12-26",
    "reason": "제목에 보고서 단어 없음(보도)"
@@ -8975,6 +9007,14 @@
    "reason": "정책발표는 싣지 않음(보고서 위주 설정)"
   },
   {
+   "id": "d0414b004ee193a3",
+   "org": "삼일PwC",
+   "title": "삼일PwC \"AI 이코노미 시대 본격화\"",
+   "url": "https://www.msn.com/ko-kr/news/other/삼일pwc-ai-이코노미-시대-본격화/ar-AA2j08aM",
+   "date": "2026-12-07",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
    "id": "52910633923cada7",
    "org": "금융감독원",
    "title": "경기도 특사경 등 지자체와 대부중개사이트 공동점검 결과, 파악된 소비자 유의사항을 안내드립니다",
@@ -10027,6 +10067,14 @@
    "org": "가트너",
    "title": "Datadog named a leader in the 2026 Gartner® Magic Quadrant™ for cloud and AI financial management tools",
    "url": "https://www.msn.com/en-ph/technology/data-science/datadog-named-a-leader-in-the-2026-gartner-magic-quadrant-for-cloud-and-ai-financial-management-tools/ar-AA2iE15k",
+   "date": "2026-12-01",
+   "reason": "제목에 보고서 단어 없음(보도)"
+  },
+  {
+   "id": "bdc9150163dbda26",
+   "org": "가트너",
+   "title": "Datadog Named a Leader in the 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools",
+   "url": "https://finance.yahoo.com/technology/ai/articles/datadog-named-leader-2026-gartner-183000409.html",
    "date": "2026-12-01",
    "reason": "제목에 보고서 단어 없음(보도)"
   },
@@ -26067,145 +26115,145 @@
   "fsc": {
    "org": "금융위원회",
    "ok": true,
-   "n": 20,
+   "n": 10,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "fss": {
    "org": "금융감독원",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "bok": {
    "org": "한국은행",
    "ok": true,
-   "n": 761,
+   "n": 762,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "bok_press": {
    "org": "한국은행",
    "ok": true,
    "n": 200,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "fsec": {
    "org": "금융보안원",
    "ok": true,
    "n": 15,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "kcmi": {
    "org": "자본시장연구원",
    "ok": true,
    "n": 12,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "kisa": {
    "org": "한국인터넷진흥원",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "kpmg": {
    "org": "삼정KPMG",
    "ok": true,
    "n": 63,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "ey": {
    "org": "EY한영",
    "ok": true,
    "n": 39,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "pwc": {
    "org": "삼일PwC",
    "ok": true,
    "n": 42,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "bis_fsi": {
    "org": "BIS",
    "ok": true,
    "n": 20,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "bis_wp": {
    "org": "BIS",
    "ok": true,
    "n": 25,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "fsb": {
    "org": "FSB",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "boe": {
    "org": "영국중앙은행",
    "ok": true,
    "n": 50,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "pipc": {
    "org": "개인정보보호위원회",
    "ok": true,
    "n": 30,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "kbri": {
    "org": "KB경영연구소",
    "ok": true,
    "n": 18,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "nia": {
    "org": "한국지능정보사회진흥원",
    "ok": true,
    "n": 40,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "ecb": {
    "org": "ECB",
    "ok": false,
    "n": 0,
    "error": "간행물: RSS 아님; Working Paper: RSS 아님",
-   "at": "2026-12-31 12:07",
+   "at": "2027-01-01 12:17",
    "last_ok": "2026-12-18 10:48"
   },
   "esma": {
@@ -26213,71 +26261,71 @@
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "eba": {
    "org": "EBA",
    "ok": true,
    "n": 10,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "fed": {
    "org": "미국 연준",
    "ok": true,
    "n": 30,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "nyfed": {
    "org": "뉴욕 연준",
    "ok": true,
    "n": 100,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "msit": {
    "org": "과학기술정보통신부",
    "ok": true,
    "n": 30,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "spri": {
    "org": "소프트웨어정책연구소",
    "ok": true,
    "n": 24,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "kisdi": {
    "org": "정보통신정책연구원",
    "ok": true,
    "n": 80,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "kiri": {
    "org": "보험연구원",
    "ok": true,
    "n": 50,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "wfri": {
    "org": "우리금융경영연구소",
    "ok": false,
    "n": 0,
    "error": "HTTP 403",
-   "at": "2026-12-31 12:07",
+   "at": "2027-01-01 12:17",
    "last_ok": "2026-12-17 11:52"
   },
   "hanaif": {
@@ -26285,105 +26333,105 @@
    "ok": false,
    "n": 0,
    "error": "ConnectTimeout",
-   "at": "2026-12-31 12:07",
+   "at": "2027-01-01 12:17",
    "last_ok": "2026-11-30 12:45"
   },
   "kif": {
    "org": "한국금융연구원",
    "ok": true,
-   "n": 1,
+   "n": 2,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "nhfri": {
    "org": "NH금융연구소",
    "ok": true,
    "n": 0,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "crefia": {
    "org": "여신금융연구소",
    "ok": true,
    "n": 1,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "imf": {
    "org": "IMF",
    "ok": true,
-   "n": 19,
+   "n": 20,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "wef": {
    "org": "세계경제포럼",
    "ok": true,
-   "n": 7,
+   "n": 6,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "oecd": {
    "org": "OECD",
    "ok": true,
    "n": 6,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "mck": {
    "org": "맥킨지",
    "ok": true,
-   "n": 15,
+   "n": 16,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "bcg": {
    "org": "BCG",
    "ok": true,
    "n": 1,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "bain": {
    "org": "베인앤컴퍼니",
    "ok": true,
-   "n": 14,
+   "n": 15,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "dtt": {
    "org": "딜로이트",
    "ok": true,
-   "n": 6,
+   "n": 3,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "acn": {
    "org": "액센츄어",
    "ok": true,
-   "n": 11,
+   "n": 7,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   },
   "gartner": {
    "org": "가트너",
    "ok": true,
-   "n": 13,
+   "n": 17,
    "error": "",
-   "at": "2026-12-31 12:07",
-   "last_ok": "2026-12-31 12:07"
+   "at": "2027-01-01 12:17",
+   "last_ok": "2027-01-01 12:17"
   }
  },
- "updated": "2026-12-31 12:07"
+ "updated": "2027-01-01 12:17"
 }
